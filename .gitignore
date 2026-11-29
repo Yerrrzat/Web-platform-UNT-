@@ -28,3 +28,4 @@ data/private/
 # TypeScript / Next.js generated
 *.tsbuildinfo
 next-env.d.ts
+__pycache__/

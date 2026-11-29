@@ -1,0 +1,1637 @@
+{
+ "number": 36,
+ "source": "book",
+ "items": [
+  {
+   "position": 1,
+   "type": "single",
+   "body": {
+    "text": "Пайдаланушы мәтіндік командаларды пернетақтадан енгізу арқылы компьютерді басқаратын интерфейс түрі:"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "графикалық интерфейс"
+    },
+    {
+     "id": "B",
+     "text": "командалық жол интерфейсі"
+    },
+    {
+     "id": "C",
+     "text": "дауыстық интерфейс"
+    },
+    {
+     "id": "D",
+     "text": "сенсорлы интерфейс"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "Командалық жол интерфейсінде пайдаланушы командаларды мәтін түрінде енгізеді.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Пайдаланушы интерфейсі",
+   "level": null
+  },
+  {
+   "position": 2,
+   "type": "single",
+   "body": {
+    "text": "visits кестесі берілген. Сұраныс нәтижесіндегі үшінші жол:",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "60b41deab765da3f.png"
+     },
+     {
+      "type": "image",
+      "src": "9d82c3ec454987cc.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "Мирас"
+    },
+    {
+     "id": "B",
+     "text": "Әлихан"
+    },
+    {
+     "id": "C",
+     "text": "Жансая"
+    },
+    {
+     "id": "D",
+     "text": "Тамерлан"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "Тамерлан (60), Әлихан (45), Мирас (30); 30 ≥ 30.",
+   "maxPoints": 1,
+   "topic": "SQL",
+   "topicName": "SQL: WHERE, ORDER BY",
+   "level": null
+  },
+  {
+   "position": 3,
+   "type": "single",
+   "body": {
+    "text": "G2 ұяшығындағы формуланың нәтижесі:",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "6ebf7770520b59a4.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "4"
+    },
+    {
+     "id": "B",
+     "text": "2"
+    },
+    {
+     "id": "C",
+     "text": "3"
+    },
+    {
+     "id": "D",
+     "text": "5"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "МАКС = 5; ≥ 4 болатын мәндер: 5, 4, 5, 4.",
+   "maxPoints": 1,
+   "topic": "EXCEL",
+   "topicName": "Excel: СЧЁТЕСЛИ, МАКС",
+   "level": null
+  },
+  {
+   "position": 4,
+   "type": "single",
+   "body": {
+    "text": "Мәтін екі бөліктен тұрады: бірінші бөлігі 128 таңбалы алфавитпен, екінші бөлігі 8 таңбалы алфавитпен жазылған. Екі бөліктегі таңбалар саны бірдей, мәтіннің жалпы көлемі 500 байт. Әр бөлікте неше таңба бар?"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "200"
+    },
+    {
+     "id": "B",
+     "text": "500"
+    },
+    {
+     "id": "C",
+     "text": "800"
+    },
+    {
+     "id": "D",
+     "text": "400"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "7n + 3n = 4000 бит → n = 400.",
+   "maxPoints": 1,
+   "topic": "INFO",
+   "topicName": "Алфавиттік әдіс",
+   "level": null
+  },
+  {
+   "position": 5,
+   "type": "single",
+   "body": {
+    "text": "Программаның орындалу нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "05821aecee137ca6.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "1 11"
+    },
+    {
+     "id": "B",
+     "text": "506 2"
+    },
+    {
+     "id": "C",
+     "text": "253 2"
+    },
+    {
+     "id": "D",
+     "text": "253 3"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "2024 = 2³·253.",
+   "maxPoints": 1,
+   "topic": "PYLOOP",
+   "topicName": "While циклі",
+   "level": null
+  },
+  {
+   "position": 6,
+   "type": "single",
+   "body": {
+    "text": "AB₁₆ санының сегіздік жазылуындағы цифрлардың қосындысы:"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "10"
+    },
+    {
+     "id": "B",
+     "text": "21"
+    },
+    {
+     "id": "C",
+     "text": "8"
+    },
+    {
+     "id": "D",
+     "text": "19"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "AB₁₆ = 171 = 253₈; 2 + 5 + 3.",
+   "maxPoints": 1,
+   "topic": "NUM",
+   "topicName": "Санау жүйелері",
+   "level": null
+  },
+  {
+   "position": 7,
+   "type": "single",
+   "body": {
+    "text": "Программаның жүйелік талаптары: бос жедел жад кемінде 4 ГБ, дискте кемінде 2 ГБ бос орын. Компьютерде 8 ГБ жедел жадтың 5 ГБ-ы бос емес, дискте 10 ГБ бос орын бар. Программаны іске қосуға бола ма?"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "болады, себебі жедел жадтың жалпы көлемі 8 ГБ"
+    },
+    {
+     "id": "B",
+     "text": "болмайды, себебі дискте орын жетпейді"
+    },
+    {
+     "id": "C",
+     "text": "болмайды, себебі бос жедел жад 3 ГБ қана"
+    },
+    {
+     "id": "D",
+     "text": "болады, себебі дискте 10 ГБ бос орын бар"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "8 − 5 = 3 ГБ < 4 ГБ.",
+   "maxPoints": 1,
+   "topic": "OS",
+   "topicName": "Аппараттық және программалық қамтамасыз ету",
+   "level": null
+  },
+  {
+   "position": 8,
+   "type": "single",
+   "body": {
+    "text": "F = (A ∧ ¬B) ∨ (B ∧ ¬C) ∨ (C ∧ ¬A). F өрнегі қандай жағдайда ғана жалған болады?"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "A, B, C мәндерінің дәл біреуі 1 болғанда"
+    },
+    {
+     "id": "B",
+     "text": "A, B, C мәндерінің бәрі бірдей болғанда"
+    },
+    {
+     "id": "C",
+     "text": "A ≠ B болғанда"
+    },
+    {
+     "id": "D",
+     "text": "ешқашан жалған болмайды"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "Жалған жиындар — тек 000 және 111.",
+   "maxPoints": 1,
+   "topic": "LOG",
+   "topicName": "Логикалық өрнектер",
+   "level": null
+  },
+  {
+   "position": 9,
+   "type": "single",
+   "body": {
+    "text": "Кесте алдымен «Сынып» бойынша өсу ретімен, содан кейін «Балл» бойынша кему ретімен сұрыпталды. Сұрыптаудан кейін бірінші жолда кім тұрады?",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "ba6cb19a5151018d.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "Арман"
+    },
+    {
+     "id": "B",
+     "text": "Бақыт"
+    },
+    {
+     "id": "C",
+     "text": "Дана"
+    },
+    {
+     "id": "D",
+     "text": "Ерасыл"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "9 А сыныбы бірінші; оның ішінде ең үлкен балл — Ерасыл (88).",
+   "maxPoints": 1,
+   "topic": "EXCEL",
+   "topicName": "Excel: көп деңгейлі сұрыптау",
+   "level": null
+  },
+  {
+   "position": 10,
+   "type": "single",
+   "body": {
+    "text": "Бағдарланбаған граф берілген. Бір төбені оған қосылған барлық қабырғамен бірге өшіргенде қалған граф екі бөлікке бөлініп қалатын төбелер неше?",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "4e04bfc3053b5ed0.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "1"
+    },
+    {
+     "id": "B",
+     "text": "3"
+    },
+    {
+     "id": "C",
+     "text": "2"
+    },
+    {
+     "id": "D",
+     "text": "0"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "C (A, B бөлінеді) және D (E, F бөлінеді).",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Граф",
+   "level": null
+  },
+  {
+   "position": 11,
+   "type": "single",
+   "body": {
+    "text": "Пошта сервері көлемі 10 МБ-тан асатын хатты қабылдамайды. Хаттың мәтіні 20 КБ, оған әрқайсысы 3 МБ болатын фотосуреттер тіркеледі. Хатқа ең көбі неше фото тіркеуге болады (1 МБ = 1024 КБ)?"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "4"
+    },
+    {
+     "id": "B",
+     "text": "3"
+    },
+    {
+     "id": "C",
+     "text": "3,33"
+    },
+    {
+     "id": "D",
+     "text": "2"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "(10240 − 20) / 3072 ≈ 3,33 → 3.",
+   "maxPoints": 1,
+   "topic": "INFO",
+   "topicName": "Ақпарат көлемі",
+   "level": null
+  },
+  {
+   "position": 12,
+   "type": "single",
+   "body": {
+    "text": "donations кестесі берілген. Сұраныс нәтижесіндегі бірінші жол:",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "9461545b7bf50065.png"
+     },
+     {
+      "type": "image",
+      "src": "c22e7918eb00590d.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "10А 900"
+    },
+    {
+     "id": "B",
+     "text": "9Б 1200"
+    },
+    {
+     "id": "C",
+     "text": "11В 1000"
+    },
+    {
+     "id": "D",
+     "text": "9Б 700"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "WHERE 200 мен 100-ді алып тастайды: 9 Б — 1200, 10 А — 900; 11 В — тек бір жазба.",
+   "maxPoints": 1,
+   "topic": "SQL",
+   "topicName": "SQL: WHERE, GROUP BY, HAVING",
+   "level": null
+  },
+  {
+   "position": 13,
+   "type": "single",
+   "body": {
+    "text": "Программаның орындалу нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "cdfda7019623cb6b.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "12"
+    },
+    {
+     "id": "B",
+     "text": "3024"
+    },
+    {
+     "id": "C",
+     "text": "504"
+    },
+    {
+     "id": "D",
+     "text": "252"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "g — ЕҮОБ = 12; 3024 / 12 — ЕКОЕ.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Функциялар",
+   "level": null
+  },
+  {
+   "position": 14,
+   "type": "single",
+   "body": {
+    "text": "Кестедегі жазбалар санын өзгертпейтін нұсқауды көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "INSERT INTO members VALUES (6, 'Әли');"
+    },
+    {
+     "id": "B",
+     "text": "DELETE FROM members WHERE id = 5;"
+    },
+    {
+     "id": "C",
+     "text": "UPDATE members SET name = 'Әли' WHERE id = 5;"
+    },
+    {
+     "id": "D",
+     "text": "INSERT INTO members VALUES (7, 'Дана'), (8, 'Ерлан');"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "UPDATE бар жазбаның мәнін ғана өзгертеді.",
+   "maxPoints": 1,
+   "topic": "SQL",
+   "topicName": "SQL: INSERT, UPDATE, DELETE",
+   "level": null
+  },
+  {
+   "position": 15,
+   "type": "single",
+   "body": {
+    "text": "Рекурсивті функцияның нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "8fe6230294bf0441.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "7"
+    },
+    {
+     "id": "B",
+     "text": "10"
+    },
+    {
+     "id": "C",
+     "text": "13"
+    },
+    {
+     "id": "D",
+     "text": "5"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "f: 0, 1, 2, 2, 3, 5, 7, 10.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Рекурсия",
+   "level": null
+  },
+  {
+   "position": 16,
+   "type": "single",
+   "body": {
+    "text": "Принтер минутына 20 бет басады. 150 беттік құжатты 3 дана етіп басып шығаруға неше минут кетеді?"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "7,5"
+    },
+    {
+     "id": "B",
+     "text": "22,5"
+    },
+    {
+     "id": "C",
+     "text": "45"
+    },
+    {
+     "id": "D",
+     "text": "2,5"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "150·3 / 20.",
+   "maxPoints": 1,
+   "topic": "HW",
+   "topicName": "Компьютер құрылғылары",
+   "level": null
+  },
+  {
+   "position": 17,
+   "type": "single",
+   "body": {
+    "text": "JavaScript коды берілген. Веб-бетте не көрсетіледі?",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "cbdead3ecd2eba2d.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "ABAABAF"
+    },
+    {
+     "id": "B",
+     "text": "ABAABAB"
+    },
+    {
+     "id": "C",
+     "text": "ABAABA"
+    },
+    {
+     "id": "D",
+     "text": "AABABAF"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "3 A, 5 B, 6 A, 9 A, 10 B, 12 A, 15 F.",
+   "maxPoints": 1,
+   "topic": "WEB",
+   "topicName": "JavaScript: тармақталу",
+   "level": null
+  },
+  {
+   "position": 18,
+   "type": "single",
+   "body": {
+    "text": "Программаның орындалу нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "b096680bc795f64b.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "[1, 3, 5, 5, 6]"
+    },
+    {
+     "id": "B",
+     "text": "[2, 4, 6, 5, 6]"
+    },
+    {
+     "id": "C",
+     "text": "[1, 3, 5, 6]"
+    },
+    {
+     "id": "D",
+     "text": "[1, 3, 5, 4, 5]"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "[1, 3, 5] + [5, 6].",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Тізімдер, кесінділер",
+   "level": null
+  },
+  {
+   "position": 19,
+   "type": "single",
+   "body": {
+    "text": "Үш айнымалыдан тұратын өрнек тек екі жиында ғана ақиқат: (A, B, C) = (1, 0, 1) және (1, 1, 1). Өрнекті көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "A ∧ ¬B ∧ C"
+    },
+    {
+     "id": "B",
+     "text": "A ∨ C"
+    },
+    {
+     "id": "C",
+     "text": "A ∧ C"
+    },
+    {
+     "id": "D",
+     "text": "(A ∧ C) ∨ B"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "A ∧ ¬B ∧ C — тек бір жиын; A ∨ C — алты жиын.",
+   "maxPoints": 1,
+   "topic": "LOG",
+   "topicName": "Логикалық өрнектер",
+   "level": null
+  },
+  {
+   "position": 20,
+   "type": "single",
+   "body": {
+    "text": "Программаның орындалу нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "6f970f2b48ecaa37.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "nohtyP"
+    },
+    {
+     "id": "B",
+     "text": "otPyhn"
+    },
+    {
+     "id": "C",
+     "text": "Ptoyhn"
+    },
+    {
+     "id": "D",
+     "text": "Pytohn"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "Жұп индекстегі әріптер басына, тақ индекстегілер соңына жазылады: P, Py, tPy, tPyh, otPyh, otPyhn.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Жолдармен жұмыс",
+   "level": null
+  },
+  {
+   "position": 21,
+   "type": "single",
+   "body": {
+    "text": "24 Мбит/с арнамен бір мезгілде екі файл жүктеле бастады: 30 МБ және 15 МБ. Арна екі файл арасында тең бөлінеді, ал біреуі жүктеліп болғанда бүкіл арна екіншісіне беріледі. 30 МБ файл неше секундта толық жүктеледі (1 МБ = 8 Мбит)?"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "10 с"
+    },
+    {
+     "id": "B",
+     "text": "20 с"
+    },
+    {
+     "id": "C",
+     "text": "15 с"
+    },
+    {
+     "id": "D",
+     "text": "30 с"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "10 с ішінде әрқайсысы 120 Мбит алады; қалған 120 Мбит 24 Мбит/с-пен 5 с.",
+   "maxPoints": 1,
+   "topic": "NET",
+   "topicName": "Өткізу қабілеті",
+   "level": null
+  },
+  {
+   "position": 22,
+   "type": "single",
+   "body": {
+    "text": "shops кестесі берілген. Сұраныс нәтижесінде неше жол шығады?",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "75ec7f7595943b6b.png"
+     },
+     {
+      "type": "image",
+      "src": "4b3ff5b362a6e7cb.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "1"
+    },
+    {
+     "id": "B",
+     "text": "2"
+    },
+    {
+     "id": "C",
+     "text": "3"
+    },
+    {
+     "id": "D",
+     "text": "0"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "area > 50: Астана — 2, Алматы — 1, Шымкент — 1.",
+   "maxPoints": 1,
+   "topic": "SQL",
+   "topicName": "SQL: WHERE мен HAVING айырмашылығы",
+   "level": null
+  },
+  {
+   "position": 23,
+   "type": "single",
+   "body": {
+    "text": "Программаның орындалу нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "07d51a1759e68284.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "abc 3"
+    },
+    {
+     "id": "B",
+     "text": "aaabcc 6"
+    },
+    {
+     "id": "C",
+     "text": "a3b1c2 6"
+    },
+    {
+     "id": "D",
+     "text": "aaabbc 6"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "«a»·3 + «b»·1 + «c»·2.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Жолдармен жұмыс",
+   "level": null
+  },
+  {
+   "position": 24,
+   "type": "single",
+   "body": {
+    "text": "HTML коды берілген. Браузерде мәтін неше жолда көрсетіледі?",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "fac3eaa046a2663e.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "1"
+    },
+    {
+     "id": "B",
+     "text": "2"
+    },
+    {
+     "id": "C",
+     "text": "3"
+    },
+    {
+     "id": "D",
+     "text": "4"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "br жолды ауыстырады; әр p жаңа абзацтан басталады.",
+   "maxPoints": 1,
+   "topic": "WEB",
+   "topicName": "HTML тегтері",
+   "level": null
+  },
+  {
+   "position": 25,
+   "type": "single",
+   "body": {
+    "text": "101010₂ санын 4-ке бөлгендегі қалдық:"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "0"
+    },
+    {
+     "id": "B",
+     "text": "1"
+    },
+    {
+     "id": "C",
+     "text": "3"
+    },
+    {
+     "id": "D",
+     "text": "2"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "42 = 4·10 + 2; екілікте соңғы екі цифр — 10₂.",
+   "maxPoints": 1,
+   "topic": "NUM",
+   "topicName": "Екілік санау жүйесі",
+   "level": null
+  },
+  {
+   "position": 26,
+   "type": "context",
+   "body": {
+    "text": "Программа экранға не шығарады?",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Төмендегі функция жолдағы жақшалардың дұрыс қойылғанын тексереді: әр ашылған жақша ( немесе [ тізімге (стекке) қосылады, ал жабылған жақша кездескенде ол стектің соңғы элементімен жұп құруы керек. Жақшадан басқа таңбалар есепке алынбайды."
+      },
+      {
+       "type": "image",
+       "src": "cbb7dd0a8f5f6fa4.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "[True, False, False, True]"
+    },
+    {
+     "id": "B",
+     "text": "[True, False, True, True]"
+    },
+    {
+     "id": "C",
+     "text": "[True, True, False, True]"
+    },
+    {
+     "id": "D",
+     "text": "[False, False, False, True]"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "(] — жұп сәйкес емес; (() — стекте бір жақша қалады.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Контекст — трассировка",
+   "level": null
+  },
+  {
+   "position": 27,
+   "type": "context",
+   "body": {
+    "text": "check(\"([()])\") шақырылғанда 6-жол (st.append(ch)) неше рет орындалады?",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Төмендегі функция жолдағы жақшалардың дұрыс қойылғанын тексереді: әр ашылған жақша ( немесе [ тізімге (стекке) қосылады, ал жабылған жақша кездескенде ол стектің соңғы элементімен жұп құруы керек. Жақшадан басқа таңбалар есепке алынбайды."
+      },
+      {
+       "type": "image",
+       "src": "cbb7dd0a8f5f6fa4.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "6"
+    },
+    {
+     "id": "B",
+     "text": "3"
+    },
+    {
+     "id": "C",
+     "text": "2"
+    },
+    {
+     "id": "D",
+     "text": "4"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "Үш ашылатын жақша.",
+   "maxPoints": 1,
+   "topic": "PYLOOP",
+   "topicName": "Контекст — цикл ішіндегі әрекет",
+   "level": null
+  },
+  {
+   "position": 28,
+   "type": "context",
+   "body": {
+    "text": "11-жолдағы return len(st) == 0 нұсқауы return True деп өзгертілсе, tests тізімі үшін қай жолдың нәтижесі өзгереді?",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Төмендегі функция жолдағы жақшалардың дұрыс қойылғанын тексереді: әр ашылған жақша ( немесе [ тізімге (стекке) қосылады, ал жабылған жақша кездескенде ол стектің соңғы элементімен жұп құруы керек. Жақшадан басқа таңбалар есепке алынбайды."
+      },
+      {
+       "type": "image",
+       "src": "cbb7dd0a8f5f6fa4.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "\"([])\""
+    },
+    {
+     "id": "B",
+     "text": "\"(]\""
+    },
+    {
+     "id": "C",
+     "text": "\"(()\""
+    },
+    {
+     "id": "D",
+     "text": "\"a[b(c)]d\""
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "Тек «(()» стекте артық жақшамен аяқталады.",
+   "maxPoints": 1,
+   "topic": "PYLOOP",
+   "topicName": "Контекст — шарттың рөлі",
+   "level": null
+  },
+  {
+   "position": 29,
+   "type": "context",
+   "body": {
+    "text": "check функциясы True қайтаратын жолды көрсетіңіз.",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Төмендегі функция жолдағы жақшалардың дұрыс қойылғанын тексереді: әр ашылған жақша ( немесе [ тізімге (стекке) қосылады, ал жабылған жақша кездескенде ол стектің соңғы элементімен жұп құруы керек. Жақшадан басқа таңбалар есепке алынбайды."
+      },
+      {
+       "type": "image",
+       "src": "cbb7dd0a8f5f6fa4.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "\"[(])\""
+    },
+    {
+     "id": "B",
+     "text": "\")(\""
+    },
+    {
+     "id": "C",
+     "text": "\"[[]\""
+    },
+    {
+     "id": "D",
+     "text": "\"(()[])\""
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "«[(])» — жұптар қиылысады.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Контекст — кері есеп",
+   "level": null
+  },
+  {
+   "position": 30,
+   "type": "context",
+   "body": {
+    "text": "check(\"(([]))[]\") орындалғанда st тізімінің ұзындығы ең көп дегенде нешеге жетеді?",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Төмендегі функция жолдағы жақшалардың дұрыс қойылғанын тексереді: әр ашылған жақша ( немесе [ тізімге (стекке) қосылады, ал жабылған жақша кездескенде ол стектің соңғы элементімен жұп құруы керек. Жақшадан басқа таңбалар есепке алынбайды."
+      },
+      {
+       "type": "image",
+       "src": "cbb7dd0a8f5f6fa4.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "2"
+    },
+    {
+     "id": "B",
+     "text": "4"
+    },
+    {
+     "id": "C",
+     "text": "8"
+    },
+    {
+     "id": "D",
+     "text": "3"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "( ( [ — үш элемент.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Контекст — стектің күйі",
+   "level": null
+  },
+  {
+   "position": 31,
+   "type": "matching",
+   "body": {
+    "text": "A1 = 49, A2 = 3. Формулалардың нәтижесін анықтаңыз.",
+    "left": [
+     {
+      "id": "1",
+      "text": "=КОРЕНЬ(A1)+A2"
+     },
+     {
+      "id": "2",
+      "text": "=СТЕПЕНЬ(A2;3)−A1"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "52"
+    },
+    {
+     "id": "B",
+     "text": "10"
+    },
+    {
+     "id": "C",
+     "text": "22"
+    },
+    {
+     "id": "D",
+     "text": "−22"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "B",
+     "2": "D"
+    }
+   },
+   "explanation": "7 + 3; 27 − 49. 2–D",
+   "maxPoints": 2,
+   "topic": "EXCEL",
+   "topicName": "Excel: КОРЕНЬ, СТЕПЕНЬ",
+   "level": null
+  },
+  {
+   "position": 32,
+   "type": "matching",
+   "body": {
+    "text": "Python программаларының нәтижесін анықтаңыз.",
+    "left": [
+     {
+      "id": "1",
+      "text": "",
+      "images": [
+       "17e30ae811f0309b.png"
+      ]
+     },
+     {
+      "id": "2",
+      "text": "",
+      "images": [
+       "7258aa41bff6eaf5.png"
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "16"
+    },
+    {
+     "id": "B",
+     "text": "15"
+    },
+    {
+     "id": "C",
+     "text": "123"
+    },
+    {
+     "id": "D",
+     "text": "15.9"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "B",
+     "2": "C"
+    }
+   },
+   "explanation": "int(3.9) = 3 — бөлшек бөлігі тасталады; жолдар біріктіріледі. 2–C",
+   "maxPoints": 2,
+   "topic": "PYALG",
+   "topicName": "Типтерді түрлендіру",
+   "level": null
+  },
+  {
+   "position": 33,
+   "type": "matching",
+   "body": {
+    "text": "Сандарды көрсетілген санау жүйесіне аударыңыз.",
+    "left": [
+     {
+      "id": "1",
+      "text": "1101011₂ санының сегіздік жазылуы"
+     },
+     {
+      "id": "2",
+      "text": "3A₁₆ санының екілік жазылуы"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "135₈"
+    },
+    {
+     "id": "B",
+     "text": "111010₂"
+    },
+    {
+     "id": "C",
+     "text": "101110₂"
+    },
+    {
+     "id": "D",
+     "text": "153₈"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "D",
+     "2": "B"
+    }
+   },
+   "explanation": "1101011₂=001 101 011₂=153₈. 3A₁₆=0011 1010₂=111010₂. 2–B",
+   "maxPoints": 2,
+   "topic": "NUM",
+   "topicName": "Санау жүйелері",
+   "level": null
+  },
+  {
+   "position": 34,
+   "type": "matching",
+   "body": {
+    "text": "Құрылғылардың жұмыс уақытын есептеңіз (минутпен).",
+    "left": [
+     {
+      "id": "1",
+      "text": "Сканер бір бетті 6 секундта сканерлейді. 45 бет"
+     },
+     {
+      "id": "2",
+      "text": "Принтер минутына 30 бет басады. 120 беттік кітап 2 данада"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "8"
+    },
+    {
+     "id": "B",
+     "text": "4,5"
+    },
+    {
+     "id": "C",
+     "text": "7,5"
+    },
+    {
+     "id": "D",
+     "text": "270"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "B",
+     "2": "A"
+    }
+   },
+   "explanation": "45·6 / 60; 240 / 30. 2–A",
+   "maxPoints": 2,
+   "topic": "HW",
+   "topicName": "Компьютер құрылғылары",
+   "level": null
+  },
+  {
+   "position": 35,
+   "type": "matching",
+   "body": {
+    "text": "cinema кестесі берілген. Сұраныстардың нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "5fa9f28fc04efdb5.png"
+     }
+    ],
+    "left": [
+     {
+      "id": "1",
+      "text": "",
+      "images": [
+       "751021839bb56865.png"
+      ]
+     },
+     {
+      "id": "2",
+      "text": "",
+      "images": [
+       "9fdc5098f0285ca0.png"
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "230"
+    },
+    {
+     "id": "B",
+     "text": "200"
+    },
+    {
+     "id": "C",
+     "text": "250"
+    },
+    {
+     "id": "D",
+     "text": "100"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "A",
+     "2": "B"
+    }
+   },
+   "explanation": "2-зал: 120 + 110; 1-залдан басқасы: 300 − 100. 2–B",
+   "maxPoints": 2,
+   "topic": "SQL",
+   "topicName": "SQL: SUM, MAX, MIN, NOT",
+   "level": null
+  },
+  {
+   "position": 36,
+   "type": "multiple",
+   "body": {
+    "text": "Ондық жүйеде 100-ден кіші сандарды көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "1100100₂"
+    },
+    {
+     "id": "B",
+     "text": "143₈"
+    },
+    {
+     "id": "C",
+     "text": "64₁₆"
+    },
+    {
+     "id": "D",
+     "text": "1100011₂"
+    },
+    {
+     "id": "E",
+     "text": "144₈"
+    },
+    {
+     "id": "F",
+     "text": "63₁₆"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "B",
+     "D",
+     "F"
+    ]
+   },
+   "explanation": "100, 99, 100, 99, 100, 99. D, F",
+   "maxPoints": 2,
+   "topic": "NUM",
+   "topicName": "Санау жүйелері",
+   "level": null
+  },
+  {
+   "position": 37,
+   "type": "multiple",
+   "body": {
+    "text": "Жергілікті желіге (LAN) мысал бола алатындарды көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "мектептің компьютер сыныбындағы желі"
+    },
+    {
+     "id": "B",
+     "text": "Интернет"
+    },
+    {
+     "id": "C",
+     "text": "бір кеңседегі компьютерлер желісі"
+    },
+    {
+     "id": "D",
+     "text": "қаладағы банк бөлімшелерінің желісі"
+    },
+    {
+     "id": "E",
+     "text": "үйдегі Wi-Fi желісі"
+    },
+    {
+     "id": "F",
+     "text": "елдер арасындағы желі"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A",
+     "C",
+     "E"
+    ]
+   },
+   "explanation": "Қала ауқымы — MAN; ел/әлем ауқымы — WAN. C, E",
+   "maxPoints": 2,
+   "topic": "NET",
+   "topicName": "Компьютерлік желілер",
+   "level": null
+  },
+  {
+   "position": 38,
+   "type": "multiple",
+   "body": {
+    "text": "A1 ұяшығында 31.01.2026 күні жазылған. Нәтижесі 2026 жылғы ақпан айындағы күн болатын формулаларды көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "=A1+1"
+    },
+    {
+     "id": "B",
+     "text": "=A1+31"
+    },
+    {
+     "id": "C",
+     "text": "=A1+29"
+    },
+    {
+     "id": "D",
+     "text": "=A1+30"
+    },
+    {
+     "id": "E",
+     "text": "=A1-1"
+    },
+    {
+     "id": "F",
+     "text": "=A1+35"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A"
+    ]
+   },
+   "explanation": "2026 жыл кібісе емес: 31 қаңтарға 1 күн қосқанда 1 ақпан, 29 күн қосқанда 1 наурыз шығады. +31 және +35 те наурызға түседі; −1 — қаңтар.",
+   "maxPoints": 2,
+   "topic": "EXCEL",
+   "topicName": "Excel: күн мен уақыт типі",
+   "level": null
+  },
+  {
+   "position": 39,
+   "type": "multiple",
+   "body": {
+    "text": "staff кестесі берілген. Нұсқау орындалғанда bonus мәні өзгеретін қызметкерлерді көрсетіңіз (AND операциясы OR-дан бұрын орындалады).",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "891ca79e0a2065a9.png"
+     },
+     {
+      "type": "image",
+      "src": "717724ed74ba8b60.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "Айбар"
+    },
+    {
+     "id": "B",
+     "text": "Бибігүл"
+    },
+    {
+     "id": "C",
+     "text": "Дәулет"
+    },
+    {
+     "id": "D",
+     "text": "Елнұр"
+    },
+    {
+     "id": "E",
+     "text": "Жанар"
+    },
+    {
+     "id": "F",
+     "text": "Ислам"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A",
+     "B",
+     "C"
+    ]
+   },
+   "explanation": "IT — Айбар, Дәулет; exp > 5 және bonus < 50 — Бибігүл. B, C",
+   "maxPoints": 2,
+   "topic": "SQL",
+   "topicName": "SQL: UPDATE, AND/OR",
+   "level": null
+  },
+  {
+   "position": 40,
+   "type": "multiple",
+   "body": {
+    "text": "Экранға 1-2-3 жолын шығаратын нұсқауларды көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "print(\"1\" + \"-2\" + \"-3\")"
+    },
+    {
+     "id": "B",
+     "text": "print(1, 2, 3, sep=\":\")"
+    },
+    {
+     "id": "C",
+     "text": "print(\"1-2-3\")"
+    },
+    {
+     "id": "D",
+     "text": "print(\"1\", \"2\", \"3\")"
+    },
+    {
+     "id": "E",
+     "text": "print(1, \"-\", 2, \"-\", 3)"
+    },
+    {
+     "id": "F",
+     "text": "print(1-2-3)"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A",
+     "C"
+    ]
+   },
+   "explanation": "Дайын «1-2-3» жолы және «1»+«-2»+«-3» біріктіруі керек мәтінді шығарады. Басқа C     нұсқаларда бөлгіштер не есептелетін өрнек өзгеше.",
+   "maxPoints": 2,
+   "topic": "PYALG",
+   "topicName": "Python print",
+   "level": null
+  }
+ ]
+}

@@ -391,6 +391,48 @@ table.data th {
   flex-wrap: wrap;
 }
 
+.match-left {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.match-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.match-option {
+  padding: 8px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.option-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.item-img {
+  display: block;
+  max-width: min(100%, 640px);
+  height: auto;
+  margin: 8px 0 12px;
+  border-radius: 6px;
+}
+
+.option .item-img,
+.match-option .item-img {
+  max-height: 220px;
+  width: auto;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
 .match-row select {
   padding: 8px;
   border-radius: 8px;
