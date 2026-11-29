@@ -1,0 +1,1627 @@
+{
+ "number": 32,
+ "source": "book",
+ "items": [
+  {
+   "position": 1,
+   "type": "single",
+   "body": {
+    "text": "nums.txt файлының мазмұны: «3 5», «10 2», «7 7» (әрқайсысы жеке жолда). Программа нәтижесі:",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "37a771b1ab91f6d3.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "12 2"
+    },
+    {
+     "id": "B",
+     "text": "14 3"
+    },
+    {
+     "id": "C",
+     "text": "14 2"
+    },
+    {
+     "id": "D",
+     "text": "8 1"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "Қосындылар: 8, 12, 14.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Файлдармен жұмыс",
+   "level": null
+  },
+  {
+   "position": 2,
+   "type": "single",
+   "body": {
+    "text": "«Оқушылар» кестесінің әр жолында сынып жетекшісінің аты-жөні мен телефоны қайталанып жазылады. Қайталануды жою үшін деректер қорын қалай өзгерткен дұрыс?"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "жетекшілер туралы деректерді бөлек кестеге шығарып, кестелерді кілт арқылы байланыстыру"
+    },
+    {
+     "id": "B",
+     "text": "телефон өрісін жою"
+    },
+    {
+     "id": "C",
+     "text": "барлық деректерді бір мәтіндік өріске біріктіру"
+    },
+    {
+     "id": "D",
+     "text": "оқушылар кестесін сынып бойынша сұрыптау"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "Жетекшілерді бөлек кестеге шығарып, кілтпен байланыстыру қайталанатын аты-жөн мен телефон деректерін азайтады.",
+   "maxPoints": 1,
+   "topic": "DB",
+   "topicName": "Реляциондық ДҚ: кестелерді байланыстыру",
+   "level": null
+  },
+  {
+   "position": 3,
+   "type": "single",
+   "body": {
+    "text": "Программаның орындалу нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "f554ef7e051b1961.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "[1, 2, 3]"
+    },
+    {
+     "id": "B",
+     "text": "[4, 3, 2]"
+    },
+    {
+     "id": "C",
+     "text": "[3, 4, 5]"
+    },
+    {
+     "id": "D",
+     "text": "[2, 3, 4]"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "[5, 4, 3, 2, 1] → [4, 3, 2] → [2, 3, 4].",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Сұрыптау",
+   "level": null
+  },
+  {
+   "position": 4,
+   "type": "single",
+   "body": {
+    "text": "Мектеп серверінен 10 оқушы бір мезгілде әрқайсысы 30 МБ файлды жүктеп жатыр. Сервер арнасының 100 Мбит/с жылдамдығы оқушылар арасында тең бөлінеді. Әр оқушы файлды неше секундта жүктейді (1 МБ = 8 Мбит)?"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "2,4 с"
+    },
+    {
+     "id": "B",
+     "text": "24 с"
+    },
+    {
+     "id": "C",
+     "text": "240 с"
+    },
+    {
+     "id": "D",
+     "text": "3 с"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "Әр оқушыға 10 Мбит/с; 240 Мбит / 10.",
+   "maxPoints": 1,
+   "topic": "NET",
+   "topicName": "Өткізу қабілеті",
+   "level": null
+  },
+  {
+   "position": 5,
+   "type": "single",
+   "body": {
+    "text": "D2 ұяшығындағы формула D3-ке көшірілді, ұяшықтардың пішімі — пайыздық. D3 ұяшығындағы нәтиже:",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "538e08f25b0730f4.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "25%"
+    },
+    {
+     "id": "B",
+     "text": "40%"
+    },
+    {
+     "id": "C",
+     "text": "20%"
+    },
+    {
+     "id": "D",
+     "text": "100%"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "D3: =(C3-B3)/$B$2 = 100 / 250; $B$2 көшірілгенде өзгермейді.",
+   "maxPoints": 1,
+   "topic": "EXCEL",
+   "topicName": "Excel: абсолютті сілтеме",
+   "level": null
+  },
+  {
+   "position": 6,
+   "type": "single",
+   "body": {
+    "text": "Ағымдағы бума — C:\\Мектеп\\10А. Салыстырмалы түрде ..\\9Б\\тест.txt деп жазылған файлдың толық аты:"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "C:\\Мектеп\\10А\\9Б\\тест.txt"
+    },
+    {
+     "id": "B",
+     "text": "C:\\9Б\\тест.txt"
+    },
+    {
+     "id": "C",
+     "text": "C:\\Мектеп\\9Б\\тест.txt"
+    },
+    {
+     "id": "D",
+     "text": "C:\\Мектеп\\10А\\..\\тест.txt"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": ".. — бір деңгей жоғары бума (C:\\Мектеп).",
+   "maxPoints": 1,
+   "topic": "OS",
+   "topicName": "Файлдық жүйе",
+   "level": null
+  },
+  {
+   "position": 7,
+   "type": "single",
+   "body": {
+    "text": "Сегіздік жазылуы үш таңбалы, ал он алтылық жазылуы екі таңбалы болатын сандардың ең үлкені мен ең кішісінің айырмасы:"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "191"
+    },
+    {
+     "id": "B",
+     "text": "447"
+    },
+    {
+     "id": "C",
+     "text": "239"
+    },
+    {
+     "id": "D",
+     "text": "255"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "Сегіздікте 3 таңба: 64–511; оналтылықта 2 таңба: 16–255; ортақ бөлігі 64–255.",
+   "maxPoints": 1,
+   "topic": "NUM",
+   "topicName": "Санау жүйелері",
+   "level": null
+  },
+  {
+   "position": 8,
+   "type": "single",
+   "body": {
+    "text": "Бағдарланған граф берілген. A төбесінен F төбесіне баратын әртүрлі жолдар саны:",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "2a2b35c0c63ec99e.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "6"
+    },
+    {
+     "id": "B",
+     "text": "4"
+    },
+    {
+     "id": "C",
+     "text": "5"
+    },
+    {
+     "id": "D",
+     "text": "8"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "D-ден 2 жол, E-ден 1 жол; B-ден 3, C-ден 3.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Граф",
+   "level": null
+  },
+  {
+   "position": 9,
+   "type": "single",
+   "body": {
+    "text": "div элементінің қаріп өлшемі 20px. Оның ішіндегі p элементіне font-size: 0.8em, ал p ішіндегі span элементіне font-size: 1.5em берілген. span мәтінінің қаріп өлшемі:"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "30px"
+    },
+    {
+     "id": "B",
+     "text": "24px"
+    },
+    {
+     "id": "C",
+     "text": "16px"
+    },
+    {
+     "id": "D",
+     "text": "2.3em"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "20·0,8 = 16px; 16·1,5 = 24px.",
+   "maxPoints": 1,
+   "topic": "WEB",
+   "topicName": "CSS: салыстырмалы өлшем",
+   "level": null
+  },
+  {
+   "position": 10,
+   "type": "single",
+   "body": {
+    "text": "Программаның орындалу нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "b624a4005d3f1d70.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "10 7"
+    },
+    {
+     "id": "B",
+     "text": "4 7"
+    },
+    {
+     "id": "C",
+     "text": "10 12"
+    },
+    {
+     "id": "D",
+     "text": "2026 7"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "2 + 0 + 2 + 6; Ұ, Б, Т, и, н, ф, о.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Жолдармен жұмыс",
+   "level": null
+  },
+  {
+   "position": 11,
+   "type": "single",
+   "body": {
+    "text": "11₂ · 11₂ · 11₂ көбейтіндісін екілік жүйеде жазыңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "111111₂"
+    },
+    {
+     "id": "B",
+     "text": "11011₂"
+    },
+    {
+     "id": "C",
+     "text": "1001₂"
+    },
+    {
+     "id": "D",
+     "text": "10011₂"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "3·3·3 = 27 = 11011₂.",
+   "maxPoints": 1,
+   "topic": "NUM",
+   "topicName": "Екілік арифметика",
+   "level": null
+  },
+  {
+   "position": 12,
+   "type": "single",
+   "body": {
+    "text": "Программаның орындалу нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "d81b6344db6fdfe9.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "42"
+    },
+    {
+     "id": "B",
+     "text": "12"
+    },
+    {
+     "id": "C",
+     "text": "24"
+    },
+    {
+     "id": "D",
+     "text": "21"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "[2, 8, 14].",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Функциялар",
+   "level": null
+  },
+  {
+   "position": 13,
+   "type": "single",
+   "body": {
+    "text": "Компьютердің IPv4 мекенжайы екілік түрде берілген: 11000000.10101000.00000001.00000001. Оның ондық жазылуы:"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "192.168.1.1"
+    },
+    {
+     "id": "B",
+     "text": "192.168.0.1"
+    },
+    {
+     "id": "C",
+     "text": "193.168.1.1"
+    },
+    {
+     "id": "D",
+     "text": "192.170.1.1"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "11000000 = 192, 10101000 = 168.",
+   "maxPoints": 1,
+   "topic": "NUM",
+   "topicName": "IP-мекенжай + екілік жүйе",
+   "level": null
+  },
+  {
+   "position": 14,
+   "type": "single",
+   "body": {
+    "text": "Рекурсивті функцияның нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "a1ed7ac57dd26fdb.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "4"
+    },
+    {
+     "id": "B",
+     "text": "3"
+    },
+    {
+     "id": "C",
+     "text": "45"
+    },
+    {
+     "id": "D",
+     "text": "6"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "Функция екілік жазудағы бірліктерді санайды: 45 = 101101₂.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Рекурсия",
+   "level": null
+  },
+  {
+   "position": 15,
+   "type": "single",
+   "body": {
+    "text": "A1 ұяшығында 13 саны бар. B1 ұяшығындағы формуланың нәтижесі:",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "986e934501124b11.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "жұп үлкен"
+    },
+    {
+     "id": "B",
+     "text": "тақ кіші"
+    },
+    {
+     "id": "C",
+     "text": "тақ үлкен"
+    },
+    {
+     "id": "D",
+     "text": "тақ үлкен 13"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "ОСТАТ(13; 2) = 1; 13 > 10.",
+   "maxPoints": 1,
+   "topic": "EXCEL",
+   "topicName": "Excel: ЕСЛИ, ОСТАТ, &",
+   "level": null
+  },
+  {
+   "position": 16,
+   "type": "single",
+   "body": {
+    "text": "Үш айнымалыдан тұратын F өрнегі A = 1 болғанда B-ның мәніне, ал A = 0 болғанда C-ның мәніне тең. F өрнегін көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "(A ∨ B) ∧ (¬A ∨ C)"
+    },
+    {
+     "id": "B",
+     "text": "(A ∧ B) ∨ (¬A ∧ C)"
+    },
+    {
+     "id": "C",
+     "text": "(A ∧ C) ∨ (¬A ∧ B)"
+    },
+    {
+     "id": "D",
+     "text": "(A ∧ B) ∨ C"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "A = 1: B ∨ 0 = B; A = 0: 0 ∨ C = C.",
+   "maxPoints": 1,
+   "topic": "LOG",
+   "topicName": "Логикалық өрнектер",
+   "level": null
+  },
+  {
+   "position": 17,
+   "type": "single",
+   "body": {
+    "text": "Программаның орындалу нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "cf270e066a5c14bb.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "8 10"
+    },
+    {
+     "id": "B",
+     "text": "6 16"
+    },
+    {
+     "id": "C",
+     "text": "8 16"
+    },
+    {
+     "id": "D",
+     "text": "9 16"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "6, 3, 10, 5, 16, 8, 4, 2, 1.",
+   "maxPoints": 1,
+   "topic": "PYLOOP",
+   "topicName": "While циклі",
+   "level": null
+  },
+  {
+   "position": 18,
+   "type": "single",
+   "body": {
+    "text": "Екілік жазылуы 6 таңбалы және ондағы бірліктер саны нөлдер санына тең болатын ең кіші сан:"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "32"
+    },
+    {
+     "id": "B",
+     "text": "35"
+    },
+    {
+     "id": "C",
+     "text": "7"
+    },
+    {
+     "id": "D",
+     "text": "56"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "100011₂ = 35.",
+   "maxPoints": 1,
+   "topic": "NUM",
+   "topicName": "Екілік санау жүйесі",
+   "level": null
+  },
+  {
+   "position": 19,
+   "type": "single",
+   "body": {
+    "text": "tours кестесі берілген. Сұраныстың нәтижесі:",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "67b35b8d82e7660b.png"
+     },
+     {
+      "type": "image",
+      "src": "628e3391aa6aa579.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "1"
+    },
+    {
+     "id": "B",
+     "text": "3"
+    },
+    {
+     "id": "C",
+     "text": "4"
+    },
+    {
+     "id": "D",
+     "text": "2"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "Шарт: days ≥ 5 және price ≤ 80000 — Бурабай мен Түркістан.",
+   "maxPoints": 1,
+   "topic": "SQL",
+   "topicName": "SQL: NOT, OR",
+   "level": null
+  },
+  {
+   "position": 20,
+   "type": "single",
+   "body": {
+    "text": "1000 таңбадан тұратын хабардың алфавитінде 17 таңба бар, әр таңба бірдей ең аз бит санымен кодталады. Алфавиттен бір таңба алынып тасталды, хабардағы таңбалар саны өзгерген жоқ. Хабардың көлемі неше битке азаяды?"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "0"
+    },
+    {
+     "id": "B",
+     "text": "62,5"
+    },
+    {
+     "id": "C",
+     "text": "1"
+    },
+    {
+     "id": "D",
+     "text": "1000"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "17 таңба — 5 бит, 16 таңба — 4 бит; 1000·1.",
+   "maxPoints": 1,
+   "topic": "INFO",
+   "topicName": "Алфавиттік әдіс",
+   "level": null
+  },
+  {
+   "position": 21,
+   "type": "single",
+   "body": {
+    "text": "olympiad кестесі берілген. Сұраныс нәтижесіндегі бірінші жол:",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "9e9500d1881ab233.png"
+     },
+     {
+      "type": "image",
+      "src": "f7d71260babbd1c8.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "Айбек"
+    },
+    {
+     "id": "B",
+     "text": "Дамир"
+    },
+    {
+     "id": "C",
+     "text": "Бекзат"
+    },
+    {
+     "id": "D",
+     "text": "Гүлім"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "Бекзаттың орташасы ең үлкен, бірақ ең төмен баллы 55; Дамир — 85.",
+   "maxPoints": 1,
+   "topic": "SQL",
+   "topicName": "SQL: GROUP BY, HAVING, ORDER BY",
+   "level": null
+  },
+  {
+   "position": 22,
+   "type": "single",
+   "body": {
+    "text": "Желі арқылы 1 минутта 45 МБ дерек жіберілді. Арнаның жылдамдығы (1 МБ = 8 Мбит):"
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "0,75 Мбит/с"
+    },
+    {
+     "id": "B",
+     "text": "45 Мбит/с"
+    },
+    {
+     "id": "C",
+     "text": "360 Мбит/с"
+    },
+    {
+     "id": "D",
+     "text": "6 Мбит/с"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "45·8 / 60.",
+   "maxPoints": 1,
+   "topic": "NET",
+   "topicName": "Өткізу қабілеті",
+   "level": null
+  },
+  {
+   "position": 23,
+   "type": "single",
+   "body": {
+    "text": "JavaScript коды берілген. Веб-бетте не көрсетіледі?",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "77c238de673d20dc.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "10"
+    },
+    {
+     "id": "B",
+     "text": "1234"
+    },
+    {
+     "id": "C",
+     "text": "4321"
+    },
+    {
+     "id": "D",
+     "text": "0"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "Сан кері ретпен жиналады.",
+   "maxPoints": 1,
+   "topic": "WEB",
+   "topicName": "JavaScript: while",
+   "level": null
+  },
+  {
+   "position": 24,
+   "type": "single",
+   "body": {
+    "text": "fuel кестесі берілген. Нұсқаулар ретімен орындалды. Соңғы сұраныстың нәтижесі:",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "1deac15b4db56736.png"
+     },
+     {
+      "type": "image",
+      "src": "a088c9e1dcb507da.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "75"
+    },
+    {
+     "id": "B",
+     "text": "100"
+    },
+    {
+     "id": "C",
+     "text": "115"
+    },
+    {
+     "id": "D",
+     "text": "90"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "15→30, 10→20; 30 + 20 + 25 + 40.",
+   "maxPoints": 1,
+   "topic": "SQL",
+   "topicName": "SQL: UPDATE, SUM",
+   "level": null
+  },
+  {
+   "position": 25,
+   "type": "single",
+   "body": {
+    "text": "HTML коды берілген. Браузерде «Химия» сөзінің алдында қандай белгі тұрады?",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "352522bb11d7bcf4.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "III"
+    },
+    {
+     "id": "B",
+     "text": "IV"
+    },
+    {
+     "id": "C",
+     "text": "V"
+    },
+    {
+     "id": "D",
+     "text": "VI"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "IV, V, VI.",
+   "maxPoints": 1,
+   "topic": "WEB",
+   "topicName": "HTML тізімдері",
+   "level": null
+  },
+  {
+   "position": 26,
+   "type": "context",
+   "body": {
+    "text": "Программа экранға не шығарады?",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Мұғалімнің күнделікті кестесіндегі сабақтар (басталу сағаты, аяқталу сағаты) түрінде берілген. Программа уақыты қиылысатын немесе бір- біріне жалғасатын сабақтарды біріктіріп, мұғалім бос емес уақыт аралықтарының санын және бос емес сағаттардың жалпы санын табады."
+      },
+      {
+       "type": "image",
+       "src": "261b74f483edc5c5.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "5 8"
+    },
+    {
+     "id": "B",
+     "text": "3 6"
+    },
+    {
+     "id": "C",
+     "text": "3 7"
+    },
+    {
+     "id": "D",
+     "text": "2 6"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "[9, 11], [13, 16], [17, 18].",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Контекст — трассировка",
+   "level": null
+  },
+  {
+   "position": 27,
+   "type": "context",
+   "body": {
+    "text": "2-жол (lessons.sort()) жойылса, программа не шығарады?",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Мұғалімнің күнделікті кестесіндегі сабақтар (басталу сағаты, аяқталу сағаты) түрінде берілген. Программа уақыты қиылысатын немесе бір- біріне жалғасатын сабақтарды біріктіріп, мұғалім бос емес уақыт аралықтарының санын және бос емес сағаттардың жалпы санын табады."
+      },
+      {
+       "type": "image",
+       "src": "261b74f483edc5c5.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "3 6"
+    },
+    {
+     "id": "B",
+     "text": "4 7"
+    },
+    {
+     "id": "C",
+     "text": "3 5"
+    },
+    {
+     "id": "D",
+     "text": "5 8"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "(9, 11) қате түрде [13, 15] аралығына біріктіріледі.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Контекст — сұрыптаудың рөлі",
+   "level": null
+  },
+  {
+   "position": 28,
+   "type": "context",
+   "body": {
+    "text": "lessons тізіміне (11, 12) сабағы қосылды, ал 5-жолдағы <= белгісі < белгісіне ауыстырылды. Программа не шығарады?",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Мұғалімнің күнделікті кестесіндегі сабақтар (басталу сағаты, аяқталу сағаты) түрінде берілген. Программа уақыты қиылысатын немесе бір- біріне жалғасатын сабақтарды біріктіріп, мұғалім бос емес уақыт аралықтарының санын және бос емес сағаттардың жалпы санын табады."
+      },
+      {
+       "type": "image",
+       "src": "261b74f483edc5c5.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "3 7"
+    },
+    {
+     "id": "B",
+     "text": "4 7"
+    },
+    {
+     "id": "C",
+     "text": "4 8"
+    },
+    {
+     "id": "D",
+     "text": "3 8"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "11 < 11 жалған: [11, 12] бөлек аралық болады, бос емес уақыт өзгермейді.",
+   "maxPoints": 1,
+   "topic": "PYLOOP",
+   "topicName": "Контекст — шарттың өзгеруі",
+   "level": null
+  },
+  {
+   "position": 29,
+   "type": "context",
+   "body": {
+    "text": "Бастапқы тізімдегі (17, 18) сабағының орнына қай сабақ қойылса, busy мәні 8 болады?",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Мұғалімнің күнделікті кестесіндегі сабақтар (басталу сағаты, аяқталу сағаты) түрінде берілген. Программа уақыты қиылысатын немесе бір- біріне жалғасатын сабақтарды біріктіріп, мұғалім бос емес уақыт аралықтарының санын және бос емес сағаттардың жалпы санын табады."
+      },
+      {
+       "type": "image",
+       "src": "261b74f483edc5c5.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "(16, 18)"
+    },
+    {
+     "id": "B",
+     "text": "(15, 17)"
+    },
+    {
+     "id": "C",
+     "text": "(18, 20)"
+    },
+    {
+     "id": "D",
+     "text": "(17, 20)"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "(16, 18) және (15, 17) [13, 16] аралығымен бірігеді.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Контекст — кері есеп",
+   "level": null
+  },
+  {
+   "position": 30,
+   "type": "context",
+   "body": {
+    "text": "Бастапқы деректер бойынша merged тізіміндегі көршілес екі аралықтың арасындағы ең ұзақ бос уақыт неше сағат?",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Мұғалімнің күнделікті кестесіндегі сабақтар (басталу сағаты, аяқталу сағаты) түрінде берілген. Программа уақыты қиылысатын немесе бір- біріне жалғасатын сабақтарды біріктіріп, мұғалім бос емес уақыт аралықтарының санын және бос емес сағаттардың жалпы санын табады."
+      },
+      {
+       "type": "image",
+       "src": "261b74f483edc5c5.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "1"
+    },
+    {
+     "id": "B",
+     "text": "3"
+    },
+    {
+     "id": "C",
+     "text": "4"
+    },
+    {
+     "id": "D",
+     "text": "2"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "11-ден 13-ке дейін — 2 сағат; 16-дан 17-ге дейін — 1 сағат.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Контекст — нәтижені талдау",
+   "level": null
+  },
+  {
+   "position": 31,
+   "type": "matching",
+   "body": {
+    "text": "Жад түрлерін сипаттамасымен сәйкестендіріңіз.",
+    "left": [
+     {
+      "id": "1",
+      "text": "Орындалып жатқан программа мен оның деректері уақытша сақталатын, компьютер өшкенде тазаланатын жад"
+     },
+     {
+      "id": "2",
+      "text": "Процессордың ішіндегі, деректер өңделер алдында орналастырылатын ең жылдам жад"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "қатты диск"
+    },
+    {
+     "id": "B",
+     "text": "регистр"
+    },
+    {
+     "id": "C",
+     "text": "тұрақты жад (ROM)"
+    },
+    {
+     "id": "D",
+     "text": "жедел жад (RAM)"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "D",
+     "2": "B"
+    }
+   },
+   "explanation": "RAM орындалып жатқан программа мен деректерді уақытша сақтайды. Регистр 2–B   процессордың ішіндегі ең жылдам жад ұяшығы.",
+   "maxPoints": 2,
+   "topic": "HW",
+   "topicName": "Компьютер жады",
+   "level": null
+  },
+  {
+   "position": 32,
+   "type": "matching",
+   "body": {
+    "text": "A1 = 7, B1 = 2. Формулалардың нәтижесін анықтаңыз.",
+    "left": [
+     {
+      "id": "1",
+      "text": "=СТЕПЕНЬ(B1;3)−A1"
+     },
+     {
+      "id": "2",
+      "text": "=ОСТАТ(A1*B1;5)"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "1"
+    },
+    {
+     "id": "B",
+     "text": "14"
+    },
+    {
+     "id": "C",
+     "text": "4"
+    },
+    {
+     "id": "D",
+     "text": "0"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "A",
+     "2": "C"
+    }
+   },
+   "explanation": "8 − 7; 14 mod 5. 2–C",
+   "maxPoints": 2,
+   "topic": "EXCEL",
+   "topicName": "Excel: СТЕПЕНЬ, ОСТАТ",
+   "level": null
+  },
+  {
+   "position": 33,
+   "type": "matching",
+   "body": {
+    "text": "Процессордың құрамдас бөліктерін қызметімен сәйкестендіріңіз.",
+    "left": [
+     {
+      "id": "1",
+      "text": "Арифметикалық және логикалық амалдарды орындайды"
+     },
+     {
+      "id": "2",
+      "text": "Компьютердің барлық бөліктерінің жұмысын басқарады"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "регистр"
+    },
+    {
+     "id": "B",
+     "text": "арифметикалық-логикалық құрылғы (АЛҚ)"
+    },
+    {
+     "id": "C",
+     "text": "кэш-жад"
+    },
+    {
+     "id": "D",
+     "text": "басқару құрылғысы"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "B",
+     "2": "D"
+    }
+   },
+   "explanation": "АЛҚ арифметикалық және логикалық амалдарды орындайды. Басқару құрылғысы қалған 2–D   бөліктердің жұмысын үйлестіреді.",
+   "maxPoints": 2,
+   "topic": "HW",
+   "topicName": "Процессор құрылымы",
+   "level": null
+  },
+  {
+   "position": 34,
+   "type": "matching",
+   "body": {
+    "text": "Өрнектердің мәнін ондық жүйеде анықтаңыз.",
+    "left": [
+     {
+      "id": "1",
+      "text": "777₈ − FF₁₆"
+     },
+     {
+      "id": "2",
+      "text": "1000000₂ − 77₈"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "0"
+    },
+    {
+     "id": "B",
+     "text": "1"
+    },
+    {
+     "id": "C",
+     "text": "256"
+    },
+    {
+     "id": "D",
+     "text": "63"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "C",
+     "2": "B"
+    }
+   },
+   "explanation": "511 − 255 = 256; 64 − 63 = 1. 2–B",
+   "maxPoints": 2,
+   "topic": "NUM",
+   "topicName": "Санау жүйелері",
+   "level": null
+  },
+  {
+   "position": 35,
+   "type": "matching",
+   "body": {
+    "text": "hotels кестесі берілген. Сұраныстардың нәтижесіндегі бірінші жолды анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "d679b9b4aa69f0b2.png"
+     }
+    ],
+    "left": [
+     {
+      "id": "1",
+      "text": "",
+      "images": [
+       "6ffde8f5620fc65a.png"
+      ]
+     },
+     {
+      "id": "2",
+      "text": "",
+      "images": [
+       "ee453196b7a86130.png"
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "Көк"
+    },
+    {
+     "id": "B",
+     "text": "Жібек"
+    },
+    {
+     "id": "C",
+     "text": "Бәйтерек"
+    },
+    {
+     "id": "D",
+     "text": "Алтын"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "A",
+     "2": "C"
+    }
+   },
+   "explanation": "1 — 4 және 5 жұлдызды қонақүйлердің ең арзаны; 2 — жұлдыз саны ең аз. 2–C",
+   "maxPoints": 2,
+   "topic": "SQL",
+   "topicName": "SQL: ORDER BY",
+   "level": null
+  },
+  {
+   "position": 36,
+   "type": "multiple",
+   "body": {
+    "text": "Жабушы тегі болмайтын (жалғыз) HTML тегтерін көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "<hr>"
+    },
+    {
+     "id": "B",
+     "text": "<table>"
+    },
+    {
+     "id": "C",
+     "text": "<br>"
+    },
+    {
+     "id": "D",
+     "text": "<li>"
+    },
+    {
+     "id": "E",
+     "text": "<div>"
+    },
+    {
+     "id": "F",
+     "text": "<p>"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A",
+     "C"
+    ]
+   },
+   "explanation": "<br> және <hr> жабушы тегінсіз жазылады. <p>, <li>, <div>, <table> жұп тегтерге жатады. C",
+   "maxPoints": 2,
+   "topic": "WEB",
+   "topicName": "HTML тегтері",
+   "level": null
+  },
+  {
+   "position": 37,
+   "type": "multiple",
+   "body": {
+    "text": "camps кестесі берілген. «SELECT name FROM camps ...» сұранысының нәтижесіндегі бірінші жол «Көктал» болатын сұраныс бөліктерін көрсетіңіз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "bae6a560bab5b8fa.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "WHERE rating = 4 ORDER BY price"
+    },
+    {
+     "id": "B",
+     "text": "WHERE price > 20000 ORDER BY price"
+    },
+    {
+     "id": "C",
+     "text": "ORDER BY price DESC"
+    },
+    {
+     "id": "D",
+     "text": "WHERE rating = 4 ORDER BY price DESC"
+    },
+    {
+     "id": "E",
+     "text": "ORDER BY rating"
+    },
+    {
+     "id": "F",
+     "text": "WHERE rating >= 4 ORDER BY price"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A",
+     "B",
+     "F"
+    ]
+   },
+   "explanation": "A, B, F сұраныстарының бірінші жолы — Көктал. Қалғандарының бірінші жолдары: C — B, F    Алатау; D — Жасыл; E — Бурабай.",
+   "maxPoints": 2,
+   "topic": "SQL",
+   "topicName": "SQL: WHERE, ORDER BY",
+   "level": null
+  },
+  {
+   "position": 38,
+   "type": "multiple",
+   "body": {
+    "text": "Компьютер өшірілгеннен кейін де деректерді ұзақ уақыт сақтайтын сыртқы жад құрылғыларын көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "қатты диск (HDD)"
+    },
+    {
+     "id": "B",
+     "text": "SSD жинақтауышы"
+    },
+    {
+     "id": "C",
+     "text": "жедел жад (RAM)"
+    },
+    {
+     "id": "D",
+     "text": "кэш-жад"
+    },
+    {
+     "id": "E",
+     "text": "флеш-жинақтауыш"
+    },
+    {
+     "id": "F",
+     "text": "процессор регистрі"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A",
+     "B",
+     "E"
+    ]
+   },
+   "explanation": "HDD, SSD және флеш-жинақтауыш деректерді электр қуаты өшкеннен кейін де сақтайды. B, E    RAM, кэш және регистр — энергияға тәуелді ішкі жад.",
+   "maxPoints": 2,
+   "topic": "HW",
+   "topicName": "Компьютер жады",
+   "level": null
+  },
+  {
+   "position": 39,
+   "type": "multiple",
+   "body": {
+    "text": "Он алтылық жазылуында әріп (A–F) болмайтын, тек цифрлардан тұратын сандарды көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "150"
+    },
+    {
+     "id": "B",
+     "text": "170"
+    },
+    {
+     "id": "C",
+     "text": "255"
+    },
+    {
+     "id": "D",
+     "text": "153"
+    },
+    {
+     "id": "E",
+     "text": "200"
+    },
+    {
+     "id": "F",
+     "text": "25"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A",
+     "D",
+     "F"
+    ]
+   },
+   "explanation": "96₁₆, AA₁₆, FF₁₆, 99₁₆, C8₁₆, 19₁₆. D, F",
+   "maxPoints": 2,
+   "topic": "NUM",
+   "topicName": "Санау жүйелері",
+   "level": null
+  },
+  {
+   "position": 40,
+   "type": "multiple",
+   "body": {
+    "text": "Орындалғаннан кейін x айнымалысының мәні 10 болатын нұсқауларды көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "x = 2 ** 3 + 3"
+    },
+    {
+     "id": "B",
+     "text": "x = 25 // 2 - 2"
+    },
+    {
+     "id": "C",
+     "text": "x = 3 + 3 ** 2 - 1"
+    },
+    {
+     "id": "D",
+     "text": "x = 3 * 3 + 2 % 2"
+    },
+    {
+     "id": "E",
+     "text": "x = 10 % 3 * 5"
+    },
+    {
+     "id": "F",
+     "text": "x = 20 // 3 * 2"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "B"
+    ]
+   },
+   "explanation": "25//2−2=12−2=10. Қалған нұсқалардың ешқайсысы 10 мәнін бермейді.",
+   "maxPoints": 2,
+   "topic": "PYALG",
+   "topicName": "Арифметикалық операциялар",
+   "level": null
+  }
+ ]
+}

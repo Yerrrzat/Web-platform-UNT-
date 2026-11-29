@@ -1,0 +1,1599 @@
+{
+ "number": 16,
+ "source": "book",
+ "items": [
+  {
+   "position": 1,
+   "type": "single",
+   "body": {
+    "text": "Программаның орындалу нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "a71ced66a5f4f5c3.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "8 9"
+    },
+    {
+     "id": "B",
+     "text": "7 10"
+    },
+    {
+     "id": "C",
+     "text": "7 9"
+    },
+    {
+     "id": "D",
+     "text": "10 9"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "«Қазақстан»: а, а, а; «Республикасы»: е, и, а, ы (у тізімде жоқ).",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Жолдармен жұмыс",
+   "level": null
+  },
+  {
+   "position": 2,
+   "type": "single",
+   "body": {
+    "text": "Натурал X үшін «X — жұп сан» пікірінің терістеуін анықтаңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "X — жай сан"
+    },
+    {
+     "id": "B",
+     "text": "X — тақ сан"
+    },
+    {
+     "id": "C",
+     "text": "X — жұп сан емес және тақ сан емес"
+    },
+    {
+     "id": "D",
+     "text": "X нөлге тең"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "Натурал сан жұп немесе тақ болады. «Жұп» пікірінің терістеуі — «тақ».",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Терістеу",
+   "level": null
+  },
+  {
+   "position": 3,
+   "type": "single",
+   "body": {
+    "text": "Жасанды интеллект модельдерін оқытуға ең алдымен қажетті ресурсты анықтаңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "тек жылдам интернет"
+    },
+    {
+     "id": "B",
+     "text": "тек үлкен монитор"
+    },
+    {
+     "id": "C",
+     "text": "модельдің барлық жауабын қолмен жазу"
+    },
+    {
+     "id": "D",
+     "text": "үлкен көлемдегі деректер (мысалдар)"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "Модель мысалдардағы заңдылықтарды үйренеді. Оқытуға деректер жиыны қажет; оның сапасы да маңызды.",
+   "maxPoints": 1,
+   "topic": "AI",
+   "topicName": "Машиналық оқыту",
+   "level": null
+  },
+  {
+   "position": 4,
+   "type": "single",
+   "body": {
+    "text": "A ∨ B өрнегіне пара-пар өрнекті көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "¬A ∧ ¬B"
+    },
+    {
+     "id": "B",
+     "text": "¬(¬A ∧ ¬B)"
+    },
+    {
+     "id": "C",
+     "text": "¬(A ∧ B)"
+    },
+    {
+     "id": "D",
+     "text": "A ∧ B ∨ A"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "Де Морган заңы; A ∧ B ∨ A = A.",
+   "maxPoints": 1,
+   "topic": "LOG",
+   "topicName": "Пара-пар өрнектер",
+   "level": null
+  },
+  {
+   "position": 5,
+   "type": "single",
+   "body": {
+    "text": "MS Access-те конструктор режимінде сұраныс құрғанда, жазбаларды іріктеу шарты (мысалы, >1000) жазылатын жолды анықтаңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "«Өріс» жолына"
+    },
+    {
+     "id": "B",
+     "text": "«Сұрыптау» жолына"
+    },
+    {
+     "id": "C",
+     "text": "«Іріктеу шарты» жолына"
+    },
+    {
+     "id": "D",
+     "text": "«Кесте атауы» жолына"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "Іріктеу шарты сұраныс конструкторының «Іріктеу шарты» жолына жазылады.",
+   "maxPoints": 1,
+   "topic": "SQL",
+   "topicName": "Сұраныс құру",
+   "level": null
+  },
+  {
+   "position": 6,
+   "type": "single",
+   "body": {
+    "text": "Программаның орындалу нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "3bb9512496e7caca.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "5 [3, 4, 5, 6, 1, 2]"
+    },
+    {
+     "id": "B",
+     "text": "7 [3, 4, 5, 6, 1, 2]"
+    },
+    {
+     "id": "C",
+     "text": "4 [3, 4, 5, 6]"
+    },
+    {
+     "id": "D",
+     "text": "5 [1, 2, 3, 4, 5, 6]"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "Тізім солға 2 орынға циклдік жылжиды: 3 + 2.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Тізім кесінділері",
+   "level": null
+  },
+  {
+   "position": 7,
+   "type": "single",
+   "body": {
+    "text": "Excel-дегі шартты пішімдеудің қолданылу мақсатын анықтаңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "берілген шартқа сай ұяшықтарды автоматты түрде ерекшелеу үшін"
+    },
+    {
+     "id": "B",
+     "text": "формулаларды көшіру үшін"
+    },
+    {
+     "id": "C",
+     "text": "кестені сұрыптау үшін"
+    },
+    {
+     "id": "D",
+     "text": "диаграмма тұрғызу үшін"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "Шартты пішімдеу мәні ережеге сәйкес ұяшықтардың көрінісін автоматты өзгертеді.",
+   "maxPoints": 1,
+   "topic": "EXCEL",
+   "topicName": "Excel: шартты пішімдеу",
+   "level": null
+  },
+  {
+   "position": 8,
+   "type": "single",
+   "body": {
+    "text": "1000₂ − 1₂ айырмасын анықтаңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "999₂"
+    },
+    {
+     "id": "B",
+     "text": "111₂"
+    },
+    {
+     "id": "C",
+     "text": "1111₂"
+    },
+    {
+     "id": "D",
+     "text": "110₂"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "8 − 1 = 7.",
+   "maxPoints": 1,
+   "topic": "NUM",
+   "topicName": "Екілік арифметика",
+   "level": null
+  },
+  {
+   "position": 9,
+   "type": "single",
+   "body": {
+    "text": "Windows ортасында файлдың белгішесіне тінтуірдің оң жақ батырмасымен шерткенде ашылатын мәзірді анықтаңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "«Пуск» мәзірі"
+    },
+    {
+     "id": "B",
+     "text": "сол нысанға арналған командалары бар контекстік мәзір"
+    },
+    {
+     "id": "C",
+     "text": "файлдың өзі ашылады"
+    },
+    {
+     "id": "D",
+     "text": "барлық терезе жабылады"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "Оң жақ батырма таңдалған нысанға қатысты әрекеттері бар контекстік мәзірді ашады.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Тінтуір",
+   "level": null
+  },
+  {
+   "position": 10,
+   "type": "single",
+   "body": {
+    "text": "B2:B7 ұяшықтарында 4, −2, 6, 0, −5, 8 сандары бар. =СРЗНАЧЕСЛИ(B2:B7;\">0\") формуласының нәтижесін анықтаңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "6"
+    },
+    {
+     "id": "B",
+     "text": "1,83"
+    },
+    {
+     "id": "C",
+     "text": "4,5"
+    },
+    {
+     "id": "D",
+     "text": "3,5"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "Оң сандар: 4, 6, 8; 0 оң сан емес.",
+   "maxPoints": 1,
+   "topic": "EXCEL",
+   "topicName": "Excel: СРЗНАЧЕСЛИ",
+   "level": null
+  },
+  {
+   "position": 11,
+   "type": "single",
+   "body": {
+    "text": "Рекурсивті функцияның нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "6877417dfa06e8e3.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "24"
+    },
+    {
+     "id": "B",
+     "text": "8"
+    },
+    {
+     "id": "C",
+     "text": "10"
+    },
+    {
+     "id": "D",
+     "text": "16"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "Жұп элементтердің қосындысы: 8 + 6 + 2.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Рекурсия",
+   "level": null
+  },
+  {
+   "position": 12,
+   "type": "single",
+   "body": {
+    "text": "A2 ұяшығында =A1*2, A3 ұяшығында =A2+A1, A4 ұяшығында =A3*A1 формулалары бар. A1 ұяшығына 3 саны енгізілді. A4 ұяшығының мәнін анықтаңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "75"
+    },
+    {
+     "id": "B",
+     "text": "45"
+    },
+    {
+     "id": "C",
+     "text": "18"
+    },
+    {
+     "id": "D",
+     "text": "27"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "A2 = 6, A3 = 9, A4 = 27.",
+   "maxPoints": 1,
+   "topic": "EXCEL",
+   "topicName": "Excel: тәуелді ұяшықтар",
+   "level": null
+  },
+  {
+   "position": 13,
+   "type": "single",
+   "body": {
+    "text": "eco_points кестесі берілген (мектептер жинаған қағаз бен пластик, кг). Сұраныстың нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "55ac273081f605ae.png"
+     },
+     {
+      "type": "image",
+      "src": "3b7e6252251f1fc7.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "№1 42; №7 34"
+    },
+    {
+     "id": "B",
+     "text": "№12 52; №1 42; №7 34"
+    },
+    {
+     "id": "C",
+     "text": "№7 34; №1 42"
+    },
+    {
+     "id": "D",
+     "text": "№12 52; №1 42"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "№12 мектебінің пластигі 2 + 8 = 10, ал 10 > 10 жалған.",
+   "maxPoints": 1,
+   "topic": "SQL",
+   "topicName": "SQL: GROUP BY, HAVING, SUM",
+   "level": null
+  },
+  {
+   "position": 14,
+   "type": "single",
+   "body": {
+    "text": "Оқушы өз компьютеріндегі файлды желі арқылы серверге жіберді. Бұл әрекетті анықтаңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "жүктеп салу (upload)"
+    },
+    {
+     "id": "B",
+     "text": "жүктеп алу (download)"
+    },
+    {
+     "id": "C",
+     "text": "архивтеу"
+    },
+    {
+     "id": "D",
+     "text": "сканерлеу"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "Жүктеп алу — серверден өз компьютеріне.",
+   "maxPoints": 1,
+   "topic": "NET",
+   "topicName": "Интернет қызметтері",
+   "level": null
+  },
+  {
+   "position": 15,
+   "type": "single",
+   "body": {
+    "text": "Программаның орындалу нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "6c2df01d59d8f92d.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "4 екі"
+    },
+    {
+     "id": "B",
+     "text": "4 үш"
+    },
+    {
+     "id": "C",
+     "text": "3 үш"
+    },
+    {
+     "id": "D",
+     "text": "4 төрт"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "Индекс 2 — үшінші жол.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Файлдармен жұмыс",
+   "level": null
+  },
+  {
+   "position": 16,
+   "type": "single",
+   "body": {
+    "text": "Файлдар архиватормен сығылды. Нәтижесіндегі өзгерісті анықтаңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "файлдардың мазмұны жартылай жойылады"
+    },
+    {
+     "id": "B",
+     "text": "файлдар басқа дискіге көшіріледі"
+    },
+    {
+     "id": "C",
+     "text": "файлдардың алатын көлемі азаяды, мазмұны сақталады"
+    },
+    {
+     "id": "D",
+     "text": "файлдардың атаулары өшіріледі"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "Архивтен ашқанда бастапқы файлдар толық қалпына келеді.",
+   "maxPoints": 1,
+   "topic": "OS",
+   "topicName": "Архиватор",
+   "level": null
+  },
+  {
+   "position": 17,
+   "type": "single",
+   "body": {
+    "text": "JavaScript коды берілген. Веб-бетте көрсетілетін нәтижені анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "286675798d2b24f6.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "39"
+    },
+    {
+     "id": "B",
+     "text": "19"
+    },
+    {
+     "id": "C",
+     "text": "42"
+    },
+    {
+     "id": "D",
+     "text": "27"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "12 + 7; 20 < 20 жалған.",
+   "maxPoints": 1,
+   "topic": "WEB",
+   "topicName": "JavaScript: шартты қосынды",
+   "level": null
+  },
+  {
+   "position": 18,
+   "type": "single",
+   "body": {
+    "text": "zoo_feed кестесі берілген (kg_food — тәуліктік жем, age — жасы). Нұсқаулар ретімен орындалды. Соңғы сұраныстың нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "1ab83e8b7ef6d876.png"
+     },
+     {
+      "type": "image",
+      "src": "3fb12ccb4d4f026b.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "жыртқыш 20; шөпқоректі 60; кеміргіш 1"
+    },
+    {
+     "id": "B",
+     "text": "шөпқоректі 10; жыртқыш 13"
+    },
+    {
+     "id": "C",
+     "text": "жыртқыш 13; шөпқоректі 10"
+    },
+    {
+     "id": "D",
+     "text": "жыртқыш 13; кеміргіш 1; шөпқоректі 10"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "Жолбарыс, Піл және Тиін жойылады.",
+   "maxPoints": 1,
+   "topic": "SQL",
+   "topicName": "SQL: DELETE, GROUP BY",
+   "level": null
+  },
+  {
+   "position": 19,
+   "type": "single",
+   "body": {
+    "text": "Дыбыстық ақпаратқа мысалды анықтаңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "кітаптағы сурет"
+    },
+    {
+     "id": "B",
+     "text": "кестедегі сандар"
+    },
+    {
+     "id": "C",
+     "text": "әннің аудиожазбасы"
+    },
+    {
+     "id": "D",
+     "text": "хаттың мәтіні"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "Әннің аудиожазбасы дыбыстық ақпаратты сақтайды. Сурет, сан және мәтін басқа ұсыну түрлеріне жатады.",
+   "maxPoints": 1,
+   "topic": "INFO",
+   "topicName": "Ақпарат түрлері",
+   "level": null
+  },
+  {
+   "position": 20,
+   "type": "single",
+   "body": {
+    "text": "Программаның орындалу нәтижесін анықтаңыз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "bf655c35ca9d27ab.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "3"
+    },
+    {
+     "id": "B",
+     "text": "10"
+    },
+    {
+     "id": "C",
+     "text": "18"
+    },
+    {
+     "id": "D",
+     "text": "4"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "0, 3, 6, 9.",
+   "maxPoints": 1,
+   "topic": "PYLOOP",
+   "topicName": "Цикл және шарт",
+   "level": null
+  },
+  {
+   "position": 21,
+   "type": "single",
+   "body": {
+    "text": "2F₁₆ + 27₈ қосындысының ондық мәнін анықтаңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "94"
+    },
+    {
+     "id": "B",
+     "text": "46"
+    },
+    {
+     "id": "C",
+     "text": "70"
+    },
+    {
+     "id": "D",
+     "text": "76"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "47 + 23.",
+   "maxPoints": 1,
+   "topic": "NUM",
+   "topicName": "Санау жүйелеріндегі қосу",
+   "level": null
+  },
+  {
+   "position": 22,
+   "type": "single",
+   "body": {
+    "text": "Бағытталған граф берілген. A төбесінен ешбір жолмен жетуге болмайтын төбелерді көрсетіңіз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "bd7cf6ee2d1717cf.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "тек F"
+    },
+    {
+     "id": "B",
+     "text": "D және F"
+    },
+    {
+     "id": "C",
+     "text": "D, E және F"
+    },
+    {
+     "id": "D",
+     "text": "тек D"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "A-дан жетуге болады: B, C, E.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Бағытталған граф",
+   "level": null
+  },
+  {
+   "position": 23,
+   "type": "single",
+   "body": {
+    "text": "1000 таңбалы хабардың алғашқы жартысы әр таңбаға 8 бит, қалған жартысы әр таңбаға 16 бит бөлетін кодтаумен жазылған. Хабардың көлемін байтпен анықтаңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "12000"
+    },
+    {
+     "id": "B",
+     "text": "1000"
+    },
+    {
+     "id": "C",
+     "text": "2000"
+    },
+    {
+     "id": "D",
+     "text": "1500"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "500·1 + 500·2 байт.",
+   "maxPoints": 1,
+   "topic": "INFO",
+   "topicName": "Ақпарат көлемі",
+   "level": null
+  },
+  {
+   "position": 24,
+   "type": "single",
+   "body": {
+    "text": "Көлемі 4 Мбайт, 6 Мбайт және 10 Мбайт үш файл 16 Мбит/с арнамен кезекпен жіберіледі. Әр файлдан кейін (соңғысынан басқа) 1 секунд үзіліс болады. Барлық жіберуге кететін уақытты анықтаңыз (1 Мбайт = 8 Мбит)."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "10 с"
+    },
+    {
+     "id": "B",
+     "text": "13 с"
+    },
+    {
+     "id": "C",
+     "text": "1,5 с"
+    },
+    {
+     "id": "D",
+     "text": "12 с"
+    }
+   ],
+   "answerKey": {
+    "correct": "D"
+   },
+   "explanation": "160 Мбит / 16 = 10 с және 2 үзіліс.",
+   "maxPoints": 1,
+   "topic": "NET",
+   "topicName": "Өткізу қабілеті",
+   "level": null
+  },
+  {
+   "position": 25,
+   "type": "single",
+   "body": {
+    "text": "Формадағы <input type=\"submit\" value=\"Жіберу\"> элементін анықтаңыз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "форма деректерін жіберетін батырма"
+    },
+    {
+     "id": "B",
+     "text": "мәтін енгізу өрісі"
+    },
+    {
+     "id": "C",
+     "text": "форманы тазалайтын батырма"
+    },
+    {
+     "id": "D",
+     "text": "жалауша"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "type=\"submit\" форма деректерін жіберетін батырманы құрады; value оның көрінетін жазуын береді.",
+   "maxPoints": 1,
+   "topic": "WEB",
+   "topicName": "HTML формалары",
+   "level": null
+  },
+  {
+   "position": 26,
+   "type": "context",
+   "body": {
+    "text": "Программаның экранға шығаратын нәтижесін анықтаңыз.",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Ағылшын тілінен қазақ тіліне сөзбе-сөз аударатын программа dic сөздігін пайдаланады. Сөздікте жоқ сөз тік жақшаға алынып, өзгеріссіз қалдырылады. translate функциясы аударма мәтінін және сөздікте табылмаған сөздер санын қайтарады."
+      },
+      {
+       "type": "image",
+       "src": "34c47eee00ebfdef.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "2 7"
+    },
+    {
+     "id": "B",
+     "text": "3 8"
+    },
+    {
+     "id": "C",
+     "text": "2 8"
+    },
+    {
+     "id": "D",
+     "text": "2 9"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "«жақсы көремін» екі сөзге бөлінеді: аударма 8 сөзден тұрады.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Контекст — трассировка",
+   "level": null
+  },
+  {
+   "position": 27,
+   "type": "context",
+   "body": {
+    "text": "dic сөздігіне \"and\": \"және\" жұбы қосылса, программаның нәтижесін анықтаңыз.",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Ағылшын тілінен қазақ тіліне сөзбе-сөз аударатын программа dic сөздігін пайдаланады. Сөздікте жоқ сөз тік жақшаға алынып, өзгеріссіз қалдырылады. translate функциясы аударма мәтінін және сөздікте табылмаған сөздер санын қайтарады."
+      },
+      {
+       "type": "image",
+       "src": "34c47eee00ebfdef.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "1 8"
+    },
+    {
+     "id": "B",
+     "text": "1 7"
+    },
+    {
+     "id": "C",
+     "text": "2 8"
+    },
+    {
+     "id": "D",
+     "text": "0 8"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "Тек «Home» белгісіз қалады.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Контекст — сөздікті толықтыру",
+   "level": null
+  },
+  {
+   "position": 28,
+   "type": "context",
+   "body": {
+    "text": "8-жол key = w болып өзгертілсе, программаның нәтижесін анықтаңыз.",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Ағылшын тілінен қазақ тіліне сөзбе-сөз аударатын программа dic сөздігін пайдаланады. Сөздікте жоқ сөз тік жақшаға алынып, өзгеріссіз қалдырылады. translate функциясы аударма мәтінін және сөздікте табылмаған сөздер санын қайтарады."
+      },
+      {
+       "type": "image",
+       "src": "34c47eee00ebfdef.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "2 8"
+    },
+    {
+     "id": "B",
+     "text": "3 8"
+    },
+    {
+     "id": "C",
+     "text": "4 8"
+    },
+    {
+     "id": "D",
+     "text": "3 7"
+    }
+   ],
+   "answerKey": {
+    "correct": "B"
+   },
+   "explanation": "«School» бас әріппен жазылғандықтан табылмайды: School, and, Home.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Контекст — нұсқауды өзгерту",
+   "level": null
+  },
+  {
+   "position": 29,
+   "type": "context",
+   "body": {
+    "text": "translate(\"MY SCHOOL\") қайтаратын нәтижені анықтаңыз.",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Ағылшын тілінен қазақ тіліне сөзбе-сөз аударатын программа dic сөздігін пайдаланады. Сөздікте жоқ сөз тік жақшаға алынып, өзгеріссіз қалдырылады. translate функциясы аударма мәтінін және сөздікте табылмаған сөздер санын қайтарады."
+      },
+      {
+       "type": "image",
+       "src": "34c47eee00ebfdef.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "(\"[MY] [SCHOOL]\", 2)"
+    },
+    {
+     "id": "B",
+     "text": "(\"менің [SCHOOL]\", 1)"
+    },
+    {
+     "id": "C",
+     "text": "(\"менің мектеп\", 0)"
+    },
+    {
+     "id": "D",
+     "text": "(\"MY SCHOOL\", 0)"
+    }
+   ],
+   "answerKey": {
+    "correct": "C"
+   },
+   "explanation": "lower() кіші әріпке келтіреді.",
+   "maxPoints": 1,
+   "topic": "PYALG",
+   "topicName": "Контекст — бас әріптер",
+   "level": null
+  },
+  {
+   "position": 30,
+   "type": "context",
+   "body": {
+    "text": "11–12-жолдардағы elif w in dic тармағының қолданылу мақсатын анықтаңыз.",
+    "context": {
+     "title": "Контекст",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "Ағылшын тілінен қазақ тіліне сөзбе-сөз аударатын программа dic сөздігін пайдаланады. Сөздікте жоқ сөз тік жақшаға алынып, өзгеріссіз қалдырылады. translate функциясы аударма мәтінін және сөздікте табылмаған сөздер санын қайтарады."
+      },
+      {
+       "type": "image",
+       "src": "34c47eee00ebfdef.png"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "сөздікте бас әріппен жазылған кілттерді (мысалы, «I») табу үшін"
+    },
+    {
+     "id": "B",
+     "text": "белгісіз сөздерді санау үшін"
+    },
+    {
+     "id": "C",
+     "text": "сөздерді кері ретпен шығару үшін"
+    },
+    {
+     "id": "D",
+     "text": "бос жолдарды өткізу үшін"
+    }
+   ],
+   "answerKey": {
+    "correct": "A"
+   },
+   "explanation": "«I».lower() = «i» сөздікте жоқ.",
+   "maxPoints": 1,
+   "topic": "PYLOOP",
+   "topicName": "Контекст — тармақтың қызметі",
+   "level": null
+  },
+  {
+   "position": 31,
+   "type": "matching",
+   "body": {
+    "text": "CSS стилін қосу тәсілін мысалымен сәйкестендіріңіз.",
+    "left": [
+     {
+      "id": "1",
+      "text": "<p style=\"color: red\">"
+     },
+     {
+      "id": "2",
+      "text": "<link rel=\"stylesheet\" href=\"style.css\">"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "<style> тегіндегі стильдер кестесі"
+    },
+    {
+     "id": "B",
+     "text": "элементтің ішкі (inline) стилі"
+    },
+    {
+     "id": "C",
+     "text": "сыртқы стиль файлын қосу"
+    },
+    {
+     "id": "D",
+     "text": "JavaScript арқылы стиль беру"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "B",
+     "2": "C"
+    }
+   },
+   "explanation": "style атрибуты жеке элементке inline стиль береді. link сыртқы CSS файлын қосады. 2–C",
+   "maxPoints": 2,
+   "topic": "WEB",
+   "topicName": "CSS қосу тәсілдері",
+   "level": null
+  },
+  {
+   "position": 32,
+   "type": "matching",
+   "body": {
+    "text": "Арнаның өткізу қабілетін көрсетілген бірлікке аударыңыз (1 байт = 8 бит).",
+    "left": [
+     {
+      "id": "1",
+      "text": "2 Мбайт/с — неше Мбит/с"
+     },
+     {
+      "id": "2",
+      "text": "64 Кбит/с — неше Кбайт/с"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "8"
+    },
+    {
+     "id": "B",
+     "text": "0,25"
+    },
+    {
+     "id": "C",
+     "text": "512"
+    },
+    {
+     "id": "D",
+     "text": "16 16"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "D",
+     "2": "A"
+    }
+   },
+   "explanation": "2·8; 64 / 8. 2–A",
+   "maxPoints": 2,
+   "topic": "NET",
+   "topicName": "Өткізу қабілетінің бірліктері",
+   "level": null
+  },
+  {
+   "position": 33,
+   "type": "matching",
+   "body": {
+    "text": "Көшірілген формулаларды олардың жаңа жазылуымен сәйкестендіріңіз.",
+    "left": [
+     {
+      "id": "1",
+      "text": "B1 ұяшығындағы =A1+$C$1 формуласы B3-ке көшірілді"
+     },
+     {
+      "id": "2",
+      "text": "B1 ұяшығындағы =$A1*C$1 формуласы D2-ге көшірілді"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "=A3+$C$3"
+    },
+    {
+     "id": "B",
+     "text": "=$A2*C$2"
+    },
+    {
+     "id": "C",
+     "text": "=A3+$C$1"
+    },
+    {
+     "id": "D",
+     "text": "=$A2*E$1"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "C",
+     "2": "D"
+    }
+   },
+   "explanation": "$ белгісі тұрған бөлік өзгермейді. 2–D",
+   "maxPoints": 2,
+   "topic": "EXCEL",
+   "topicName": "Excel: формулаларды көшіру",
+   "level": null
+  },
+  {
+   "position": 34,
+   "type": "matching",
+   "body": {
+    "text": "Python программаларының нәтижесін анықтаңыз.",
+    "left": [
+     {
+      "id": "1",
+      "text": "",
+      "images": [
+       "936950bbcd2669ad.png"
+      ]
+     },
+     {
+      "id": "2",
+      "text": "",
+      "images": [
+       "383f3911b3e5cea8.png"
+      ]
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "5"
+    },
+    {
+     "id": "B",
+     "text": "3"
+    },
+    {
+     "id": "C",
+     "text": "7"
+    },
+    {
+     "id": "D",
+     "text": "4"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "A",
+     "2": "B"
+    }
+   },
+   "explanation": "7 − 2; 7 // 2. 2–B",
+   "maxPoints": 2,
+   "topic": "PYALG",
+   "topicName": "Кірістірілген функциялар",
+   "level": null
+  },
+  {
+   "position": 35,
+   "type": "matching",
+   "body": {
+    "text": "zoo_feed кестесі (бастапқы күйінде) бойынша сұраныстарды нәтижелерімен сәйкестендіріңіз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "1ab83e8b7ef6d876.png"
+     }
+    ],
+    "left": [
+     {
+      "id": "1",
+      "text": "SELECT COUNT(*) FROM zoo_feed WHERE kind = 'жыртқыш' AND age < 15;"
+     },
+     {
+      "id": "2",
+      "text": "SELECT MAX(kg_food) FROM zoo_feed WHERE NOT kind = 'шөпқоректі';"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "3"
+    },
+    {
+     "id": "B",
+     "text": "2"
+    },
+    {
+     "id": "C",
+     "text": "50"
+    },
+    {
+     "id": "D",
+     "text": "8"
+    }
+   ],
+   "answerKey": {
+    "correct": {
+     "1": "B",
+     "2": "D"
+    }
+   },
+   "explanation": "Арыстан, Қасқыр; 8, 7, 1, 5. 2–D",
+   "maxPoints": 2,
+   "topic": "SQL",
+   "topicName": "SQL: COUNT, MAX",
+   "level": null
+  },
+  {
+   "position": 36,
+   "type": "multiple",
+   "body": {
+    "text": "Жұп сандарды көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "66₈"
+    },
+    {
+     "id": "B",
+     "text": "17₈"
+    },
+    {
+     "id": "C",
+     "text": "1F₁₆"
+    },
+    {
+     "id": "D",
+     "text": "2F₁₆"
+    },
+    {
+     "id": "E",
+     "text": "101₂"
+    },
+    {
+     "id": "F",
+     "text": "1010₂"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A",
+     "F"
+    ]
+   },
+   "explanation": "1010₂=10 және 66₈=54 — жұп. 17₈=15, 2F₁₆=47, 101₂=5, 1F₁₆=31 — тақ. F",
+   "maxPoints": 2,
+   "topic": "PYALG",
+   "topicName": "Жұп сандар",
+   "level": null
+  },
+  {
+   "position": 37,
+   "type": "multiple",
+   "body": {
+    "text": "Функция берілген. Мәні True болатын өрнектерді көрсетіңіз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "8dc8c5fb454c165a.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "q(\"abc\") == \"cba\""
+    },
+    {
+     "id": "B",
+     "text": "q(\"ab\") == \"ab\""
+    },
+    {
+     "id": "C",
+     "text": "len(q(\"сәлем\")) == 5"
+    },
+    {
+     "id": "D",
+     "text": "q(\"x\") == \"\""
+    },
+    {
+     "id": "E",
+     "text": "q(\"ата\") == \"ата\""
+    },
+    {
+     "id": "F",
+     "text": "q(\"12\") + \"3\" == \"123\""
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A",
+     "C",
+     "E"
+    ]
+   },
+   "explanation": "Функция жолды кері ретпен жазады: q(\"x\") = \"x\", q(\"12\") = \"21\". C, E",
+   "maxPoints": 2,
+   "topic": "PYALG",
+   "topicName": "Рекурсия",
+   "level": null
+  },
+  {
+   "position": 38,
+   "type": "multiple",
+   "body": {
+    "text": "Машиналық оқытуға қатысты дұрыс тұжырымдарды көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "модель деректердегі заңдылықтарды үйренеді"
+    },
+    {
+     "id": "B",
+     "text": "программист әр жағдай үшін ережені қолмен жазады"
+    },
+    {
+     "id": "C",
+     "text": "мұғаліммен оқытуда мысалдардың дұрыс жауаптары (белгілері) берілген"
+    },
+    {
+     "id": "D",
+     "text": "бір рет оқытылған модель ешқашан қателеспейді"
+    },
+    {
+     "id": "E",
+     "text": "оқыту деректері көп әрі сапалы болса, модельдің дәлдігі әдетте артады"
+    },
+    {
+     "id": "F",
+     "text": "кластерлеу — мұғаліммен оқыту түрі"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A",
+     "C",
+     "E"
+    ]
+   },
+   "explanation": "Кластерлеу — мұғалімсіз оқыту. C, E",
+   "maxPoints": 2,
+   "topic": "AI",
+   "topicName": "Машиналық оқыту",
+   "level": null
+  },
+  {
+   "position": 39,
+   "type": "multiple",
+   "body": {
+    "text": "A1:A4 ұяшықтарында 2, 9, 4, 9 сандары бар. Нәтижесі 9 болатын формулаларды көрсетіңіз."
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "=СЧЁТЕСЛИ(A1:A4;9)"
+    },
+    {
+     "id": "B",
+     "text": "=МИН(A1:A4)*4"
+    },
+    {
+     "id": "C",
+     "text": "=СУММ(A1:A4)-14"
+    },
+    {
+     "id": "D",
+     "text": "=A2"
+    },
+    {
+     "id": "E",
+     "text": "=СРЗНАЧ(A1:A4)"
+    },
+    {
+     "id": "F",
+     "text": "=МИН(A1:A4)"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "D"
+    ]
+   },
+   "explanation": "A2=9. МИН=2, СЧЁТЕСЛИ=2, СРЗНАЧ=6, МИН×4=8, СУММ−14=10.",
+   "maxPoints": 2,
+   "topic": "EXCEL",
+   "topicName": "Excel: функциялар",
+   "level": null
+  },
+  {
+   "position": 40,
+   "type": "multiple",
+   "body": {
+    "text": "eco_points кестесі берілген. Нәтижесінде №7 мектебі болатын сұраныстарды көрсетіңіз.",
+    "blocks": [
+     {
+      "type": "image",
+      "src": "55ac273081f605ae.png"
+     }
+    ]
+   },
+   "options": [
+    {
+     "id": "A",
+     "text": "SELECT school FROM eco_points WHERE kg_plastic >= 8;"
+    },
+    {
+     "id": "B",
+     "text": "SELECT school FROM eco_points GROUP BY school HAVING SUM(kg_paper) < 25;"
+    },
+    {
+     "id": "C",
+     "text": "SELECT school FROM eco_points WHERE kg_paper > 15 AND kg_plastic > 4;"
+    },
+    {
+     "id": "D",
+     "text": "SELECT school FROM eco_points GROUP BY school HAVING MIN(kg_plastic) >= 6;"
+    },
+    {
+     "id": "E",
+     "text": "SELECT school FROM eco_points WHERE NOT school = '№1' AND kg_paper > 15;"
+    },
+    {
+     "id": "F",
+     "text": "SELECT school FROM eco_points WHERE kg_paper + kg_plastic = 17;"
+    }
+   ],
+   "answerKey": {
+    "correct": [
+     "A",
+     "B",
+     "D"
+    ]
+   },
+   "explanation": "C — тек №1; E — тек №12; F — тек №1. B, D",
+   "maxPoints": 2,
+   "topic": "SQL",
+   "topicName": "SQL: GROUP BY, HAVING",
+   "level": null
+  }
+ ]
+}

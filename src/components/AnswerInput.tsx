@@ -1,7 +1,7 @@
 "use client";
 
 import { kk } from "@/i18n/kk";
-import type { ItemBodyData, OptionData } from "./ItemBody";
+import { ItemImage, type ItemBodyData, type OptionData } from "./ItemBody";
 
 type Response = { choice?: string; choices?: string[]; pairs?: Record<string, string> } | null;
 
@@ -13,6 +13,19 @@ type Props = {
   disabled?: boolean;
   onChange: (value: Response) => void;
 };
+
+function OptionContent({ option }: { option: OptionData }) {
+  return (
+    <span className="option-content">
+      <strong>{option.id})</strong> {option.text}
+      {option.images?.map((src) => <ItemImage key={src} src={src} />)}
+    </span>
+  );
+}
+
+function short(text: string) {
+  return text.length > 60 ? `${text.slice(0, 57)}…` : text;
+}
 
 /** Answer controls for the four UNT item types. */
 export function AnswerInput({ type, body, options, value, disabled, onChange }: Props) {
@@ -30,7 +43,7 @@ export function AnswerInput({ type, body, options, value, disabled, onChange }: 
                 disabled={disabled}
                 onChange={() => onChange({ choice: o.id })}
               />
-              <strong>{o.id})</strong> {o.text}
+              <OptionContent option={o} />
             </label>
           );
         })}
@@ -58,7 +71,7 @@ export function AnswerInput({ type, body, options, value, disabled, onChange }: 
                   onChange({ choices: [...next].sort() });
                 }}
               />
-              <strong>{o.id})</strong> {o.text}
+              <OptionContent option={o} />
             </label>
           );
         })}
@@ -66,17 +79,27 @@ export function AnswerInput({ type, body, options, value, disabled, onChange }: 
     );
   }
 
-  // matching
+  // matching: the answer options are listed once, each left item picks one of them
   const pairs = value?.pairs ?? {};
   return (
     <div>
       <p className="muted">{kk.test.matchHint}</p>
+      <div className="match-options">
+        {options.map((o) => (
+          <div key={o.id} className="match-option">
+            <OptionContent option={o} />
+          </div>
+        ))}
+      </div>
       {(body.left ?? []).map((l) => (
         <div key={l.id} className="match-row">
-          <span style={{ minWidth: 160 }}>
+          <div className="match-left">
             <strong>{l.id}.</strong> {l.text}
-          </span>
+            {l.code && <pre className="code">{l.code}</pre>}
+            {l.images?.map((src) => <ItemImage key={src} src={src} />)}
+          </div>
           <select
+            aria-label={`${l.id}`}
             value={pairs[l.id] ?? ""}
             disabled={disabled}
             onChange={(e) => onChange({ pairs: { ...pairs, [l.id]: e.target.value } })}
@@ -84,7 +107,7 @@ export function AnswerInput({ type, body, options, value, disabled, onChange }: 
             <option value="">{kk.test.choose}</option>
             {options.map((o) => (
               <option key={o.id} value={o.id}>
-                {o.id}) {o.text}
+                {o.id}) {short(o.text)}
               </option>
             ))}
           </select>
