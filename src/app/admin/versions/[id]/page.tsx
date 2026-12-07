@@ -49,7 +49,7 @@ export default async function AdminVersionPreview({
       {version.items.map((item) => {
         const key = (item.answerKey as { correct: string | string[] | Record<string, string> }).correct;
         return (
-          <article key={item.id} className="card section" data-testid={`preview-item-${item.position}`}>
+          <article key={item.id} id={`item-${item.position}`} className="card section" data-testid={`preview-item-${item.position}`}>
             <strong>
               {kk.test.item} {item.position} · {item.maxPoints} {kk.test.points}
             </strong>

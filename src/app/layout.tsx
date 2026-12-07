@@ -23,8 +23,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link href="/">{kk.nav.catalogue}</Link>
             {user ? (
               <>
+                <Link href="/practice">{kk.nav.practice}</Link>
+                <Link href="/progress">{kk.nav.progress}</Link>
                 <Link href="/history">{kk.nav.history}</Link>
                 <Link href="/account/subscription">{kk.nav.subscription}</Link>
+                {(user.role === "teacher" || user.role === "admin") && <Link href="/teacher">{kk.nav.teacher}</Link>}
                 {user.role === "admin" && <Link href="/admin/versions">{kk.nav.admin}</Link>}
                 <Link href="/account" className="nav-cta">
                   {user.displayName}
@@ -37,6 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </>
             ) : (
               <>
+                <Link href="/demo">{kk.nav.demo}</Link>
                 <Link href="/login">{kk.nav.login}</Link>
                 <Link href="/register" className="nav-cta">
                   {kk.nav.register}

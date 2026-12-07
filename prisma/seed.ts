@@ -15,6 +15,7 @@ const prisma = new PrismaClient({
 const DEV_ACCOUNTS = [
   { email: "demo@unt.kz", password: "Demo12345", displayName: "Демо оқушы", role: "student" as const, grade: 11 },
   { email: "admin@unt.kz", password: "Admin12345", displayName: "Әкімші", role: "admin" as const, grade: null },
+  { email: "teacher@unt.kz", password: "Teacher12345", displayName: "Мұғалім", role: "teacher" as const, grade: null },
 ];
 
 /**
@@ -57,7 +58,7 @@ async function main() {
 
   const itemCount = versions.reduce((n, v) => n + v.items.length, 0);
   console.log(
-    `Seed done: ${TOPICS.length} topics, ${versions.length} versions (${itemCount} items), dev accounts demo@unt.kz and admin@unt.kz.`,
+    `Seed done: ${TOPICS.length} topics, ${versions.length} versions (${itemCount} items), dev accounts demo@unt.kz, teacher@unt.kz and admin@unt.kz.`,
   );
 }
 

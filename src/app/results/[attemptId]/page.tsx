@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReportButton } from "@/components/practice/ReportButton";
 import { ItemBody, type ItemBodyData } from "@/components/ItemBody";
 import { TopicBreakdown } from "@/components/TopicBreakdown";
 import { kk } from "@/i18n/kk";
@@ -78,6 +79,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ attemp
               <span className="muted">{t.explanation}</span>
               <span>{item.explanation}</span>
             </div>
+            <ReportButton itemId={item.itemId} />
           </article>
         ))}
       </section>

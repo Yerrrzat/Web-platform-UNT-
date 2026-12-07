@@ -2,7 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/modules/auth/session";
+import { trackEvent } from "@/modules/events/track";
+import { resolveReport } from "@/modules/reports/service";
 import { changeVersion, importUpload, type VersionChange } from "./admin";
 import type { ValidationError } from "./validate";
 
@@ -42,4 +45,26 @@ export async function importVersionAction(_prev: ImportState, form: FormData): P
   revalidatePath("/admin/versions");
   revalidatePath("/");
   redirect(`/admin/versions/${result.versionId}?imported=${result.created ? "new" : "updated"}`);
+}
+
+/** FR-18: the admin closes a report as fixed or rejected. */
+export async function resolveReportAction(form: FormData) {
+  await requireAdmin("/admin/reports");
+  const status = form.get("status");
+  if (status !== "fixed" && status !== "rejected") throw new Error("Bad status");
+  await resolveReport(String(form.get("reportId") ?? ""), status);
+  revalidatePath("/admin/reports");
+}
+
+/** The admin gives or takes the teacher role. Admin accounts are not changed here. */
+export async function setRoleAction(form: FormData) {
+  const admin = await requireAdmin("/admin/users");
+  const role = form.get("role");
+  if (role !== "teacher" && role !== "student") throw new Error("Bad role");
+  const userId = String(form.get("userId") ?? "");
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user || user.role === "admin") throw new Error("Cannot change this user");
+  await prisma.user.update({ where: { id: userId }, data: { role } });
+  await trackEvent("admin_version_change", admin.id, { field: "role", userId, email: user.email, from: user.role, to: role });
+  revalidatePath("/admin/users");
 }

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { prisma } from "@/lib/db";
 import { trackEvent } from "@/modules/events/track";
-import { computePaidUntil, isSubscriptionActive, PLANS, renewalStart, type PlanId } from "./access";
+import { computePaidUntil, isSubscriptionActive, NO_ACCESS, PLANS, renewalStart, type AccessContext, type PlanId } from "./access";
 
 /**
  * Subscriptions and payments (FR-11, FR-12).
@@ -24,6 +24,19 @@ export async function getSubscription(userId: string) {
 
 export async function hasActiveSubscription(userId: string, now = new Date()) {
   return isSubscriptionActive(await getSubscription(userId), now);
+}
+
+/** Subscription, class assignments and role in one object, for access checks. */
+export async function getAccessContext(user: { id: string; role: AccessContext["role"] } | null, now = new Date()): Promise<AccessContext> {
+  if (!user) return NO_ACCESS;
+  const [hasSubscription, assignments] = await Promise.all([
+    hasActiveSubscription(user.id, now),
+    prisma.assignment.findMany({
+      where: { classroom: { members: { some: { userId: user.id } } } },
+      select: { versionId: true },
+    }),
+  ]);
+  return { hasSubscription, assignedVersionIds: new Set(assignments.map((a) => a.versionId)), role: user.role };
 }
 
 export async function listPayments(userId: string) {

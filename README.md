@@ -40,7 +40,13 @@ Out of scope: other subjects, live lessons and video, native apps, AI-generated 
 - ✅ Admin content management: version list, publish/unpublish, free/premium with a change log, JSON import with validation and preview (FR-14, FR-15)
 - ✅ Email verification (an unverified student cannot start a test) and password reset by email, links valid 24 h / 60 min (FR-01, FR-02)
 - ✅ Playwright E2E tests in CI: student journey, password reset, 30 s offline during a test, admin; Chromium, WebKit and a 375 px phone (NFR-02, NFR-08, NFR-10)
-- ⏭ Next: 3 free versions, real payment provider, deployment in Kazakhstan, pilot; Russian UI
+- ✅ Demo without registration: 5 items with instant check, then a sign-up offer (FR-04)
+- ✅ "Mistake in this item" reports from results and practice; admin page to close them (FR-18)
+- ✅ Practice by topic over all 2000 items with instant check and explanation (subscription feature)
+- ✅ Mistakes review: items whose latest answer was wrong; solving them removes them from the list
+- ✅ Progress: UNT informatics score forecast (out of 50), weak topics, next steps
+- ✅ Teacher mode (B2B pilot): classes with a join code, assigned versions open for the class without a subscription, results table and class topics; the admin gives the teacher role
+- ⏭ Next: 3 free versions (switch on `/admin/versions`), real payment provider, SMTP, deployment in Kazakhstan, pilot; Russian UI
 
 ## Selected technologies
 Next.js 15 (TypeScript) · PostgreSQL + Prisma · own session auth (bcrypt + signed httpOnly cookie) · local payment aggregator (test mode for now) · Vitest · GitHub Actions · hosting in Kazakhstan (personal data law). Rationale: [docs/05](docs/05-technology-comparison.md).
@@ -89,7 +95,8 @@ npm run db:seed-demo             # optional: 15 demo students for the analytics 
 npm run dev                      # http://localhost:3000
 ```
 
-Development accounts (local only): `demo@unt.kz` / `Demo12345` (student), `admin@unt.kz` / `Admin12345` (admin).
+Development accounts (local only): `demo@unt.kz` / `Demo12345` (student), `teacher@unt.kz` / `Teacher12345` (teacher),
+`admin@unt.kz` / `Admin12345` (admin).
 
 Tests:
 ```bash
@@ -108,9 +115,12 @@ are printed in the terminal where `npm run dev` runs — open the link from ther
 | Catalogue of versions (home) | `/` |
 | Login, registration | `/login`, `/register` |
 | Email verification, password reset | `/verify-email`, `/forgot-password`, `/reset-password` |
+| Demo without registration | `/demo` |
+| Practice by topic, mistakes review, progress | `/practice`, `/practice/:topic`, `/mistakes`, `/progress` |
+| Teacher: classes; student: join a class | `/teacher`, `/teacher/:id`, `/join?code=…` |
 | Account: profile, subscription, security | `/account`, `/account/subscription`, `/account/security` |
 | Test, results, history | `/test/:id`, `/results/:id`, `/history` |
-| Admin: versions (publish, free/premium, preview), import, analytics | `/admin/versions`, `/admin/import`, `/admin/analytics` |
+| Admin: versions (publish, free/premium, preview), import, reports, users, analytics | `/admin/versions`, `/admin/import`, `/admin/reports`, `/admin/users`, `/admin/analytics` |
 
 To regenerate diagrams:
 ```bash

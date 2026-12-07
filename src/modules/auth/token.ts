@@ -4,7 +4,10 @@ import { jwtVerify, SignJWT } from "jose";
  * Signed session token stored in an httpOnly cookie (FR-02).
  * HS256 with AUTH_SECRET; contains only the user id and role.
  */
-export type SessionPayload = { sub: string; role: "student" | "admin" };
+export type UserRole = "student" | "teacher" | "admin";
+export type SessionPayload = { sub: string; role: UserRole };
+
+const ROLES: readonly string[] = ["student", "teacher", "admin"];
 
 export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
 
@@ -36,8 +39,8 @@ export async function verifySessionToken(
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, key(secret), { algorithms: ["HS256"] });
-    if (!payload.sub || (payload.role !== "student" && payload.role !== "admin")) return null;
-    return { sub: payload.sub, role: payload.role };
+    if (!payload.sub || typeof payload.role !== "string" || !ROLES.includes(payload.role)) return null;
+    return { sub: payload.sub, role: payload.role as UserRole };
   } catch {
     return null;
   }

@@ -37,3 +37,28 @@ export type VersionAccessInfo = { access: "free" | "premium" };
 export function canOpenVersion(version: VersionAccessInfo, hasActiveSubscription: boolean): boolean {
   return version.access === "free" || hasActiveSubscription;
 }
+
+/** Everything that opens premium content for a user. */
+export type AccessContext = {
+  hasSubscription: boolean;
+  /** versions a teacher assigned to one of the student's classes (open without a subscription) */
+  assignedVersionIds: ReadonlySet<string>;
+  role: "student" | "teacher" | "admin";
+};
+
+export const NO_ACCESS: AccessContext = { hasSubscription: false, assignedVersionIds: new Set(), role: "student" };
+
+/** Free versions are open to all; premium ones with a subscription, a class assignment, or to teachers and admins. */
+export function canOpen(version: VersionAccessInfo & { id: string }, ctx: AccessContext): boolean {
+  return (
+    canOpenVersion(version, ctx.hasSubscription) ||
+    ctx.role === "teacher" ||
+    ctx.role === "admin" ||
+    ctx.assignedVersionIds.has(version.id)
+  );
+}
+
+/** Practice by topic and the full item bank are a subscription feature (teachers and admins too). */
+export function canPractice(ctx: AccessContext): boolean {
+  return ctx.hasSubscription || ctx.role === "teacher" || ctx.role === "admin";
+}

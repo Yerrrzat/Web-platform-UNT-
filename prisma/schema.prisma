@@ -12,6 +12,7 @@ datasource db {
 
 enum Role {
   student
+  teacher
   admin
 }
 
@@ -75,6 +76,9 @@ model User {
   events          Event[]
   errorReports    ErrorReport[]
   emailTokens     EmailToken[]
+  practice        PracticeAnswer[]
+  classesTaught   Classroom[]     @relation("ClassTeacher")
+  memberships     ClassMember[]
 
   @@map("users")
 }
@@ -132,6 +136,7 @@ model TestVersion {
   createdAt    DateTime      @default(now()) @map("created_at")
   items        Item[]
   attempts     Attempt[]
+  assignments  Assignment[]
 
   @@map("test_versions")
 }
@@ -150,6 +155,7 @@ model Item {
   topics       ItemTopic[]
   answers      Answer[]
   errorReports ErrorReport[]
+  practice     PracticeAnswer[]
 
   @@unique([versionId, position])
   @@map("items")
@@ -219,13 +225,72 @@ model Event {
 }
 
 model ErrorReport {
-  id      String       @id @default(uuid()) @db.Uuid
-  userId  String       @map("user_id") @db.Uuid
-  itemId  String       @map("item_id") @db.Uuid
-  comment String
-  status  ReportStatus @default(open)
-  user    User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  item    Item         @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  id         String       @id @default(uuid()) @db.Uuid
+  userId     String       @map("user_id") @db.Uuid
+  itemId     String       @map("item_id") @db.Uuid
+  comment    String
+  status     ReportStatus @default(open)
+  createdAt  DateTime     @default(now()) @map("created_at")
+  resolvedAt DateTime?    @map("resolved_at")
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item       Item         @relation(fields: [itemId], references: [id], onDelete: Cascade)
 
+  @@index([status, createdAt])
   @@map("error_reports")
+}
+
+/** One answer in practice mode (by topic or mistakes review). Not part of any attempt. */
+model PracticeAnswer {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  itemId    String   @map("item_id") @db.Uuid
+  response  Json
+  points    Int
+  maxPoints Int      @map("max_points")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item      Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, itemId])
+  @@map("practice_answers")
+}
+
+/** A teacher's class. Students join with the code; assigned versions open for them without a subscription. */
+model Classroom {
+  id          String        @id @default(uuid()) @db.Uuid
+  teacherId   String        @map("teacher_id") @db.Uuid
+  name        String
+  joinCode    String        @unique @map("join_code")
+  createdAt   DateTime      @default(now()) @map("created_at")
+  teacher     User          @relation("ClassTeacher", fields: [teacherId], references: [id], onDelete: Cascade)
+  members     ClassMember[]
+  assignments Assignment[]
+
+  @@map("classrooms")
+}
+
+model ClassMember {
+  classroomId String    @map("classroom_id") @db.Uuid
+  userId      String    @map("user_id") @db.Uuid
+  joinedAt    DateTime  @default(now()) @map("joined_at")
+  classroom   Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([classroomId, userId])
+  @@index([userId])
+  @@map("class_members")
+}
+
+model Assignment {
+  id          String      @id @default(uuid()) @db.Uuid
+  classroomId String      @map("classroom_id") @db.Uuid
+  versionId   String      @map("version_id") @db.Uuid
+  dueAt       DateTime?   @map("due_at")
+  createdAt   DateTime    @default(now()) @map("created_at")
+  classroom   Classroom   @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  version     TestVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+
+  @@unique([classroomId, versionId])
+  @@map("assignments")
 }

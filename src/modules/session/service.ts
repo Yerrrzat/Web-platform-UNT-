@@ -1,8 +1,8 @@
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
-import { canOpenVersion } from "@/modules/billing/access";
-import { hasActiveSubscription } from "@/modules/billing/service";
+import { canOpen } from "@/modules/billing/access";
+import { getAccessContext } from "@/modules/billing/service";
 import { trackEvent } from "@/modules/events/track";
 import { scoreAttempt, type AnswerKey, type ItemResponse, type ItemType } from "@/modules/scoring";
 import { canSaveAnswer, computeDeadline, isExpired, remainingSeconds, toPublicItem } from "./rules";
@@ -60,17 +60,20 @@ async function loadOwnAttempt(attemptId: string, userId: string) {
   return attempt;
 }
 
-/** Starts a new attempt, or resumes an open one. Needs a verified email (FR-01); premium needs a subscription. */
+/**
+ * Starts a new attempt, or resumes an open one. Needs a verified email (FR-01);
+ * premium needs a subscription or a class assignment.
+ */
 export async function startAttempt(userId: string, versionId: string, now = new Date()) {
   const version = await prisma.testVersion.findUnique({ where: { id: versionId } });
   if (!version || version.status !== "published") {
     throw new SessionError("not_found", 404, "Version not found");
   }
-  const user = await prisma.user.findUnique({ where: { id: userId }, select: { emailVerifiedAt: true } });
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true, role: true, emailVerifiedAt: true } });
   if (!user?.emailVerifiedAt) {
     throw new SessionError("email_not_verified", 403, "Email is not verified");
   }
-  if (!canOpenVersion(version, await hasActiveSubscription(userId, now))) {
+  if (!canOpen(version, await getAccessContext(user, now))) {
     throw new SessionError("subscription_required", 402, "Subscription required");
   }
 
