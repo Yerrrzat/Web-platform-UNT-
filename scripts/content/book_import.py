@@ -217,8 +217,13 @@ def parse_answers(pdf_path):
         m = re.match(r'^\s*(\d{1,2})\s{2,}(\S+(?:;\s*\S+)?(?:,\s*[A-F])*)\s*(.*)$', line)
         if m and num is None:
             num = int(m.group(1))
-            if m.group(3):
-                block.append(m.group(3).strip())
+            rest = m.group(3).strip()
+            if rest.startswith('Тақырып:'):
+                # one-line explanation: the text was above the number, the topic is on the same line
+                expl[num] = {'text': ' '.join(block).strip(), 'topic': rest[len('Тақырып:'):].strip().rstrip('.')}
+                block, num = [], None
+            elif rest:
+                block.append(rest)
             continue
         s = line.strip()
         if not s:

@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { trackEvent } from "@/modules/events/track";
+import { sendVerificationEmail } from "./email-tokens";
 import { hashPassword, verifyPassword } from "./password";
 
 /** Registration, login and profile changes (FR-01, FR-02). */
@@ -30,6 +31,8 @@ export async function registerUser(input: {
       },
     });
     await trackEvent("registration", user.id);
+    // the account works even if the mail server is down; the student can resend the link later
+    await sendVerificationEmail(user).catch((e) => console.error("verification email failed", e));
     return user;
   } catch (e) {
     if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {

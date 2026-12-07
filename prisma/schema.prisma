@@ -49,6 +49,11 @@ enum ItemType {
   context
 }
 
+enum TokenPurpose {
+  verify_email
+  reset_password
+}
+
 enum ReportStatus {
   open
   fixed
@@ -69,8 +74,24 @@ model User {
   attempts        Attempt[]
   events          Event[]
   errorReports    ErrorReport[]
+  emailTokens     EmailToken[]
 
   @@map("users")
+}
+
+/** One-time links sent by email (FR-01 verification, FR-02 password reset). Only a hash of the token is stored. */
+model EmailToken {
+  id        String       @id @default(uuid()) @db.Uuid
+  userId    String       @map("user_id") @db.Uuid
+  purpose   TokenPurpose
+  tokenHash String       @unique @map("token_hash")
+  expiresAt DateTime     @map("expires_at")
+  usedAt    DateTime?    @map("used_at")
+  createdAt DateTime     @default(now()) @map("created_at")
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
+  @@map("email_tokens")
 }
 
 model Subscription {

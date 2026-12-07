@@ -15,6 +15,9 @@ export function LoginForm({ next }: { next?: string }) {
       <input type="hidden" name="next" value={next ?? ""} />
       <Field label={t.email} name="email" type="email" autoComplete="email" error={state.errors?.email} defaultValue={state.values?.email} />
       <Field label={t.password} name="password" type="password" autoComplete="current-password" error={state.errors?.password} />
+      <Link className="small" href="/forgot-password" style={{ alignSelf: "flex-end", marginTop: -8 }}>
+        {t.forgot}
+      </Link>
       <button className="btn btn-block" disabled={pending}>
         {t.submitLogin}
       </button>

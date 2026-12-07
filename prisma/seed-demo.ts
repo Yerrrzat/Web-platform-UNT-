@@ -115,6 +115,7 @@ async function main() {
         displayName: `Оқушы ${s}`,
         grade: rand() < 0.6 ? 11 : 10,
         createdAt,
+        emailVerifiedAt: createdAt,
       },
     });
     events.push({ name: "registration", userId: user.id, createdAt, props: {} });

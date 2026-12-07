@@ -1,4 +1,5 @@
 import { ProfileForm } from "@/components/forms/ProfileForm";
+import { ResendVerificationForm } from "@/components/forms/ResendVerificationForm";
 import { kk } from "@/i18n/kk";
 import { requireUser } from "@/modules/auth/session";
 
@@ -12,6 +13,7 @@ export default async function ProfilePage() {
       <p className="muted">
         {user.email} · {kk.account.since}: {user.createdAt.toLocaleDateString("ru-RU")}
       </p>
+      {!user.emailVerifiedAt && <ResendVerificationForm />}
       <ProfileForm displayName={user.displayName} grade={user.grade} locale={user.locale} />
     </section>
   );

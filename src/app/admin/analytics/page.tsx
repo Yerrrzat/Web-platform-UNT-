@@ -20,7 +20,7 @@ export default async function AnalyticsPage({
 }: {
   searchParams: Promise<{ days?: string }>;
 }) {
-  await requireAdmin("/admin/analytics");
+  await requireAdmin("/admin/analytics"); // also checked in the admin layout
   const { days: raw } = await searchParams;
   const days = raw === "7" ? 7 : 30;
   const d = await getDashboard(days);

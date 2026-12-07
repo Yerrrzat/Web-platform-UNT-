@@ -1,10 +1,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { mediaDir } from "@/lib/media";
 import { getCurrentUser } from "@/modules/auth/session";
-
-const MEDIA_DIR = path.join(process.cwd(), "content", "media");
-const FILE_RE = /^[0-9a-f]{16}\.(png|jpe?g|gif)$/;
+import { IMAGE_NAME_RE as FILE_RE } from "@/modules/content/validate";
 const TYPES: Record<string, string> = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif" };
 
 /** GET /api/media/:file — image of the test content (for logged-in users only) */
@@ -16,7 +15,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
   const match = FILE_RE.exec(file);
   if (!match) return NextResponse.json({ error: "not_found" }, { status: 404 });
   try {
-    const data = await readFile(path.join(MEDIA_DIR, file));
+    const data = await readFile(path.join(mediaDir(), file));
     return new NextResponse(new Uint8Array(data), {
       headers: {
         "Content-Type": TYPES[match[1]],

@@ -22,6 +22,8 @@ export default defineConfig(({ mode }) => ({
         "src/modules/auth/password.ts",
         "src/modules/auth/token.ts",
         "src/modules/auth/validation.ts",
+        "src/modules/auth/email-token-rules.ts",
+        "src/modules/content/validate.ts",
         "src/modules/billing/access.ts",
         "src/modules/results/results.ts",
         "src/modules/analytics/metrics.ts",

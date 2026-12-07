@@ -9,7 +9,9 @@ export type EventName =
   | "test_finish"
   | "paywall_view"
   | "checkout_start"
-  | "payment";
+  | "payment"
+  | "admin_version_change"
+  | "admin_import";
 
 export async function trackEvent(
   name: EventName,

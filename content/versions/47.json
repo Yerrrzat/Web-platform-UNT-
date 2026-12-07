@@ -101,10 +101,10 @@
    "answerKey": {
     "correct": "D"
    },
-   "explanation": "Анықтамалар тізімінде dt бірінші деңгейдегі, dd екінші деңгейдегі элементті белгілейді. Тақырып: HTML анықтамалар тізімі. A: MIN=2, MAX=8, айырмасы 6; B: MIN=4, MAX=4, айырмасы 0; C: MIN=1, MAX=7, 4        D     айырмасы 6. HAVING тек A, C топтарын қалдырады.",
+   "explanation": "Анықтамалар тізімінде dt бірінші деңгейдегі, dd екінші деңгейдегі элементті белгілейді.",
    "maxPoints": 1,
-   "topic": "SQL",
-   "topicName": "SQL топтың шеткі мәндері",
+   "topic": "WEB",
+   "topicName": "HTML анықтамалар тізімі",
    "level": null
   },
   {
@@ -144,10 +144,10 @@
    "answerKey": {
     "correct": "D"
    },
-   "explanation": "",
+   "explanation": "A: MIN=2, MAX=8, айырмасы 6; B: MIN=4, MAX=4, айырмасы 0; C: MIN=1, MAX=7, айырмасы 6. HAVING тек A, C топтарын қалдырады.",
    "maxPoints": 1,
    "topic": "SQL",
-   "topicName": "",
+   "topicName": "SQL топтың шеткі мәндері",
    "level": null
   },
   {

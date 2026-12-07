@@ -57,6 +57,16 @@ export const changePasswordSchema = z
   })
   .refine((d) => d.next === d.repeat, { message: "Құпиясөздер сәйкес емес", path: ["repeat"] });
 
+export const forgotPasswordSchema = z.object({ email });
+
+export const resetPasswordSchema = z
+  .object({
+    token: z.string().min(1, "Сілтеме дұрыс емес"),
+    next: password,
+    repeat: z.string(),
+  })
+  .refine((d) => d.next === d.repeat, { message: "Құпиясөздер сәйкес емес", path: ["repeat"] });
+
 export type FieldErrors = Record<string, string>;
 
 /** Turns zod issues into { field: first message } for the form. */

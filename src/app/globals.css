@@ -648,3 +648,63 @@ table.list td {
   display: flex;
   gap: 8px;
 }
+
+/* Admin */
+.admin-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 16px;
+}
+
+.admin-nav a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--primary-light);
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-small {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+.badge-gray {
+  background: #eceff0;
+  color: var(--muted);
+}
+
+.row-tight {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.admin-table td {
+  vertical-align: middle;
+}
+
+.form-card-wide {
+  max-width: 640px;
+}
+
+.log,
+.error-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.log li {
+  margin: 4px 0;
+}
+
+.verify-banner {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
