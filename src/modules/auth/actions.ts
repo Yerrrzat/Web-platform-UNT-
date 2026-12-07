@@ -3,6 +3,8 @@
 import { redirect } from "next/navigation";
 import {
   changePasswordSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
   loginSchema,
   profileSchema,
   registerSchema,
@@ -10,6 +12,7 @@ import {
   type FieldErrors,
 } from "./validation";
 import { AuthError, authenticate, changePassword, registerUser, updateProfile } from "./service";
+import { requestPasswordReset, resetPassword, sendVerificationEmail } from "./email-tokens";
 import { requireUser, setSessionCookie } from "./session";
 
 /** Form actions for login, registration and account settings. */
@@ -85,4 +88,34 @@ export async function changePasswordAction(_prev: FormState, form: FormData): Pr
     throw e;
   }
   return { ok: true };
+}
+
+/** Sends the verification link again (FR-01). */
+export async function resendVerificationAction(): Promise<FormState> {
+  const user = await requireUser("/account");
+  if (user.emailVerifiedAt) return { ok: true };
+  const sent = await sendVerificationEmail(user);
+  return sent ? { ok: true } : { errors: { form: "Сілтеме жаңа ғана жіберілді. Бір минуттан кейін қайталаңыз." } };
+}
+
+/** Always the same answer, whether the email is registered or not (FR-02). */
+export async function forgotPasswordAction(_prev: FormState, form: FormData): Promise<FormState> {
+  const values = { email: String(form.get("email") ?? "") };
+  const parsed = forgotPasswordSchema.safeParse(values);
+  if (!parsed.success) return { errors: toFieldErrors(parsed.error), values };
+  await requestPasswordReset(parsed.data.email);
+  return { ok: true, values };
+}
+
+export async function resetPasswordAction(_prev: FormState, form: FormData): Promise<FormState> {
+  const parsed = resetPasswordSchema.safeParse({
+    token: form.get("token"),
+    next: form.get("next"),
+    repeat: form.get("repeat"),
+  });
+  if (!parsed.success) return { errors: toFieldErrors(parsed.error) };
+  const user = await resetPassword(parsed.data.token, parsed.data.next);
+  if (!user) return { errors: { form: "Сілтеме жарамсыз немесе мерзімі өтті. Жаңа сілтеме сұраңыз." } };
+  await setSessionCookie(user);
+  redirect("/?passwordReset=1");
 }

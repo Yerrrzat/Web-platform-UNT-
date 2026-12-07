@@ -15,7 +15,7 @@ describe.skipIf(!hasDb)("test session (PostgreSQL)", () => {
 
   beforeAll(async () => {
     const user = await prisma.user.create({
-      data: { email: `it-session-${Date.now()}@test.local`, displayName: "Integration test" },
+      data: { email: `it-session-${Date.now()}@test.local`, displayName: "Integration test", emailVerifiedAt: new Date() },
     });
     userId = user.id;
     const version = await prisma.testVersion.create({

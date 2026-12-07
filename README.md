@@ -28,7 +28,7 @@ Deployed MVP (catalogue, timed test runner, UNT scoring, explanations, topic ana
 In scope: Informatics only; web (responsive); Kazakh UI; freemium subscription; admin import.
 Out of scope: other subjects, live lessons and video, native apps, AI-generated questions. Full list in [docs/01 §1.6](docs/01-project-proposal.md).
 
-## Current status: first working release (Nov 2026)
+## Current status: MVP feature-complete (Dec 2026)
 - ✅ Probationary period 1 documents (`prob-period-1`)
 - ✅ App scaffold with CI (UNT-14), database schema (UNT-15)
 - ✅ Registration, login, account settings, password change (UNT-16)
@@ -36,8 +36,11 @@ Out of scope: other subjects, live lessons and video, native apps, AI-generated 
 - ✅ Results with explanations and topic breakdown, attempt history (UNT-21)
 - ✅ Freemium access and subscription in test mode, payment history (UNT-22)
 - ✅ Admin analytics: activation, completion, score growth, conversion, funnel, CSV export (UNT-23)
-- ✅ 50 full test versions (40 items each, 2000 items) imported from the authors' Word files; available with a subscription (UNT-30)
-- ⏭ Next: 3 free versions, version import in the admin panel (UNT-17), real payment provider, Russian UI, deployment in Kazakhstan
+- ✅ 50 full test versions (40 items each, 2000 items) imported from the printed book with explanations from its QR answer files; available with a subscription (UNT-30)
+- ✅ Admin content management: version list, publish/unpublish, free/premium with a change log, JSON import with validation and preview (FR-14, FR-15)
+- ✅ Email verification (an unverified student cannot start a test) and password reset by email, links valid 24 h / 60 min (FR-01, FR-02)
+- ✅ Playwright E2E tests in CI: student journey, password reset, 30 s offline during a test, admin; Chromium, WebKit and a 375 px phone (NFR-02, NFR-08, NFR-10)
+- ⏭ Next: 3 free versions, real payment provider, deployment in Kazakhstan, pilot; Russian UI
 
 ## Selected technologies
 Next.js 15 (TypeScript) · PostgreSQL + Prisma · own session auth (bcrypt + signed httpOnly cookie) · local payment aggregator (test mode for now) · Vitest · GitHub Actions · hosting in Kazakhstan (personal data law). Rationale: [docs/05](docs/05-technology-comparison.md).
@@ -93,15 +96,21 @@ Tests:
 npm test                 # unit + integration tests (integration needs the database)
 npm run test:coverage
 npm run lint && npm run typecheck
+npx playwright install chromium   # once
+npm run test:e2e -- --project=chromium   # E2E: starts the app on port 3100 (needs the seeded database)
 ```
+
+Emails: without a real SMTP server (`SMTP_HOST` empty or `smtp.example.com`) verification and reset emails
+are printed in the terminal where `npm run dev` runs — open the link from there.
 
 | Page | Address |
 |---|---|
 | Catalogue of versions (home) | `/` |
 | Login, registration | `/login`, `/register` |
+| Email verification, password reset | `/verify-email`, `/forgot-password`, `/reset-password` |
 | Account: profile, subscription, security | `/account`, `/account/subscription`, `/account/security` |
 | Test, results, history | `/test/:id`, `/results/:id`, `/history` |
-| Analytics (admin) | `/admin/analytics` |
+| Admin: versions (publish, free/premium, preview), import, analytics | `/admin/versions`, `/admin/import`, `/admin/analytics` |
 
 To regenerate diagrams:
 ```bash
@@ -121,7 +130,9 @@ python3 scripts/content/book_import.py <book part.pdf> <folder with NN.pdf answe
 npm run db:seed
 ```
 `scripts/content/parse.py` imports the earlier Word drafts (`pip install python-docx`).
-Which versions are free is set in `FREE_VERSIONS` in `prisma/seed.ts` (now none: all 50 need a subscription).
+New versions can also be imported on `/admin/import` (the same JSON format, images uploaded with it; a new
+version is created as a draft). Which versions are published and free is set by the admin on `/admin/versions`;
+the seed only sets it for versions that do not exist yet (`FREE_VERSIONS` in `prisma/seed.ts`).
 Manual fixes of the source files go to `scripts/content/overrides.json`.
 
 ## Workflow

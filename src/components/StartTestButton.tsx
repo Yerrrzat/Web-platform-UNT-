@@ -18,6 +18,11 @@ export function StartTestButton({ versionId }: { versionId: string }) {
     });
     if (res.status === 401) return router.push("/login?next=/");
     if (res.status === 402) return router.push("/account/subscription?from=paywall");
+    if (res.status === 403) {
+      setBusy(false);
+      alert(kk.auth.verifyNeeded);
+      return;
+    }
     if (!res.ok) {
       setBusy(false);
       alert(kk.test.loadError);

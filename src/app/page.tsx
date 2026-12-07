@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ResendVerificationForm } from "@/components/forms/ResendVerificationForm";
 import { StartTestButton } from "@/components/StartTestButton";
 import { kk } from "@/i18n/kk";
 import { getCurrentUser } from "@/modules/auth/session";
@@ -9,7 +10,8 @@ export const dynamic = "force-dynamic";
 
 const t = kk.catalogue;
 
-export default async function CataloguePage() {
+export default async function CataloguePage({ searchParams }: { searchParams: Promise<{ passwordReset?: string }> }) {
+  const { passwordReset } = await searchParams;
   const user = await getCurrentUser();
   const subscribed = user ? await hasActiveSubscription(user.id) : false;
   const versions = await listPublishedVersions(subscribed);
@@ -18,6 +20,8 @@ export default async function CataloguePage() {
     <>
       <h1>{t.title}</h1>
       <p className="muted">{t.subtitle}</p>
+      {passwordReset && <div className="success">{kk.auth.passwordResetDone}</div>}
+      {user && !user.emailVerifiedAt && <ResendVerificationForm />}
       {versions.length === 0 && <p>{t.empty}</p>}
       <div className="grid">
         {versions.map((v) => (

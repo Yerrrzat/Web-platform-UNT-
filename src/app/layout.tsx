@@ -25,7 +25,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <>
                 <Link href="/history">{kk.nav.history}</Link>
                 <Link href="/account/subscription">{kk.nav.subscription}</Link>
-                {user.role === "admin" && <Link href="/admin/analytics">{kk.nav.analytics}</Link>}
+                {user.role === "admin" && <Link href="/admin/versions">{kk.nav.admin}</Link>}
                 <Link href="/account" className="nav-cta">
                   {user.displayName}
                 </Link>

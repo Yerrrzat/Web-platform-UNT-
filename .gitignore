@@ -30,3 +30,7 @@ data/private/
 next-env.d.ts
 __pycache__/
 /Web-platform-UNT-/
+
+# Playwright
+test-results/
+playwright-report/

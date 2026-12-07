@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { validateVersion } from "@/modules/content/validate";
 import { scoreItem, type AnswerKey } from "@/modules/scoring";
 
 /**
@@ -72,6 +73,12 @@ describe("imported test versions", () => {
           }
           expect(scoreItem({ id: String(item.position), type: item.type, answerKey: item.answerKey, maxPoints: item.maxPoints }, response).points).toBe(item.maxPoints);
         }
+      });
+
+      it("passes the admin import validation with all images present", () => {
+        const media = new Set(readdirSync(path.join(root, "media")));
+        const result = validateVersion(v, media);
+        expect(result.ok ? [] : result.errors).toEqual([]);
       });
 
       it("uses known topics and existing images", () => {

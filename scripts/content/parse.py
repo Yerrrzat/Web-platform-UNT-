@@ -37,6 +37,10 @@ TOPICS = {
 YCODE = {'01': 'HW', '02': 'NET', '03': 'INFO', '04': 'NUM', '05': 'LOG', '06': 'PYLOOP', '07': 'PYALG',
          '08': 'OS', '09': 'DB', '10': 'SQL', '11': 'AI', '12': 'EXCEL', '13': 'WEB'}
 KEYWORDS = [  # first match wins
+    ('WEB', r'\bweb\b|html|css|javascript'),
+    ('AI', r'it өнім|маркетинг|алға жылжыт|бизнес|инвестор|стартап|startup'),
+    ('OS', r'гипервизор|vmware|виртуал|инструменталдық|қолданбалы программа'),
+    ('INFO', r'инфографика'),
     ('SQL', r'sql|select|сұраныс'),
     ('EXCEL', r'excel|ұяшық|формула|диаграмма|сілтеме|ЕСЛИ|СУММ|электрондық кесте'),
     ('WEB', r'html|css|javascript|js\b|веб|web|тег|селектор|форма|браузер|сайт'),
