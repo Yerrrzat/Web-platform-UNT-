@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { hashPassword, verifyPassword } from "@/modules/auth/password";
+import { shouldUseSecureCookie } from "@/modules/auth/cookie-policy";
 import { createSessionToken, verifySessionToken } from "@/modules/auth/token";
 import {
   changePasswordSchema,
@@ -10,6 +11,18 @@ import {
 } from "@/modules/auth/validation";
 
 const SECRET = "test-secret-that-is-at-least-32-characters";
+
+describe("session cookie transport", () => {
+  it("uses secure cookies by default in production", () => {
+    expect(shouldUseSecureCookie("production", undefined)).toBe(true);
+    expect(shouldUseSecureCookie("development", undefined)).toBe(false);
+  });
+
+  it("honors an explicit cookie security override", () => {
+    expect(shouldUseSecureCookie("production", "false")).toBe(false);
+    expect(shouldUseSecureCookie("development", "true")).toBe(true);
+  });
+});
 
 describe("password hashing (NFR-05)", () => {
   it("stores a hash, not the password, and verifies it", async () => {

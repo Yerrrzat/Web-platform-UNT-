@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { shouldUseSecureCookie } from "./cookie-policy";
 import { createSessionToken, SESSION_TTL_SECONDS, verifySessionToken } from "./token";
 
 /** Cookie-based login session. */
@@ -17,7 +18,7 @@ export async function setSessionCookie(user: { id: string; role: "student" | "ad
   store.set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: shouldUseSecureCookie(process.env.NODE_ENV, process.env.AUTH_COOKIE_SECURE),
     path: "/",
     maxAge: SESSION_TTL_SECONDS,
   });
