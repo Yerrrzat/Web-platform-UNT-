@@ -38,6 +38,7 @@ export default defineConfig({
       MAIL_OUTBOX_DIR: process.env.MAIL_OUTBOX_DIR,
       APP_URL: process.env.APP_URL,
       SMTP_HOST: "",
+      AUTH_COOKIE_SECURE: "false",
     },
   },
 });
