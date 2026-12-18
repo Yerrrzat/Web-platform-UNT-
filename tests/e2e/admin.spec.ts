@@ -85,9 +85,31 @@ test("a valid file becomes a draft with a preview, and can be published", async 
   await page.getByTestId(`admin-version-${IMPORT_NUMBER}`).getByRole("button", { name: "Жариялаудан алу" }).click();
 });
 
+test("pilot analytics: periods, the full funnel, pseudonymous students and a CSV for Excel", async ({ page }) => {
+  await page.goto("/admin/analytics?days=all");
+  await expect(page.getByRole("link", { name: "Барлық уақыт" })).toHaveAttribute("aria-current", "page");
+
+  const funnel = page.getByTestId("funnel");
+  await expect(funnel.getByText("Демоны ашу")).toBeVisible();
+  await expect(funnel.getByText("Поштаны растау")).toBeVisible();
+  await expect(page.getByTestId("weekly-active").locator(".bar-col")).toHaveCount(8);
+
+  const table = page.getByTestId("pilot-students");
+  await expect(table.locator("tbody th").first()).toHaveText(/^S-\d{3}$/);
+  await expect(table).not.toContainText("@"); // no emails
+
+  const res = await page.request.get("/api/admin/students?days=all");
+  expect(res.status()).toBe(200);
+  const csv = await res.text();
+  expect(csv.charCodeAt(0)).toBe(0xfeff);
+  expect(csv.slice(1).split("\n")[0]).toBe("ID;Сынып;Тест;Бірінші балл;Соңғы балл;Өсім;Жазылым");
+  expect(csv).not.toContain("@");
+});
+
 test("a student cannot open the admin pages", async ({ page }) => {
   await page.context().clearCookies();
   await login(page, "demo@unt.kz", "Demo12345");
   await page.goto("/admin/versions");
   await expect(page).not.toHaveURL(/\/admin/);
+  expect((await page.request.get("/api/admin/students?days=all")).status()).toBe(403);
 });

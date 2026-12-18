@@ -1321,7 +1321,7 @@ table.list td {
 
 .funnel-row {
   display: grid;
-  grid-template-columns: 170px 1fr 50px;
+  grid-template-columns: 170px 1fr 50px 190px;
   gap: 10px;
   align-items: center;
   margin-bottom: 8px;
@@ -2394,4 +2394,80 @@ code {
 .landing-card .btn-accent {
   background: #ffffff;
   color: #0f2a4a;
+}
+
+/* Pilot analytics (UNT-34, Analytics mock-up) */
+.analytics-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 18px;
+}
+
+.analytics-pair .section {
+  margin: 0;
+}
+
+.week-bars {
+  gap: 10px;
+}
+
+.week-bars .bar-col {
+  flex: 1 1 0;
+}
+
+.week-bars .bar-stick {
+  background: var(--l2);
+}
+
+.week-bars .current .bar-stick {
+  background: var(--accent);
+}
+
+.pilot-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.pilot-table th,
+.pilot-table td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.pilot-table thead th {
+  font-size: 13px;
+  color: var(--mu);
+  border-bottom-width: 2px;
+}
+
+.pilot-table td.up {
+  color: var(--ok);
+  font-weight: 800;
+}
+
+.funnel-share {
+  white-space: nowrap;
+}
+
+.badge-ok {
+  background: var(--okbg);
+  color: var(--ok);
+}
+
+@media (max-width: 700px) {
+  .funnel-row {
+    grid-template-columns: 1fr 50px;
+  }
+
+  .funnel-row .bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .funnel-share {
+    grid-column: 1 / -1;
+  }
 }

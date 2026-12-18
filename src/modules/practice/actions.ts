@@ -1,6 +1,9 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
+import { cookies } from "next/headers";
 import { getCurrentUser } from "@/modules/auth/session";
+import { secureCookies } from "@/modules/auth/token";
 import { checkDemoAnswer } from "@/modules/demo/demo";
 import { trackEvent } from "@/modules/events/track";
 import { createReport, ReportError } from "@/modules/reports/service";
@@ -57,9 +60,22 @@ export async function demoCheckAction(itemId: string, response: unknown): Promis
   }
 }
 
+/** Anonymous random id of a guest in the demo, so the funnel counts visitors, not page loads. No personal data. */
+const VISITOR_COOKIE = "demo_vid";
+
+async function demoVisitor(): Promise<string> {
+  const jar = await cookies();
+  const known = jar.get(VISITOR_COOKIE)?.value;
+  if (known && /^[0-9a-f-]{36}$/.test(known)) return known;
+  const id = randomUUID();
+  jar.set(VISITOR_COOKIE, id, { httpOnly: true, sameSite: "lax", secure: secureCookies(), path: "/", maxAge: 60 * 60 * 24 * 365 });
+  return id;
+}
+
 export async function demoEventAction(kind: "start" | "finish", score?: number) {
   const user = await getCurrentUser();
-  await trackEvent(kind === "start" ? "demo_start" : "demo_finish", user?.id ?? null, kind === "finish" ? { score } : {});
+  const visitor = await demoVisitor();
+  await trackEvent(kind === "start" ? "demo_start" : "demo_finish", user?.id ?? null, kind === "finish" ? { score, visitor } : { visitor });
 }
 
 /** FR-18: a logged-in user reports a mistake in an item. */
