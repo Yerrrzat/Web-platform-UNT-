@@ -2398,6 +2398,7 @@ code {
 
 /* Pilot analytics (UNT-34, Analytics mock-up) */
 .analytics-pair {
+  margin-top: 28px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
   gap: 18px;
@@ -2470,4 +2471,31 @@ code {
   .funnel-share {
     grid-column: 1 / -1;
   }
+}
+
+/* Results: item types next to topics (UNT-34, Results mock-up) */
+.results-pair {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.results-pair .section {
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .results-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.type-sub {
+  display: block;
+}
+
+.nowrap {
+  white-space: nowrap;
 }

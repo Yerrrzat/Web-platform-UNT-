@@ -78,6 +78,57 @@ export function topicBreakdown(items: ResultItem[]): TopicScore[] {
     .sort((a, b) => a.percent - b.percent || a.name.localeCompare(b.name));
 }
 
+/** UNT item types in the order of the test: 1–25, 26–30, 31–35, 36–40. */
+export const ITEM_TYPES = ["single", "context", "matching", "multiple"] as const;
+export type ItemTypeName = (typeof ITEM_TYPES)[number];
+
+export type TypeScore = {
+  type: ItemTypeName;
+  /** items of this type */
+  count: number;
+  /** items answered fully correctly */
+  correct: number;
+  earned: number;
+  max: number;
+  /** 0..100, rounded */
+  percent: number;
+};
+
+/** Points and fully correct items per item type, in test order; types absent from the version are left out. */
+export function typeBreakdown(items: (Pick<ResultItem, "points" | "maxPoints" | "hasAnswer"> & { type: string })[]): TypeScore[] {
+  return ITEM_TYPES.map((type) => {
+    const list = items.filter((i) => i.type === type);
+    const earned = list.reduce((sum, i) => sum + i.points, 0);
+    const max = list.reduce((sum, i) => sum + i.maxPoints, 0);
+    return {
+      type,
+      count: list.length,
+      correct: list.filter((i) => itemStatus(i) === "correct").length,
+      earned,
+      max,
+      percent: max === 0 ? 0 : Math.round((earned / max) * 100),
+    };
+  }).filter((r) => r.count > 0);
+}
+
+/**
+ * Seconds the student spent on the test: from the start to the submit,
+ * but not past the deadline (a test closed by the timer can be submitted later).
+ */
+export function timeSpentSeconds(startedAt: Date, submittedAt: Date, deadlineAt: Date): number {
+  const end = Math.min(submittedAt.getTime(), deadlineAt.getTime());
+  return Math.max(0, Math.round((end - startedAt.getTime()) / 1000));
+}
+
+/** 6130 → "1:42:10", 754 → "12:34" */
+export function formatDuration(seconds: number): string {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const sec = seconds % 60;
+  const two = (n: number) => String(n).padStart(2, "0");
+  return h > 0 ? `${h}:${two(m)}:${two(sec)}` : `${m}:${two(sec)}`;
+}
+
 export function scorePercent(score: number, max: number): number {
   return max === 0 ? 0 : Math.round((score / max) * 100);
 }

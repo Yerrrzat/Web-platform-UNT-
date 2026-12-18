@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  formatDuration,
   formatKey,
   formatResponse,
   itemStatus,
   scorePercent,
+  timeSpentSeconds,
   topicBreakdown,
+  typeBreakdown,
   type ResultItem,
 } from "@/modules/results/results";
 
@@ -95,5 +98,37 @@ describe("answer formatting", () => {
   it("score percent", () => {
     expect(scorePercent(5, 16)).toBe(31);
     expect(scorePercent(0, 0)).toBe(0);
+  });
+});
+
+describe("results by item type and time (Results mock-up)", () => {
+  const it2 = (type: string, points: number, maxPoints: number, hasAnswer = true) => ({ type, points, maxPoints, hasAnswer });
+
+  it("sums points and fully correct items per type, in test order, without absent types", () => {
+    const rows = typeBreakdown([
+      it2("multiple", 1, 2),
+      it2("single", 1, 1),
+      it2("single", 0, 1),
+      it2("single", 0, 1, false),
+      it2("matching", 2, 2),
+    ]);
+    expect(rows).toEqual([
+      { type: "single", count: 3, correct: 1, earned: 1, max: 3, percent: 33 },
+      { type: "matching", count: 1, correct: 1, earned: 2, max: 2, percent: 100 },
+      { type: "multiple", count: 1, correct: 0, earned: 1, max: 2, percent: 50 },
+    ]);
+  });
+
+  it("time spent stops at the deadline when the test was submitted later", () => {
+    const start = new Date("2026-12-01T10:00:00Z");
+    const deadline = new Date("2026-12-01T11:20:00Z");
+    expect(timeSpentSeconds(start, new Date("2026-12-01T11:42:10Z"), deadline)).toBe(80 * 60);
+    expect(timeSpentSeconds(start, new Date("2026-12-01T10:12:34Z"), deadline)).toBe(754);
+  });
+
+  it("formats durations as h:mm:ss or m:ss", () => {
+    expect(formatDuration(6130)).toBe("1:42:10");
+    expect(formatDuration(754)).toBe("12:34");
+    expect(formatDuration(5)).toBe("0:05");
   });
 });

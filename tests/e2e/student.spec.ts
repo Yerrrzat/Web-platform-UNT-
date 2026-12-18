@@ -27,6 +27,10 @@ test("a new student registers, verifies the email, subscribes and passes a test"
   await expect(page).toHaveURL(/\/results\//);
   await expect(page.getByRole("heading", { name: "Тест нәтижесі" })).toBeVisible();
   await expect(page.getByText("Тақырыптар бойынша нәтиже")).toBeVisible();
+  // points by item type: the four UNT types, 25 single-choice items; time spent as m:ss
+  await expect(page.getByTestId("type-breakdown").locator("li")).toHaveCount(4);
+  await expect(page.getByTestId("type-single")).toContainText("/ 25");
+  await expect(page.getByTestId("result-time")).toHaveText(/^\d{1,2}:\d{2}$/);
   // every item has an explanation (FR-08)
   await expect(page.locator("article.result-item")).toHaveCount(40);
 });

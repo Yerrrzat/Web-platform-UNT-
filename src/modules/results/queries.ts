@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/db";
-import { formatKey, formatResponse, itemStatus, scorePercent, topicBreakdown } from "./results";
+import { formatKey, formatResponse, itemStatus, scorePercent, timeSpentSeconds, topicBreakdown, typeBreakdown } from "./results";
 
 type Option = { id: string; text: string };
 type Response = { choice?: string; choices?: string[]; pairs?: Record<string, string> } | null;
@@ -69,6 +69,9 @@ export async function getAttemptResult(attemptId: string, userId: string) {
     percent: scorePercent(score, max),
     items,
     topics: topicBreakdown(items),
+    types: typeBreakdown(items),
+    timeSpent: timeSpentSeconds(attempt.startedAt, attempt.submittedAt, attempt.deadlineAt),
+    timeLimitMin: attempt.version.timeLimitMin,
   };
 }
 

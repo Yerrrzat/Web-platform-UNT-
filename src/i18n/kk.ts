@@ -171,6 +171,16 @@ export const kk = {
     filterWrong: "Тек қателер",
     wrongBlank: "Қате / жауапсыз",
     again: "Тағы бір нұсқа",
+    typesTitle: "Тапсырма түрлері бойынша",
+    types: {
+      single: "Бір жауапты",
+      context: "Контекстік",
+      matching: "Сәйкестендіру",
+      multiple: "Көп жауапты",
+    },
+    correctItems: "дұрыс",
+    time: "Уақыт",
+    timeOf: "мин ішінен",
   },
   history: {
     title: "Нәтижелер тарихы",

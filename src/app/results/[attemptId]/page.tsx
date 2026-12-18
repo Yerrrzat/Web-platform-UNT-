@@ -5,9 +5,11 @@ import { questionCode } from "@/modules/code/panel";
 import { ItemBody, type ItemBodyData } from "@/components/ItemBody";
 import { ResultFilter } from "@/components/ResultFilter";
 import { TopicBreakdown } from "@/components/TopicBreakdown";
+import { TypeBreakdown } from "@/components/TypeBreakdown";
 import { kk } from "@/i18n/kk";
 import { requireUser } from "@/modules/auth/session";
 import { getAttemptResult } from "@/modules/results/queries";
+import { formatDuration } from "@/modules/results/results";
 
 export const dynamic = "force-dynamic";
 
@@ -59,6 +61,15 @@ export default async function ResultsPage({ params }: { params: Promise<{ attemp
             {wrong} / {blank}
           </span>
         </div>
+        <div className="tile tile-card">
+          <span className="tile-label">{t.time}</span>
+          <span className="tile-value" data-testid="result-time">
+            {formatDuration(result.timeSpent)}
+          </span>
+          <span className="muted small">
+            {result.timeLimitMin} {t.timeOf}
+          </span>
+        </div>
         {weakest && (
           <div className="tile tile-card tile-wide">
             <span className="tile-label">{t.weakest}</span>
@@ -68,10 +79,16 @@ export default async function ResultsPage({ params }: { params: Promise<{ attemp
         )}
       </section>
 
-      <section className="section card">
-        <h2 className="section-title">{t.topicsTitle}</h2>
-        <TopicBreakdown topics={result.topics} />
-      </section>
+      <div className="results-pair">
+        <section className="section card">
+          <h2 className="section-title">{t.typesTitle}</h2>
+          <TypeBreakdown types={result.types} />
+        </section>
+        <section className="section card">
+          <h2 className="section-title">{t.topicsTitle}</h2>
+          <TopicBreakdown topics={result.topics} />
+        </section>
+      </div>
 
       <section className="section">
         <h2 className="section-title">{t.itemsTitle}</h2>
