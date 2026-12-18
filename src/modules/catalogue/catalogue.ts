@@ -20,3 +20,13 @@ export async function listPublishedVersions(ctx: AccessContext) {
     assigned: ctx.assignedVersionIds.has(v.id),
   }));
 }
+
+/** Best submitted score per version for one student: shown beside each version on /start. */
+export async function bestScores(userId: string): Promise<Record<string, number>> {
+  const rows = await prisma.attempt.groupBy({
+    by: ["versionId"],
+    where: { userId, submittedAt: { not: null } },
+    _max: { score: true },
+  });
+  return Object.fromEntries(rows.map((r) => [r.versionId, r._max.score ?? 0]));
+}

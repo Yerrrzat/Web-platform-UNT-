@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ResendVerificationForm } from "@/components/forms/ResendVerificationForm";
-import { StartTestButton } from "@/components/StartTestButton";
 import { kk } from "@/i18n/kk";
 import { getCurrentUser } from "@/modules/auth/session";
 import { getAccessContext } from "@/modules/billing/service";
@@ -10,7 +9,6 @@ import { getDashboard } from "@/modules/dashboard/service";
 
 export const dynamic = "force-dynamic";
 
-const t = kk.catalogue;
 const h = kk.home;
 
 const fmt = (d: Date) => d.toLocaleDateString("ru-RU", { timeZone: "Asia/Almaty" });
@@ -40,12 +38,14 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   return (
     <div className="home">
+      {user && (
       <section className="hero">
         <h1 className="hero-title">
           {h.heroA} <span className="hero-accent">{h.heroB}</span>
         </h1>
         <p className="hero-text">{h.heroText}</p>
       </section>
+      )}
 
       {passwordReset && <div className="success">{kk.auth.passwordResetDone}</div>}
       {user && !user.emailVerifiedAt && <ResendVerificationForm />}
@@ -61,25 +61,62 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
       {!user && (
         <>
-          <section className="card section demo-cta" data-testid="demo-cta">
-            <div>
-              <h2 style={{ margin: "0 0 4px", fontSize: "1.15rem" }}>{kk.demo.homeTitle}</h2>
-              <p className="muted" style={{ margin: 0 }}>
-                {kk.demo.homeText}
-              </p>
+          <section className="landing-hero">
+            <div className="landing-copy">
+              <span className="eyebrow">{h.guestEyebrow}</span>
+              <h1 className="hero-title">
+                {h.guestTitleA} <span className="hero-accent">{h.guestTitleB}</span>
+              </h1>
+              <p className="hero-text">{h.guestText}</p>
+              <div className="chips">
+                {h.guestChips.map((c) => (
+                  <span key={c} className="chip chip-outline">
+                    {c}
+                  </span>
+                ))}
+              </div>
             </div>
-            <Link className="btn" href="/demo">
-              {kk.demo.cta}
-            </Link>
+            <div className="card landing-card" data-testid="demo-cta">
+              <h2>{h.guestCardTitle}</h2>
+              <p className="muted">{h.guestCardText}</p>
+              <Link className="btn btn-accent" href="/demo">
+                {kk.demo.cta}
+              </Link>
+              <div className="landing-or" aria-hidden="true">
+                <span />
+              </div>
+              <Link className="btn" href="/register">
+                {h.guestRegister}
+              </Link>
+              <Link className="btn btn-secondary" href="/login">
+                {h.guestLogin}
+              </Link>
+            </div>
           </section>
-          <div className="feature-row">
-            {h.guestCards.map((c) => (
-              <article key={c.title} className="feature-card">
-                <h2>{c.title}</h2>
-                <p className="muted">{c.text}</p>
-              </article>
-            ))}
-          </div>
+
+          <section className="section">
+            <h2 className="section-title big">{h.howTitle}</h2>
+            <div className="feature-row">
+              {h.howSteps.map((c, i) => (
+                <article key={c.title} className="feature-card">
+                  <span className="step-num mono">0{i + 1}</span>
+                  <h2>{c.title}</h2>
+                  <p className="muted">{c.text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="section">
+            <div className="feature-row">
+              {h.guestCards.map((c) => (
+                <article key={c.title} className="feature-card">
+                  <h2>{c.title}</h2>
+                  <p className="muted">{c.text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
         </>
       )}
 
@@ -100,12 +137,9 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 ))}
               </div>
               <div className="big-actions">
-                {next && !next.locked ? (
-                  <StartTestButton versionId={next.id} label={`${next.title}: ${h.startNext}`} />
-                ) : null}
-                <a className="btn btn-secondary" href="#versions">
-                  {h.chooseVersion}
-                </a>
+                <Link className="btn" href={next ? `/start?v=${next.number}` : "/start"} data-testid="start-variant">
+                  {h.startVariant}
+                </Link>
               </div>
             </article>
             <article className="big-card">
@@ -231,7 +265,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <ul className="log">
             {assignments.map((a) => (
               <li key={a.id}>
-                <a href={`#version-${a.version.number}`}>{a.version.title}</a> · {a.className}
+                <Link href={`/start?v=${a.version.number}`}>{a.version.title}</Link> · {a.className}
                 {a.dueAt && (
                   <span className="muted small">
                     {" "}
@@ -244,37 +278,6 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         </section>
       )}
 
-      <section className="section" id="versions">
-        <h2 className="section-title">{user ? h.allVersions : t.title}</h2>
-        <p className="muted" style={{ marginTop: 0 }}>
-          {t.subtitle}
-        </p>
-        {versions.length === 0 && <p>{t.empty}</p>}
-        <div className="grid">
-          {versions.map((v) => (
-            <div key={v.id} id={`version-${v.number}`} className="card" data-testid={`version-${v.number}`}>
-              <span className={`badge ${v.access === "premium" && !v.assigned ? "badge-amber" : ""}`}>
-                {v.assigned ? kk.join.free : v.access === "free" ? t.free : t.premium}
-              </span>
-              <h3 style={{ margin: "10px 0 6px", fontSize: "1.25rem" }}>{v.title}</h3>
-              <p className="muted" style={{ margin: "0 0 14px" }}>
-                {v.itemCount} {t.items} · {v.timeLimitMin} {t.minutes} · {t.maxScore}: {v.maxScore}
-              </p>
-              {!user ? (
-                <Link className="btn" href="/login?next=/">
-                  {t.start}
-                </Link>
-              ) : v.locked ? (
-                <Link className="btn btn-amber" href="/account/subscription?from=paywall">
-                  🔒 {t.unlock}
-                </Link>
-              ) : (
-                <StartTestButton versionId={v.id} />
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }

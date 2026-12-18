@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { open, readyStudent } from "./helpers";
+import { open, readyStudent, startVersion } from "./helpers";
 
 /** Python in the browser (Pyodide) and the "continue" banner on the home page. */
 
@@ -51,8 +51,7 @@ test("an endless loop is stopped and Python restarts", async ({ page }) => {
 
 test("an unfinished test shows a continue banner; practice has the Python panel", async ({ page }) => {
   await readyStudent(page, "home");
-  await open(page, "/");
-  await page.getByTestId("version-5").getByRole("button", { name: "Тестті бастау" }).click();
+  await startVersion(page, 5);
   await expect(page).toHaveURL(/\/test\//);
   const testUrl = page.url();
   await page.locator("label.option").first().click();

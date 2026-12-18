@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
-import { login, open } from "./helpers";
+import { login, open, versionOption } from "./helpers";
 
 /** Admin content management (FR-14, FR-15). Uses the seeded admin account. */
 
@@ -18,16 +18,16 @@ test("the admin unpublishes and publishes a version, the catalogue follows at on
   await row.getByRole("button", { name: "Жариялаудан алу" }).click();
   await expect(row.getByText("Жоба")).toBeVisible();
 
-  await page.goto("/");
-  await expect(page.getByTestId("version-50")).toHaveCount(0);
+  await page.goto("/start");
+  await expect(versionOption(page, 50)).toHaveCount(0);
 
   await page.goto("/admin/versions");
   await page.getByTestId("admin-version-50").getByRole("button", { name: "Жариялау", exact: true }).click();
   await expect(page.getByTestId("admin-version-50").getByText("Жарияланған")).toBeVisible();
   await expect(page.locator(".log li").first()).toContainText("Нұсқа 50");
 
-  await page.goto("/");
-  await expect(page.getByTestId("version-50")).toBeVisible();
+  await page.goto("/start");
+  await expect(versionOption(page, 50)).toHaveCount(1);
 });
 
 test("the admin makes a version free and premium again", async ({ page }) => {
@@ -35,8 +35,8 @@ test("the admin makes a version free and premium again", async ({ page }) => {
   const row = page.getByTestId("admin-version-49");
   await row.getByRole("button", { name: "Тегін ету" }).click();
   await expect(row.getByText("Тегін", { exact: true })).toBeVisible();
-  await page.goto("/");
-  await expect(page.getByTestId("version-49").getByText("Тегін", { exact: true })).toBeVisible();
+  await page.goto("/start");
+  await expect(versionOption(page, 49)).toContainText("тегін");
 
   await page.goto("/admin/versions");
   await page.getByTestId("admin-version-49").getByRole("button", { name: "Премиум ету" }).click();
@@ -67,12 +67,12 @@ test("a valid file becomes a draft with a preview, and can be published", async 
   await expect(page.getByTestId("preview-item-40")).toBeVisible();
 
   // a draft is not in the catalogue; after publishing it is
-  await page.goto("/");
-  await expect(page.getByTestId(`version-${IMPORT_NUMBER}`)).toHaveCount(0);
+  await page.goto("/start");
+  await expect(versionOption(page, IMPORT_NUMBER)).toHaveCount(0);
   await page.goBack();
   await page.getByRole("button", { name: "Жариялау", exact: true }).click();
-  await page.goto("/");
-  await expect(page.getByTestId(`version-${IMPORT_NUMBER}`)).toBeVisible();
+  await page.goto("/start");
+  await expect(versionOption(page, IMPORT_NUMBER)).toHaveCount(1);
 
   // clean up: back to draft
   await page.goto("/admin/versions");

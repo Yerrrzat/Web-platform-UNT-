@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { buyTestSubscription, linkFromEmail, login, logout, open, readyStudent, register, uniqueEmail, verifyEmail, PASSWORD } from "./helpers";
+import { buyTestSubscription, finishTest, linkFromEmail, login, logout, open, readyStudent, register, startVersion, uniqueEmail, verifyEmail, PASSWORD } from "./helpers";
 
 /** Main student journey: register → verify email → pay (test mode) → take a test → results (FR-01, FR-05, FR-08, FR-12). */
 test("a new student registers, verifies the email, subscribes and passes a test", async ({ page }) => {
@@ -8,23 +8,21 @@ test("a new student registers, verifies the email, subscribes and passes a test"
 
   // FR-01: an unverified student cannot start a test
   await buyTestSubscription(page);
-  await open(page, "/");
   page.once("dialog", (d) => d.accept());
-  await page.getByTestId("version-1").getByRole("button", { name: "Тестті бастау" }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await startVersion(page, 1);
+  await expect(page).toHaveURL(/\/start/);
 
   await verifyEmail(page, email);
   await page.goto("/");
   await expect(page.getByTestId("verify-banner")).toHaveCount(0);
-  await page.getByTestId("version-1").getByRole("button", { name: "Тестті бастау" }).click();
+  await startVersion(page, 1);
   await expect(page).toHaveURL(/\/test\//);
   await expect(page.getByTestId("timer")).toBeVisible();
 
   // answer the first item and finish
   await page.locator("label.option").first().click();
   await expect(page.getByText("Сақталды")).toBeVisible();
-  page.once("dialog", (d) => d.accept());
-  await page.getByRole("button", { name: "Тестті аяқтау" }).click();
+  await finishTest(page);
 
   await expect(page).toHaveURL(/\/results\//);
   await expect(page.getByRole("heading", { name: "Тест нәтижесі" })).toBeVisible();
@@ -63,8 +61,7 @@ test("a student resets a forgotten password", async ({ page }) => {
 /** NFR-02: answers given while offline are saved when the connection comes back. */
 test("answers survive a lost connection and the attempt can be submitted", async ({ page, context }) => {
   await readyStudent(page, "offline");
-  await page.goto("/");
-  await page.getByTestId("version-2").getByRole("button", { name: "Тестті бастау" }).click();
+  await startVersion(page, 2);
   await expect(page).toHaveURL(/\/test\//);
 
   await context.setOffline(true);
@@ -85,7 +82,6 @@ test("answers survive a lost connection and the attempt can be submitted", async
   await page.reload();
   await expect(page.getByText("3 / 40")).toBeVisible();
 
-  page.once("dialog", (d) => d.accept());
-  await page.getByRole("button", { name: "Тестті аяқтау" }).click();
+  await finishTest(page);
   await expect(page).toHaveURL(/\/results\//);
 });

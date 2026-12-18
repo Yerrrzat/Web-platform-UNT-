@@ -11,7 +11,7 @@ const t = kk.progress;
 function recLink(r: Recommendation, nextVersionId: string | null) {
   if (r.kind === "practice_topic") return `/practice/${r.topic}`;
   if (r.kind === "mistakes") return "/mistakes";
-  return nextVersionId ? `/#version-${r.versionNumber}` : "/";
+  return nextVersionId ? `/start?v=${r.versionNumber}` : "/start";
 }
 
 function recText(r: Recommendation, names: Map<string, string>) {

@@ -14,9 +14,9 @@ const LINKS = [
 export function AccountNav() {
   const path = usePathname();
   return (
-    <nav className="card side-nav">
+    <nav className="tabs" aria-label={kk.account.title}>
       {LINKS.map((l) => (
-        <Link key={l.href} href={l.href} className={path === l.href ? "active" : ""}>
+        <Link key={l.href} href={l.href} className="pill" aria-current={path === l.href ? "page" : undefined}>
           {l.label}
         </Link>
       ))}

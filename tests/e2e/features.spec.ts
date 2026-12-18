@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { login, logout, open, readyStudent, register, uniqueEmail, verifyEmail } from "./helpers";
+import { finishTest, login, logout, open, readyStudent, register, startVersion, uniqueEmail, verifyEmail, versionOption } from "./helpers";
 
 /** Demo, practice, mistakes, progress, error reports and teacher classes. */
 
@@ -53,13 +53,11 @@ test("practice by topic, a mistake report, mistakes review and the progress fore
   await expect(page.getByTestId("practice-item")).toBeVisible();
 
   // a full test gives a score forecast
-  await open(page, "/");
-  await page.getByTestId("version-3").getByRole("button", { name: "Тестті бастау" }).click();
+  await startVersion(page, 3);
   await expect(page).toHaveURL(/\/test\//);
   await page.locator("label.option").first().click();
   await expect(page.getByText("Сақталды")).toBeVisible();
-  page.once("dialog", (d) => d.accept());
-  await page.getByRole("button", { name: "Тестті аяқтау" }).click();
+  await finishTest(page);
   await expect(page).toHaveURL(/\/results\//);
   await open(page, "/progress");
   await expect(page.getByTestId("forecast")).toContainText("/ 50");
@@ -92,15 +90,14 @@ test("a teacher creates a class, a student joins with the code and takes the ass
   await expect(page.getByRole("status")).toContainText("Сыныпқа қосылдыңыз");
 
   // the assigned premium version is open, others stay locked
-  await open(page, "/");
-  await expect(page.getByTestId("version-7")).toContainText("Сынып үшін ашық");
-  await expect(page.getByTestId("version-8").getByRole("link", { name: /Ашу|🔒/ })).toBeVisible();
-  await page.getByTestId("version-7").getByRole("button", { name: "Тестті бастау" }).click();
+  await open(page, "/start?v=8");
+  await expect(versionOption(page, 7)).toContainText("сынып үшін ашық");
+  await expect(page.getByRole("link", { name: /Жазылыммен ашу/ })).toBeVisible();
+  await startVersion(page, 7);
   await expect(page).toHaveURL(/\/test\//);
   await page.locator("label.option").first().click();
   await expect(page.getByText("Сақталды")).toBeVisible();
-  page.once("dialog", (d) => d.accept());
-  await page.getByRole("button", { name: "Тестті аяқтау" }).click();
+  await finishTest(page);
   await expect(page).toHaveURL(/\/results\//);
   await logout(page);
 
@@ -114,11 +111,9 @@ test("a teacher creates a class, a student joins with the code and takes the ass
 test("the admin closes a mistake report and gives the teacher role", async ({ page }) => {
   // a student reports from the results page
   const email = await readyStudent(page, "reporter");
-  await open(page, "/");
-  await page.getByTestId("version-4").getByRole("button", { name: "Тестті бастау" }).click();
+  await startVersion(page, 4);
   await expect(page).toHaveURL(/\/test\//);
-  page.once("dialog", (d) => d.accept());
-  await page.getByRole("button", { name: "Тестті аяқтау" }).click();
+  await finishTest(page);
   await expect(page).toHaveURL(/\/results\//);
   await page.getByRole("button", { name: /Сұрақта қате бар ма\?/ }).first().click();
   await page.getByRole("textbox", { name: /Сұрақта қате бар ма\?/ }).fill(`E2E report ${email}`);
