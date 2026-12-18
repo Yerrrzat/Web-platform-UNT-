@@ -64,7 +64,8 @@ test("practice by topic, a mistake report, mistakes review and the progress fore
   await open(page, "/progress");
   await expect(page.getByTestId("forecast")).toContainText("/ 50");
   await open(page, "/");
-  await expect(page.getByTestId("level-card")).toBeVisible();
+  await expect(page.getByTestId("progress-tiles")).toContainText("/50");
+  await expect(page.getByTestId("streak")).toContainText("1");
 });
 
 test("a teacher creates a class, a student joins with the code and takes the assigned premium version", async ({ page }) => {

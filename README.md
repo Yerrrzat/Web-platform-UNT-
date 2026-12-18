@@ -46,6 +46,8 @@ Out of scope: other subjects, live lessons and video, native apps, AI-generated 
 - ✅ Mistakes review: items whose latest answer was wrong; solving them removes them from the list
 - ✅ Progress: UNT informatics score forecast (out of 50), weak topics, next steps
 - ✅ Teacher mode (B2B pilot): classes with a join code, assigned versions open for the class without a subscription, results table and class topics; the admin gives the teacher role
+- ✅ New student home: progress tiles (score forecast, solved items, average, day streak), topic cards with a "weak topic" badge, recent tests, a "continue" banner for unfinished tests
+- ✅ Python in the browser (Pyodide, served by the site itself — no CDN): sandbox page `/python` and a side panel in practice and test review with "take the code from the question"; `input()`, error tracebacks, a 10 s limit for endless loops, drafts kept in the browser. Not available during a timed test, so the test stays like the real UNT
 - ⏭ Next: 3 free versions (switch on `/admin/versions`), real payment provider, SMTP, deployment in Kazakhstan, pilot; Russian UI
 
 ## Selected technologies
@@ -116,6 +118,7 @@ are printed in the terminal where `npm run dev` runs — open the link from ther
 | Login, registration | `/login`, `/register` |
 | Email verification, password reset | `/verify-email`, `/forgot-password`, `/reset-password` |
 | Demo without registration | `/demo` |
+| Python sandbox | `/python` |
 | Practice by topic, mistakes review, progress | `/practice`, `/practice/:topic`, `/mistakes`, `/progress` |
 | Teacher: classes; student: join a class | `/teacher`, `/teacher/:id`, `/join?code=…` |
 | Account: profile, subscription, security | `/account`, `/account/subscription`, `/account/security` |
@@ -147,3 +150,9 @@ Manual fixes of the source files go to `scripts/content/overrides.json`.
 
 ## Workflow
 Branch `UNT-<id>-short-name` → commit `UNT-<id>: message` → Pull Request referencing the task → review → merge to `main`. Submissions are tagged `prob-period-1`, `pre-defense-2`, `final-pre-defense`.
+
+## Credits
+
+The student home page layout and the Python code panel were inspired by `drill-ent`, a prototype the author
+built together with a friend; the code here is written anew for this project (Next.js/React instead of SvelteKit,
+Pyodide in the browser instead of a server sandbox).

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { kk } from "@/i18n/kk";
 import { getCurrentUser } from "@/modules/auth/session";
+import "@fontsource-variable/manrope";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,6 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </Link>
           <nav className="site-nav">
             <Link href="/">{kk.nav.catalogue}</Link>
+            <Link href="/python">{kk.nav.python}</Link>
             {user ? (
               <>
                 <Link href="/practice">{kk.nav.practice}</Link>

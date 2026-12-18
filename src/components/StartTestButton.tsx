@@ -5,7 +5,7 @@ import { useState } from "react";
 import { kk } from "@/i18n/kk";
 
 /** Starts (or resumes) an attempt. Guests go to login, locked versions to the subscription page. */
-export function StartTestButton({ versionId }: { versionId: string }) {
+export function StartTestButton({ versionId, label }: { versionId: string; label?: string }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
 
@@ -34,7 +34,7 @@ export function StartTestButton({ versionId }: { versionId: string }) {
 
   return (
     <button className="btn" onClick={start} disabled={busy}>
-      {kk.catalogue.start}
+      {label ?? kk.catalogue.start}
     </button>
   );
 }

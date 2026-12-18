@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { classResults, createClassroom, getTeacherClass, joinClassroom, assignVersion } from "@/modules/classes/service";
 import { checkDemoAnswer, DEMO_POSITIONS, DEMO_VERSION } from "@/modules/demo/demo";
 import { checkPracticeAnswer, listMistakes, nextPracticeItem } from "@/modules/practice/service";
+import { getDashboard } from "@/modules/dashboard/service";
 import { getProgress } from "@/modules/progress/service";
 import { createReport, ReportError, resolveReport } from "@/modules/reports/service";
 import { startAttempt, submitAttempt, saveAnswer } from "@/modules/session/service";
@@ -114,11 +115,31 @@ describe.skipIf(!hasDb)("practice and classes (PostgreSQL)", () => {
     });
     const item = await nextPracticeItem(student, { kind: "topic", topic: "LOG" });
     expect(item).not.toBeNull();
-    await checkPracticeAnswer(student, { kind: "topic", topic: "LOG" }, item!.id, { choice: "A" });
+    // any item of the topic can come (single, matching or multiple): answer in its format
+    const first = (item!.options as { id: string }[])[0].id;
+    const left = ((item!.body as { left?: { id: string }[] }).left ?? []).map((l) => l.id);
+    const response =
+      item!.type === "multiple"
+        ? { choices: [first] }
+        : item!.type === "matching"
+          ? { pairs: Object.fromEntries(left.map((id) => [id, first])) }
+          : { choice: first };
+    const result = await checkPracticeAnswer(student, { kind: "topic", topic: "LOG" }, item!.id, response);
+    expect(result.explanation.length).toBeGreaterThan(0);
     const p = await getProgress(student);
     expect(p.testsDone).toBe(1);
     expect(p.forecast?.estimate).toBe(17); // 1 of 3 points → 16.7 of 50
     expect(p.stats.find((s) => s.topic === "LOG")?.answered).toBeGreaterThanOrEqual(4);
+  });
+
+  it("the home dashboard sums up tests, practice and the day streak", async () => {
+    const d = await getDashboard(student);
+    expect(d.stats.variants).toBe(1);
+    expect(d.stats.average).toBe(33);
+    expect(d.stats.solved).toBeGreaterThanOrEqual(2); // item 1 in the test, item 2 fixed in practice
+    expect(d.stats.streak).toBe(1);
+    expect(d.recent[0]).toMatchObject({ score: 1, max: 3 });
+    expect(d.open).toEqual([]);
   });
 
   it("reports need a comment, are limited, and the admin closes them", async () => {

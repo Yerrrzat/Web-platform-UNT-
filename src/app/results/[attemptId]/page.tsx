@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { CodePanel, RunQuestionButton } from "@/components/code/CodePanel";
 import { ReportButton } from "@/components/practice/ReportButton";
+import { questionCode } from "@/modules/code/panel";
 import { ItemBody, type ItemBodyData } from "@/components/ItemBody";
 import { TopicBreakdown } from "@/components/TopicBreakdown";
 import { kk } from "@/i18n/kk";
@@ -31,6 +33,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ attemp
 
   return (
     <>
+      <CodePanel draftKey={`review:${result.attemptId ?? "attempt"}`} />
       <h1>
         {t.title}: {result.versionTitle}
       </h1>
@@ -79,7 +82,10 @@ export default async function ResultsPage({ params }: { params: Promise<{ attemp
               <span className="muted">{t.explanation}</span>
               <span>{item.explanation}</span>
             </div>
-            <ReportButton itemId={item.itemId} />
+            <div className="row-tight" style={{ gap: 16 }}>
+              {questionCode(item.body) && <RunQuestionButton code={questionCode(item.body)!} draftKey={`review:${item.itemId}`} />}
+              <ReportButton itemId={item.itemId} />
+            </div>
           </article>
         ))}
       </section>

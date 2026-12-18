@@ -27,6 +27,8 @@ export default defineConfig(({ mode }) => ({
         "src/modules/practice/rules.ts",
         "src/modules/progress/forecast.ts",
         "src/modules/classes/rules.ts",
+        "src/modules/code/panel.ts",
+        "src/modules/progress/streak.ts",
         "src/modules/billing/access.ts",
         "src/modules/results/results.ts",
         "src/modules/analytics/metrics.ts",

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { kk } from "@/i18n/kk";
+import { CodePanel } from "@/components/code/CodePanel";
+import { questionCode } from "@/modules/code/panel";
 import { checkAction, nextItemAction } from "@/modules/practice/actions";
 import type { CheckResult, PracticeItem, PracticeMode } from "@/modules/practice/service";
 import { CheckedItem, isAnswered, type Response } from "./CheckedItem";
@@ -44,6 +46,7 @@ export function PracticeRunner({ mode, first, backHref }: { mode: PracticeMode; 
 
   return (
     <div>
+      <CodePanel draftKey={`practice:${item?.id ?? "none"}`} questionCode={item ? questionCode(item.body) : null} />
       <p className="muted small" data-testid="practice-stats">
         {t.session}: {stats.done} {t.item} · {stats.points}/{stats.max} {t.points}
       </p>
