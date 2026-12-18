@@ -63,6 +63,8 @@ test("answers survive a lost connection and the attempt can be submitted", async
   await readyStudent(page, "offline");
   await startVersion(page, 2);
   await expect(page).toHaveURL(/\/test\//);
+  // the network drops during the test, not while it is still loading
+  await expect(page.locator("label.option").first()).toBeVisible();
 
   await context.setOffline(true);
   const picked: string[] = [];

@@ -45,3 +45,11 @@ export async function verifySessionToken(
     return null;
   }
 }
+
+/**
+ * The Secure flag in production, unless the site is served over plain http (APP_URL=http://…):
+ * WebKit drops Secure cookies on http://localhost, so login would silently fail in CI and in a local `next start`.
+ */
+export function secureCookies(env: { NODE_ENV?: string; APP_URL?: string } = process.env) {
+  return env.NODE_ENV === "production" && !(env.APP_URL ?? "").startsWith("http://");
+}

@@ -5,8 +5,15 @@ import { finishTest, login, logout, open, readyStudent, register, startVersion, 
 
 async function answerAndCheck(page: Page, container: string) {
   const item = page.getByTestId(container);
-  await item.locator("label.option").first().click();
-  await item.getByRole("button", { name: "Тексеру" }).click();
+  const check = item.getByRole("button", { name: "Тексеру" });
+  await expect(check).toBeVisible();
+  // items are random: a matching item has one list per row instead of option labels
+  if ((await item.locator("label.option").count()) > 0) {
+    await item.locator("label.option").first().click();
+  } else {
+    for (const list of await item.locator("select").all()) await list.selectOption({ index: 1 });
+  }
+  await check.click();
   await expect(page.getByTestId("check-result")).toBeVisible();
   return (await page.getByTestId("check-result").locator(".status").innerText()).trim();
 }

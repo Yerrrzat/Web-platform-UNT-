@@ -33,6 +33,12 @@ test("the admin unpublishes and publishes a version, the catalogue follows at on
 test("the admin makes a version free and premium again", async ({ page }) => {
   await page.goto("/admin/versions");
   const row = page.getByTestId("admin-version-49");
+  // an interrupted earlier run may have left it free: start from premium
+  const toPremium = row.getByRole("button", { name: "Премиум ету" });
+  if (await toPremium.isVisible()) {
+    await toPremium.click();
+    await expect(row.getByText("Премиум", { exact: true })).toBeVisible();
+  }
   await row.getByRole("button", { name: "Тегін ету" }).click();
   await expect(row.getByText("Тегін", { exact: true })).toBeVisible();
   await page.goto("/start");
