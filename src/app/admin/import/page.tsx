@@ -1,7 +1,6 @@
 import { ImportForm } from "@/components/admin/ImportForm";
 import { kk } from "@/i18n/kk";
 
-/** JSON import of a test version (FR-14). */
 export default function AdminImportPage() {
   return (
     <div className="card form-card form-card-wide">

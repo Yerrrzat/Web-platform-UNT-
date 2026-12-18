@@ -63,6 +63,8 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
   const [remaining, setRemaining] = useState<number | null>(null);
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "offline">("idle");
   const [finished, setFinished] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [timerShown, setTimerShown] = useState(true);
 
   const pending = useRef(new Map<string, Pending>());
   const clockOffset = useRef(0); // serverTime - clientTime
@@ -184,97 +186,181 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
   if (!view || finished) return <p>{kk.test.loading}</p>;
 
   const item = view.items[current];
+  const total = view.items.length;
   const answeredCount = view.items.filter((i) => hasAnswer(answers[i.id])).length;
+  const flaggedCount = view.items.filter((i) => flags[i.id]).length;
+  const low = remaining !== null && remaining < 300;
 
   return (
-    <div className="runner">
-      <section className="card">
-        <div className="runner-top">
-          <strong>
-            {kk.test.item} {item.position} {kk.test.of} {view.items.length} · {item.maxPoints}{" "}
-            {kk.test.points}
-          </strong>
+    <div className="runner-page">
+      <div className="dock">
+        <div className="dock-title">
+          <div className="dock-eyebrow">{view.version.title}</div>
+          <h1>
+            {kk.test.item} {item.position} {kk.test.of} {total}
+            <span className="dock-points"> · {item.maxPoints} {kk.test.points}</span>
+          </h1>
+        </div>
+        <div className="dock-stats">
+          <svg className="ring" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--line)" strokeWidth="4" />
+            {answeredCount > 0 && (
+              <circle
+                cx="18"
+                cy="18"
+                r="15.5"
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth="4"
+                strokeLinecap="round"
+                pathLength={100}
+                strokeDasharray={`${(answeredCount / total) * 100} 100`}
+                transform="rotate(-90 18 18)"
+              />
+            )}
+          </svg>
+          <span>
+            {kk.test.answeredLabel}: <b>{answeredCount} / {total}</b>
+          </span>
           <button
-            className="btn btn-secondary"
-            onClick={() => {
-              const next = !flags[item.id];
-              setFlags((prev) => ({ ...prev, [item.id]: next }));
-              queue({ itemId: item.id, flagged: next });
-            }}
+            type="button"
+            className={`timer-chip mono ${low ? "low" : ""}`}
+            aria-pressed={timerShown}
+            aria-label={`${kk.test.timeLeft}. ${kk.test.showTimer}`}
+            onClick={() => setTimerShown(!timerShown)}
+            data-testid="timer"
           >
-            {flags[item.id] ? kk.test.unflag : kk.test.flag}
+            {remaining === null ? "--:--" : timerShown || low ? formatTime(remaining) : "••:••"}
           </button>
         </div>
-
-        <ItemBody body={item.body} />
-        <AnswerInput
-          type={item.type}
-          body={item.body}
-          options={item.options}
-          value={answers[item.id] ?? null}
-          onChange={(value) => {
-            setAnswers((prev) => ({ ...prev, [item.id]: value }));
-            queue({ itemId: item.id, response: value });
-          }}
-        />
-
-        <div className="row">
-          <button
-            className="btn btn-secondary"
-            disabled={current === 0}
-            onClick={() => setCurrent(current - 1)}
-          >
-            {kk.test.prev}
-          </button>
-          <button
-            className="btn btn-secondary"
-            disabled={current === view.items.length - 1}
-            onClick={() => setCurrent(current + 1)}
-          >
-            {kk.test.next}
+        <div className="dock-actions">
+          <button type="button" className="btn btn-small" onClick={() => setConfirming(true)}>
+            {kk.test.finish}
           </button>
         </div>
-      </section>
-
-      <aside className="card">
-        <div className="muted">{view.version.title}</div>
-        <div className="muted">{kk.test.timeLeft}</div>
-        <div className={`timer ${remaining !== null && remaining < 300 ? "low" : ""}`} data-testid="timer">
-          {remaining === null ? "--:--" : formatTime(remaining)}
-        </div>
-        <div className="nav-grid">
-          {view.items.map((i, idx) => (
-            <button
-              key={i.id}
-              className={[
-                "nav-cell",
-                hasAnswer(answers[i.id]) ? "answered" : "",
-                idx === current ? "current" : "",
-                flags[i.id] ? "flagged" : "",
-              ].join(" ")}
-              onClick={() => setCurrent(idx)}
-            >
-              {i.position}
-            </button>
-          ))}
-        </div>
-        <p className="muted" style={{ margin: "6px 0" }}>
-          {answeredCount} / {view.items.length} {kk.test.answered}
-        </p>
-        <p className={`save-status ${saveState === "offline" ? "offline" : ""}`}>
+        <span role="status" aria-live="polite" className={`save-status ${saveState === "offline" ? "offline" : ""}`}>
           {saveState === "saving" && kk.test.saving}
           {saveState === "saved" && kk.test.saved}
           {saveState === "offline" && kk.test.offline}
-        </p>
-        <button
-          className="btn btn-danger btn-block"
-          onClick={() => {
-            if (confirm(kk.test.confirmFinish)) finish();
-          }}
+        </span>
+      </div>
+
+      <div className="runner">
+        <div className="runner-column">
+          <section className="card runner-item">
+            <ItemBody body={item.body} />
+            <AnswerInput
+              type={item.type}
+              body={item.body}
+              options={item.options}
+              value={answers[item.id] ?? null}
+              onChange={(value) => {
+                setAnswers((prev) => ({ ...prev, [item.id]: value }));
+                queue({ itemId: item.id, response: value });
+              }}
+            />
+          </section>
+
+          <div className="row runner-nav">
+            <button className="btn btn-secondary" disabled={current === 0} onClick={() => setCurrent(current - 1)}>
+              {kk.test.prev}
+            </button>
+            <button className="btn btn-secondary" disabled={current === total - 1} onClick={() => setCurrent(current + 1)}>
+              {kk.test.next}
+            </button>
+            <button
+              className={`btn btn-secondary ${flags[item.id] ? "is-on" : ""}`}
+              aria-pressed={Boolean(flags[item.id])}
+              onClick={() => {
+                const next = !flags[item.id];
+                setFlags((prev) => ({ ...prev, [item.id]: next }));
+                queue({ itemId: item.id, flagged: next });
+              }}
+            >
+              {flags[item.id] ? kk.test.unflag : kk.test.flag}
+            </button>
+          </div>
+        </div>
+
+        <aside className="card navigator">
+          <h2>{kk.test.items}</h2>
+          <nav className="nav-grid" aria-label={kk.test.navLabel}>
+            {view.items.map((i, idx) => (
+              <button
+                key={i.id}
+                type="button"
+                aria-current={idx === current ? "step" : undefined}
+                className={[
+                  "nav-cell",
+                  hasAnswer(answers[i.id]) ? "answered" : "",
+                  idx === current ? "current" : "",
+                  flags[i.id] ? "flagged" : "",
+                ].join(" ")}
+                onClick={() => setCurrent(idx)}
+              >
+                {i.position}
+              </button>
+            ))}
+          </nav>
+          <ul className="legend">
+            <li>
+              <i className="answered" />
+              {kk.test.legendAnswered}
+            </li>
+            <li>
+              <i className="flagged" />
+              {kk.test.legendFlagged}
+            </li>
+            <li>
+              <i className="current" />
+              {kk.test.legendCurrent}
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      {confirming && (
+        <div
+          className="modal-backdrop"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="finish-title"
+          onClick={(e) => e.target === e.currentTarget && setConfirming(false)}
+          onKeyDown={(e) => e.key === "Escape" && setConfirming(false)}
         >
-          {kk.test.finish}
-        </button>
-      </aside>
+          <div className="modal">
+            <h2 id="finish-title">{kk.test.finishTitle}</h2>
+            <p className="muted">
+              {kk.test.answeredLabel}: {answeredCount} / {total}. {kk.test.finishText}
+            </p>
+            {total - answeredCount > 0 && (
+              <p className="modal-warn">
+                {kk.test.unanswered}: {total - answeredCount}
+              </p>
+            )}
+            {flaggedCount > 0 && (
+              <p className="modal-warn">
+                {kk.test.flaggedCount}: {flaggedCount}
+              </p>
+            )}
+            <div className="modal-actions">
+              <button type="button" className="btn btn-secondary" autoFocus onClick={() => setConfirming(false)}>
+                {kk.test.stay}
+              </button>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  setConfirming(false);
+                  finish();
+                }}
+              >
+                {kk.test.confirm}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

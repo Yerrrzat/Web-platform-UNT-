@@ -1,0 +1,78 @@
+"use server";
+
+import { getCurrentUser } from "@/modules/auth/session";
+import { checkDemoAnswer } from "@/modules/demo/demo";
+import { trackEvent } from "@/modules/events/track";
+import { createReport, ReportError } from "@/modules/reports/service";
+import { SessionError } from "@/modules/session/service";
+import { checkPracticeAnswer, nextPracticeItem, type CheckResult, type PracticeItem, type PracticeMode } from "./service";
+
+/** Calls from the practice, mistakes and demo screens. Errors come back as codes, not exceptions. */
+
+type Fail = { error: "login" | "subscription" | "forbidden" | "not_found" | "bad_request" | "server" };
+
+function fail(e: unknown): Fail {
+  if (e instanceof SessionError) {
+    if (e.code === "subscription_required") return { error: "subscription" };
+    if (e.code === "forbidden") return { error: "forbidden" };
+    if (e.code === "not_found") return { error: "not_found" };
+    if (e.code === "bad_request") return { error: "bad_request" };
+  }
+  console.error(e);
+  return { error: "server" };
+}
+
+function validMode(mode: PracticeMode): PracticeMode {
+  if (mode?.kind === "mistakes") return { kind: "mistakes" };
+  if (mode?.kind === "topic" && typeof mode.topic === "string" && /^[A-Z]{2,8}$/.test(mode.topic)) return { kind: "topic", topic: mode.topic };
+  throw new SessionError("bad_request", 400, "Bad mode");
+}
+
+export async function nextItemAction(mode: PracticeMode, skip: string[]): Promise<{ item: PracticeItem | null } | Fail> {
+  const user = await getCurrentUser();
+  if (!user) return { error: "login" };
+  try {
+    return { item: await nextPracticeItem(user, validMode(mode), skip.slice(-500)) };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function checkAction(mode: PracticeMode, itemId: string, response: unknown): Promise<{ result: CheckResult } | Fail> {
+  const user = await getCurrentUser();
+  if (!user) return { error: "login" };
+  try {
+    return { result: await checkPracticeAnswer(user, validMode(mode), itemId, response) };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+/** FR-04: guests check demo items; nothing is stored. */
+export async function demoCheckAction(itemId: string, response: unknown): Promise<{ result: CheckResult } | Fail> {
+  try {
+    return { result: await checkDemoAnswer(itemId, response) };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function demoEventAction(kind: "start" | "finish", score?: number) {
+  const user = await getCurrentUser();
+  await trackEvent(kind === "start" ? "demo_start" : "demo_finish", user?.id ?? null, kind === "finish" ? { score } : {});
+}
+
+/** FR-18: a logged-in user reports a mistake in an item. */
+export async function reportAction(itemId: string, comment: string): Promise<{ ok: true } | { error: "login" | "too_short" | "too_many" | "server" }> {
+  const user = await getCurrentUser();
+  if (!user) return { error: "login" };
+  try {
+    const report = await createReport(user.id, String(itemId), String(comment ?? ""));
+    await trackEvent("error_report", user.id, { reportId: report.id, itemId });
+    return { ok: true };
+  } catch (e) {
+    if (e instanceof ReportError && (e.code === "too_short" || e.code === "too_many")) return { error: e.code };
+    console.error(e);
+    return { error: "server" };
+  }
+}

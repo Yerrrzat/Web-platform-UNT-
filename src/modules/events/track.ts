@@ -11,7 +11,11 @@ export type EventName =
   | "checkout_start"
   | "payment"
   | "admin_version_change"
-  | "admin_import";
+  | "admin_import"
+  | "demo_start"
+  | "demo_finish"
+  | "error_report"
+  | "class_join";
 
 export async function trackEvent(
   name: EventName,

@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { cookies } from "next/headers";
+import { AppShell, type ShellUser } from "@/components/shell/Sidebar";
+import { THEME_COOKIE } from "@/components/shell/theme";
 import { kk } from "@/i18n/kk";
 import { getCurrentUser } from "@/modules/auth/session";
+import { getAccessContext } from "@/modules/billing/service";
+import "@fontsource-variable/manrope";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,43 +15,23 @@ export const metadata: Metadata = {
   description: kk.catalogue.subtitle,
 };
 
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] ?? "") + (parts[1]?.[0] ?? "")).toUpperCase() || "?";
+}
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const user = await getCurrentUser();
+  const [user, store] = await Promise.all([getCurrentUser(), cookies()]);
+  const theme = store.get(THEME_COOKIE)?.value === "dark" ? "dark" : "light";
+  const ctx = user ? await getAccessContext(user) : null;
+  const shellUser: ShellUser | null = user
+    ? { displayName: user.displayName, initials: initials(user.displayName), role: user.role, premium: Boolean(ctx?.hasSubscription) }
+    : null;
 
   return (
-    <html lang={user?.locale ?? "kk"}>
+    <html lang={user?.locale ?? "kk"} data-theme={theme}>
       <body>
-        <header className="site-header">
-          <Link href="/" className="logo">
-            ҰБТ <span>Информатика</span>
-          </Link>
-          <nav className="site-nav">
-            <Link href="/">{kk.nav.catalogue}</Link>
-            {user ? (
-              <>
-                <Link href="/history">{kk.nav.history}</Link>
-                <Link href="/account/subscription">{kk.nav.subscription}</Link>
-                {user.role === "admin" && <Link href="/admin/versions">{kk.nav.admin}</Link>}
-                <Link href="/account" className="nav-cta">
-                  {user.displayName}
-                </Link>
-                <form action="/logout" method="post">
-                  <button className="link-button" type="submit">
-                    {kk.nav.logout}
-                  </button>
-                </form>
-              </>
-            ) : (
-              <>
-                <Link href="/login">{kk.nav.login}</Link>
-                <Link href="/register" className="nav-cta">
-                  {kk.nav.register}
-                </Link>
-              </>
-            )}
-          </nav>
-        </header>
-        <main className="container">{children}</main>
+        <AppShell user={shellUser}>{children}</AppShell>
       </body>
     </html>
   );

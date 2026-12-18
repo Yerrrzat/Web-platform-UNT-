@@ -6,11 +6,11 @@ export default async function AccountLayout({ children }: { children: React.Reac
   await requireUser("/account");
   return (
     <>
-      <h1>{kk.account.title}</h1>
-      <div className="account">
-        <AccountNav />
-        <div>{children}</div>
-      </div>
+      <header className="page-head" style={{ marginBottom: 20 }}>
+        <h1>{kk.account.title}</h1>
+      </header>
+      <AccountNav />
+      <div className="account">{children}</div>
     </>
   );
 }

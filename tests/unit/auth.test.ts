@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { hashPassword, verifyPassword } from "@/modules/auth/password";
-import { createSessionToken, verifySessionToken } from "@/modules/auth/token";
+import { createSessionToken, secureCookies, verifySessionToken } from "@/modules/auth/token";
 import {
   changePasswordSchema,
   loginSchema,
@@ -101,5 +101,17 @@ describe("login, profile and password change rules", () => {
     const r = changePasswordSchema.safeParse({ current: "Old12345", next: "New12345", repeat: "New12346" });
     expect(r.success).toBe(false);
     expect(toFieldErrors(r.error!)).toHaveProperty("repeat");
+  });
+});
+
+describe("secure session cookie", () => {
+  it("is Secure in production on https", () => {
+    expect(secureCookies({ NODE_ENV: "production", APP_URL: "https://unt.kz" })).toBe(true);
+    expect(secureCookies({ NODE_ENV: "production" })).toBe(true);
+  });
+
+  it("is not Secure on plain http (CI, local next start) or in development", () => {
+    expect(secureCookies({ NODE_ENV: "production", APP_URL: "http://localhost:3100" })).toBe(false);
+    expect(secureCookies({ NODE_ENV: "development", APP_URL: "https://unt.kz" })).toBe(false);
   });
 });

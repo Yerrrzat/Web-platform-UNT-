@@ -1,0 +1,27 @@
+import { notFound, redirect } from "next/navigation";
+import { PracticeRunner } from "@/components/practice/PracticeRunner";
+import { kk } from "@/i18n/kk";
+import { requireUser } from "@/modules/auth/session";
+import { canPractice } from "@/modules/billing/access";
+import { getAccessContext } from "@/modules/billing/service";
+import { TOPICS } from "@/modules/content/topics";
+import { nextPracticeItem } from "@/modules/practice/service";
+
+export const dynamic = "force-dynamic";
+
+export default async function PracticeTopicPage({ params }: { params: Promise<{ topic: string }> }) {
+  const { topic } = await params;
+  const info = TOPICS.find((t) => t.code === topic);
+  if (!info) notFound();
+  const user = await requireUser(`/practice/${topic}`);
+  if (!canPractice(await getAccessContext(user))) redirect("/account/subscription?from=practice");
+  const mode = { kind: "topic" as const, topic };
+  const first = await nextPracticeItem(user, mode);
+  return (
+    <>
+      <h1>{info.nameKk}</h1>
+      <PracticeRunner mode={mode} first={first} backHref="/practice" />
+      <p className="muted small">{kk.practice.intro}</p>
+    </>
+  );
+}

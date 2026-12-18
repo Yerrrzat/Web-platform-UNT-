@@ -85,3 +85,20 @@ export async function login(page: Page, email: string, password = PASSWORD) {
 export async function logout(page: Page) {
   await page.context().clearCookies();
 }
+
+/** The version in the picker on /start (one list instead of a card per version). */
+export function versionOption(page: Page, number: number) {
+  return page.getByTestId("version-select").locator(`option[data-number="${number}"]`);
+}
+
+/** Opens /start with this version chosen and starts it. */
+export async function startVersion(page: Page, number: number) {
+  await open(page, `/start?v=${number}`);
+  await page.getByRole("button", { name: "Тестті бастау" }).click();
+}
+
+/** Finishes the test through the confirmation window. */
+export async function finishTest(page: Page) {
+  await page.getByRole("button", { name: "Тестті аяқтау" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Аяқтау", exact: true }).click();
+}

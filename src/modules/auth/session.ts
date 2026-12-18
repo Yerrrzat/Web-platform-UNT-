@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
-import { createSessionToken, SESSION_TTL_SECONDS, verifySessionToken } from "./token";
+import { createSessionToken, secureCookies, SESSION_TTL_SECONDS, verifySessionToken, type UserRole } from "./token";
 
 /** Cookie-based login session. */
 
@@ -11,13 +11,13 @@ function secret() {
   return process.env.AUTH_SECRET ?? "";
 }
 
-export async function setSessionCookie(user: { id: string; role: "student" | "admin" }) {
+export async function setSessionCookie(user: { id: string; role: UserRole }) {
   const token = await createSessionToken({ sub: user.id, role: user.role }, secret());
   const store = await cookies();
   store.set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: secureCookies(),
     path: "/",
     maxAge: SESSION_TTL_SECONDS,
   });
@@ -40,6 +40,13 @@ export async function getCurrentUser() {
 export async function requireUser(returnTo: string) {
   const user = await getCurrentUser();
   if (!user) redirect(`/login?next=${encodeURIComponent(returnTo)}`);
+  return user;
+}
+
+/** Teachers (and admins) manage classes. */
+export async function requireTeacher(returnTo: string) {
+  const user = await requireUser(returnTo);
+  if (user.role !== "teacher" && user.role !== "admin") redirect("/");
   return user;
 }
 
