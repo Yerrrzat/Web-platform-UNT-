@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ResendVerificationForm } from "@/components/forms/ResendVerificationForm";
+import { GuestLanding } from "@/components/landing/GuestLanding";
 import { kk } from "@/i18n/kk";
 import { getCurrentUser } from "@/modules/auth/session";
+import { PLANS } from "@/modules/billing/access";
 import { getAccessContext } from "@/modules/billing/service";
 import { listPublishedVersions } from "@/modules/catalogue/catalogue";
 import { studentClasses } from "@/modules/classes/service";
@@ -10,6 +12,8 @@ import { getDashboard } from "@/modules/dashboard/service";
 export const dynamic = "force-dynamic";
 
 const h = kk.home;
+
+const kzt = (n: number) => `${n.toLocaleString("ru-RU")} ₸`;
 
 const fmt = (d: Date) => d.toLocaleDateString("ru-RU", { timeZone: "Asia/Almaty" });
 
@@ -60,64 +64,16 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       ))}
 
       {!user && (
-        <>
-          <section className="landing-hero">
-            <div className="landing-copy">
-              <span className="eyebrow">{h.guestEyebrow}</span>
-              <h1 className="hero-title">
-                {h.guestTitleA} <span className="hero-accent">{h.guestTitleB}</span>
-              </h1>
-              <p className="hero-text">{h.guestText}</p>
-              <div className="chips">
-                {h.guestChips.map((c) => (
-                  <span key={c} className="chip chip-outline">
-                    {c}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="card landing-card" data-testid="demo-cta">
-              <h2>{h.guestCardTitle}</h2>
-              <p className="muted">{h.guestCardText}</p>
-              <Link className="btn btn-accent" href="/demo">
-                {kk.demo.cta}
-              </Link>
-              <div className="landing-or" aria-hidden="true">
-                <span />
-              </div>
-              <Link className="btn" href="/register">
-                {h.guestRegister}
-              </Link>
-              <Link className="btn btn-secondary" href="/login">
-                {h.guestLogin}
-              </Link>
-            </div>
-          </section>
-
-          <section className="section">
-            <h2 className="section-title big">{h.howTitle}</h2>
-            <div className="feature-row">
-              {h.howSteps.map((c, i) => (
-                <article key={c.title} className="feature-card">
-                  <span className="step-num mono">0{i + 1}</span>
-                  <h2>{c.title}</h2>
-                  <p className="muted">{c.text}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="section">
-            <div className="feature-row">
-              {h.guestCards.map((c) => (
-                <article key={c.title} className="feature-card">
-                  <h2>{c.title}</h2>
-                  <p className="muted">{c.text}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-        </>
+        <GuestLanding
+          facts={{
+            freeVersions: versions.filter((v) => v.access === "free").length,
+            itemsPerVersion: versions[0]?.itemCount ?? 40,
+            maxScore: versions[0]?.maxScore ?? 50,
+            minutes: versions[0]?.timeLimitMin ?? 240,
+            monthly: kzt(PLANS.monthly.priceKzt),
+            untilUnt: kzt(PLANS.until_unt.priceKzt),
+          }}
+        />
       )}
 
       {dash && (
