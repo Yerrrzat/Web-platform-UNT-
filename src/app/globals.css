@@ -1,23 +1,38 @@
+/* Glass Blue tokens (UI mock-ups by Ulnur Niyetbay, tokens.json). Names kept from the drill port. */
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
-  /* Drill design tokens (drill-shared/src/styles/tokens.css) */
-  --bg: #eae8e3; --s1: #faf9f5; --s2: #e0ddd5; --line: #d6d2c9;
-  --tx: #1a1917; --mu: #67635b; --at: #c2461f; --accent: #dc5a31; --acx: #ffffff;
-  --ok: #1e7a4f; --okbg: #d8ebdc; --err: #b83227; --errbg: #f6dcd6; --l2: #bdb8ac; --hb: #8f897c;
-  --foc: #1a1917; --btn: #1d1c1a; --btnt: #faf9f5;
-  --warn: #9a6a00; --warnbg: #f6e4c2; --flag: #f5b301;
+  --bg: #eef4fc; --s1: #ffffff; --s2: #e3eefb; --line: #c9daee;
+  --tx: #0f2a4a; --mu: #3d5673; --at: #1f55c4; --accent: #2f6fe4; --acx: #ffffff;
+  --ok: #1e6b3e; --okbg: #e3f5ea; --err: #a8431c; --errbg: #fbe3d6; --l2: #a9c2de; --hb: #7f9cbf;
+  --foc: #2f6fe4; --btn: #2f6fe4; --btnt: #ffffff;
+  --warn: #7a5a06; --warnbg: #fff3c4; --flag: #e0803f;
+  --page-grad: linear-gradient(180deg, #cfe3f8 0%, #eef4fc 420px, #f6f9fd 100%);
+  --hero-grad: linear-gradient(160deg, #2f6fe4 0%, #1f55c4 55%, #163c8f 100%);
+  --card-border: transparent;
+  --shadow: 0 18px 38px rgba(15, 42, 74, 0.08);
+  --shadow-btn: 0 10px 24px rgba(47, 111, 228, 0.3);
+  /* The sidebar is the navy "outer frame" of the mock-ups */
+  --side-bg: #0f2a4a; --side-tx: #e3eefb; --side-mu: #a9c2de; --side-hover: rgba(255, 255, 255, 0.08);
+  --side-line: rgba(255, 255, 255, 0.12); --side-chip: #8fd8ff;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #151413; --s1: #1f1e1c; --s2: #2b2927; --line: #38352f;
-  --tx: #f4f1ea; --mu: #a6a298; --at: #ff9166; --accent: #f2703f; --acx: #1a1917;
-  --ok: #7fd6a0; --okbg: #1b3326; --err: #ff8f85; --errbg: #3a211e; --l2: #4e4a42; --hb: #6e695f;
-  --foc: #ff9166; --btn: #f4f1ea; --btnt: #151413;
-  --warn: #e6b86f; --warnbg: #3f3320; --flag: #f5b301;
+  --bg: #0b1a2e; --s1: #11243d; --s2: #1a3150; --line: #24406a;
+  --tx: #e9f1fb; --mu: #9db3cf; --at: #8fb8ff; --accent: #5a9bff; --acx: #071426;
+  --ok: #7fd6a0; --okbg: #15301f; --err: #ff9a7a; --errbg: #3a2219; --l2: #33507a; --hb: #5a7aa6;
+  --foc: #8fb8ff; --btn: #6fa4ff; --btnt: #071426;
+  --warn: #f0cf7a; --warnbg: #352c14; --flag: #f0a060;
+  --page-grad: linear-gradient(180deg, #0f2440 0%, #0b1a2e 420px);
+  --hero-grad: linear-gradient(160deg, #2a5fc4 0%, #1d4aa3 55%, #12306e 100%);
+  --card-border: var(--line);
+  --shadow: none;
+  --shadow-btn: none;
+  --side-bg: #071426; --side-tx: #e3eefb; --side-mu: #9db3cf; --side-hover: rgba(255, 255, 255, 0.07);
+  --side-line: rgba(255, 255, 255, 0.1); --side-chip: #8fd8ff;
 }
 :root {
-  /* Older names used across the app, mapped onto the drill tokens */
+  /* Older names used across the app, mapped onto the tokens */
   --surface: var(--s1);
   --text: var(--tx);
   --muted: var(--mu);
@@ -30,15 +45,16 @@
   --warn-bg: var(--warnbg);
   --bad: var(--err);
   --bad-bg: var(--errbg);
-  --radius: 24px;
+  --radius: 28px;
   --font-sans: "Manrope Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Unbounded Variable", "Manrope Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   /* Code blocks and the Python panel stay dark in both themes */
-  --code-bg: #272624;
-  --code-bg2: #1f1e1c;
-  --code-text: #d9d5cb;
-  --code-muted: #8b877d;
-  --code-border: #3a3834;
+  --code-bg: #0b1730;
+  --code-bg2: #081124;
+  --code-text: #cfe3f8;
+  --code-muted: #7f95b5;
+  --code-border: #1e3358;
 }
 
 *,
@@ -54,7 +70,7 @@ html {
 body {
   margin: 0;
   font: 500 16px/1.5 var(--font-sans);
-  background: var(--bg);
+  background: var(--bg) var(--page-grad) no-repeat;
   color: var(--tx);
 }
 
@@ -73,14 +89,25 @@ h1,
 h2,
 h3 {
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* Unbounded is wide: it is used for page titles and big numbers only, Kazakh words are long */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
 h1 {
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  letter-spacing: -0.04em;
+  font-size: clamp(1.5rem, 3.6vw, 2.5rem);
   margin: 0 0 16px;
+  overflow-wrap: break-word;
+}
+
+h2 {
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
 }
 
 button,
@@ -124,6 +151,8 @@ summary:focus-visible {
   display: grid;
   grid-template-columns: 256px minmax(0, 1fr);
   min-height: 100vh;
+  /* the navy column runs the full height, also below the sticky sidebar */
+  background: linear-gradient(90deg, var(--side-bg) 256px, transparent 256px);
 }
 
 .sidebar {
@@ -134,8 +163,11 @@ summary:focus-visible {
   flex-direction: column;
   gap: 18px;
   padding: 22px 16px 18px;
-  border-right: 1px solid var(--line);
-  background: var(--bg);
+  --tx: var(--side-tx); --mu: var(--side-mu); --s2: var(--side-hover); --line: var(--side-line);
+  --at: var(--side-chip); --hb: rgba(255, 255, 255, 0.4); --foc: var(--side-chip);
+  border-right: 0;
+  background: var(--side-bg);
+  color: var(--tx);
   overflow-y: auto;
 }
 
@@ -163,9 +195,10 @@ summary:focus-visible {
 }
 
 .brand-name {
-  font-weight: 800;
-  font-size: 18px;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0;
   line-height: 1.1;
 }
 
@@ -351,6 +384,7 @@ summary:focus-visible {
 @media (max-width: 900px) {
   .shell {
     display: block;
+    background: none;
   }
 
   .topbar {
@@ -405,9 +439,10 @@ summary:focus-visible {
 /* Generic */
 .card {
   background: var(--s1);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius);
   padding: 28px;
+  box-shadow: var(--shadow);
 }
 
 .grid {
@@ -453,13 +488,14 @@ summary:focus-visible {
   gap: 8px;
   min-height: 48px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 20px;
   padding: 0 24px;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
   background: var(--btn);
   color: var(--btnt);
+  box-shadow: var(--shadow-btn);
   text-decoration: none;
   text-align: center;
   transition:
@@ -476,19 +512,25 @@ summary:focus-visible {
   opacity: 0.45;
   cursor: default;
   filter: none;
+  box-shadow: none;
 }
 
 .btn-secondary {
-  background: transparent;
+  background: var(--s1);
   color: var(--tx);
-  border-color: var(--line);
-  border-radius: 14px;
+  border: 1.5px solid var(--tx);
+  border-radius: 20px;
+  box-shadow: none;
 }
 
 .btn-secondary:hover {
   filter: none;
-  border-color: var(--hb);
   background: var(--s2);
+}
+
+.sidebar .btn-secondary {
+  background: transparent;
+  border-color: var(--hb);
 }
 
 .btn-accent,
@@ -709,9 +751,9 @@ select.select:focus {
   gap: 12px 20px;
   padding: 12px 18px 12px 26px;
   background: var(--s1);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-border);
   border-radius: 28px;
-  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 16px 34px rgba(15, 42, 74, 0.12);
 }
 
 .dock-title {
@@ -749,20 +791,22 @@ select.select:focus {
 }
 
 .timer-chip {
-  background: var(--bg);
-  border: 1px solid var(--line);
+  background: var(--side-bg);
+  border: 1px solid transparent;
   border-radius: 999px;
   padding: 8px 16px;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 15px;
-  color: var(--tx);
+  letter-spacing: 0.04em;
+  color: #ffffff;
   cursor: pointer;
   font-variant-numeric: tabular-nums;
 }
 
 .timer-chip.low {
-  color: var(--err);
-  border-color: var(--err);
+  color: #ffb59a;
+  border-color: #ffb59a;
 }
 
 .dock-actions {
@@ -1732,12 +1776,16 @@ table.list td {
 h1,
 h2,
 h3,
-.hero-title,
-.section-title,
-.tile-value,
-.score-big {
+.section-title {
   font-family: var(--font-sans);
   letter-spacing: -0.02em;
+}
+
+.hero-title,
+.tile-value,
+.score-big {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
 }
 
 .mono {
@@ -1755,10 +1803,10 @@ h3,
 }
 
 .hero-title {
-  font-weight: 800;
-  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
-  line-height: 1.08;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  font-size: clamp(1.45rem, 6vw, 2.7rem);
+  line-height: 1.15;
+  overflow-wrap: break-word;
   margin: 0 0 10px;
 }
 
@@ -1808,7 +1856,8 @@ h3,
   flex: 1 1 380px;
   min-width: 0;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
   border-radius: 28px;
   padding: 36px;
   display: flex;
@@ -1941,7 +1990,8 @@ h3,
 
 .topic-card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
   border-radius: 20px;
   padding: 20px;
   display: flex;
@@ -2020,7 +2070,8 @@ code {
 
 .tile-card {
   background: var(--s1);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
   border-radius: 20px;
   padding: 18px 22px;
 }
@@ -2302,4 +2353,45 @@ code {
 .history-score {
   width: 64px;
   text-align: right;
+}
+
+/* Blue hero blocks of the Glass Blue mock-ups: white text, white button */
+.big-card.main,
+.landing-card {
+  background: var(--hero-grad);
+  border-color: transparent;
+  box-shadow: 0 24px 44px rgba(15, 42, 74, 0.25);
+  --tx: #ffffff; --mu: #dcebff; --at: #ffffff; --line: rgba(255, 255, 255, 0.35); --s2: rgba(255, 255, 255, 0.18);
+  --btn: #ffffff; --btnt: #0f2a4a; --shadow-btn: none; --foc: #ffffff; --s1: transparent;
+  color: var(--tx);
+}
+
+.big-card.main .muted,
+.landing-card .muted {
+  color: var(--mu);
+}
+
+.big-card.main .btn-secondary,
+.landing-card .btn-secondary {
+  border-color: #ffffff;
+}
+
+.big-card.main .chip,
+.landing-card .chip {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.big-card.main .big-icon.accent {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Guest card: demo in white, sign-up in navy, log-in outlined */
+.landing-card {
+  --btn: #0f2a4a; --btnt: #ffffff;
+}
+
+.landing-card .btn-accent {
+  background: #ffffff;
+  color: #0f2a4a;
 }

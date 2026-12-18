@@ -265,7 +265,7 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
             <button className="btn btn-secondary" disabled={current === 0} onClick={() => setCurrent(current - 1)}>
               {kk.test.prev}
             </button>
-            <button className="btn btn-secondary" disabled={current === total - 1} onClick={() => setCurrent(current + 1)}>
+            <button className="btn" disabled={current === total - 1} onClick={() => setCurrent(current + 1)}>
               {kk.test.next}
             </button>
             <button

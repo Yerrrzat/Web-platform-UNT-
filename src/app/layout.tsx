@@ -6,6 +6,7 @@ import { kk } from "@/i18n/kk";
 import { getCurrentUser } from "@/modules/auth/session";
 import { getAccessContext } from "@/modules/billing/service";
 import "@fontsource-variable/manrope";
+import "@fontsource-variable/unbounded";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/700.css";
 import "./globals.css";
