@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
+import { AuthLayout } from "@/components/auth/AuthLayout";
 import { RegisterForm } from "@/components/forms/RegisterForm";
-import { kk } from "@/i18n/kk";
 import { getCurrentUser } from "@/modules/auth/session";
 
 export const dynamic = "force-dynamic";
@@ -9,9 +9,8 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
   const { next } = await searchParams;
   if (await getCurrentUser()) redirect(next?.startsWith("/") && !next.startsWith("//") ? next : "/");
   return (
-    <div className="card form-card">
-      <h1 style={{ marginTop: 0 }}>{kk.auth.registerTitle}</h1>
+    <AuthLayout mode="register" next={next}>
       <RegisterForm next={next} />
-    </div>
+    </AuthLayout>
   );
 }
