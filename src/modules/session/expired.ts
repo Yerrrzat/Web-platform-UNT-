@@ -30,3 +30,21 @@ export async function closeExpiredAttempts(now = new Date(), limit = 100): Promi
   }
   return closed;
 }
+
+/** Closes overdue attempts every minute while the server runs. */
+export function startClosingExpiredAttempts() {
+  if (process.env.NEXT_PHASE === "phase-production-build") return;
+  let running = false;
+  const tick = async () => {
+    if (running) return;
+    running = true;
+    try {
+      await closeExpiredAttempts();
+    } catch (e) {
+      console.error("closing expired attempts failed", e);
+    } finally {
+      running = false;
+    }
+  };
+  setInterval(tick, 60_000).unref();
+}
