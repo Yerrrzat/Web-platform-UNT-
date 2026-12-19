@@ -39,6 +39,9 @@ test("practice by topic, a mistake report, mistakes review and the progress fore
   // practice by topic with an instant check
   await open(page, "/practice");
   await page.getByTestId("topic-LOG").getByRole("link", { name: "Бастау" }).click();
+  await expect(page.getByTestId("practice-item")).toBeVisible(); // the list of topics has a bar in every card
+  await expect(page.getByTestId("topic-progress")).toContainText("Дұрыс: 0");
+  await expect(page.getByTestId("topic-progress")).toContainText("Қатемен: 0");
   let status = "";
   for (let i = 0; i < 8 && !status.startsWith("Қате"); i++) {
     if (i > 0) await page.getByRole("button", { name: "Келесі сұрақ →" }).click();
@@ -46,6 +49,7 @@ test("practice by topic, a mistake report, mistakes review and the progress fore
   }
   expect(status.startsWith("Қате")).toBe(true);
   await expect(page.getByTestId("practice-stats")).not.toContainText(": 0 ");
+  await expect(page.getByTestId("topic-progress")).not.toContainText("Қатемен: 0");
 
   // FR-18: report a mistake in the item
   await page.getByRole("button", { name: /Сұрақта қате бар ма\?/ }).click();

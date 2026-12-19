@@ -7,10 +7,23 @@ import { CodePanel } from "@/components/code/CodePanel";
 import { questionCode } from "@/modules/code/panel";
 import { checkAction, nextItemAction } from "@/modules/practice/actions";
 import type { CheckResult, PracticeItem, PracticeMode } from "@/modules/practice/service";
+import type { TopicProgress as Progress } from "@/modules/practice/rules";
 import { CheckedItem, isAnswered, type Response } from "./CheckedItem";
+import { TopicProgress } from "./TopicProgress";
 
 /** Practice by topic or mistakes review: one item at a time, checked at once. */
-export function PracticeRunner({ mode, first, backHref }: { mode: PracticeMode; first: PracticeItem | null; backHref: string }) {
+export function PracticeRunner({
+  mode,
+  first,
+  backHref,
+  startProgress = null,
+}: {
+  mode: PracticeMode;
+  first: PracticeItem | null;
+  backHref: string;
+  /** Progress in the topic before this session; mistakes review has none. */
+  startProgress?: (Progress & { total: number }) | null;
+}) {
   const dict = useDict();
   const t = dict.practice;
   const [item, setItem] = useState<PracticeItem | null>(first);
@@ -19,6 +32,7 @@ export function PracticeRunner({ mode, first, backHref }: { mode: PracticeMode; 
   const [result, setResult] = useState<CheckResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [progress, setProgress] = useState(startProgress);
   const [stats, setStats] = useState({ done: 0, points: 0, max: 0 });
 
   async function check() {
@@ -29,6 +43,7 @@ export function PracticeRunner({ mode, first, backHref }: { mode: PracticeMode; 
     setBusy(false);
     if ("error" in r) return setError(r.error === "subscription" ? t.paywall : t.loadError);
     setResult(r.result);
+    if (r.progress) setProgress(r.progress);
     setStats((s) => ({ done: s.done + 1, points: s.points + r.result.points, max: s.max + r.result.maxPoints }));
   }
 
@@ -48,6 +63,7 @@ export function PracticeRunner({ mode, first, backHref }: { mode: PracticeMode; 
   return (
     <div>
       <CodePanel draftKey={`practice:${item?.id ?? "none"}`} questionCode={item ? questionCode(item.body) : null} />
+      {progress && <TopicProgress {...progress} />}
       <p className="muted small" data-testid="practice-stats">
         {t.session}: {stats.done} {t.items(stats.done)} · {stats.points}/{stats.max} {t.points(stats.max)}
       </p>

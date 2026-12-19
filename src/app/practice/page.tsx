@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ContentNote } from "@/components/ContentNote";
+import { TopicProgress } from "@/components/practice/TopicProgress";
 import { getDict, getLocale } from "@/i18n/server";
 import { requireUser } from "@/modules/auth/session";
 import { canPractice } from "@/modules/billing/access";
@@ -20,6 +21,7 @@ export default async function PracticePage() {
     <>
       <h1>{t.title}</h1>
       <p className="muted">{t.intro}</p>
+      <p className="muted">{t.progressHint}</p>
       <ContentNote />
       {!allowed && (
         <div className="notice paywall-notice">
@@ -36,18 +38,7 @@ export default async function PracticePage() {
             <p className="muted small" style={{ margin: "0 0 8px" }}>
               {topic.items} {t.items(topic.items)}
             </p>
-            {topic.stat ? (
-              <div className="bar-row">
-                <div className="bar">
-                  <div className="bar-fill" style={{ width: `${topic.stat.percent}%` }} />
-                </div>
-                <span className="small">{topic.stat.percent}%</span>
-              </div>
-            ) : (
-              <p className="muted small" style={{ margin: 0 }}>
-                {t.yourResult}: {t.notYet}
-              </p>
-            )}
+            <TopicProgress {...topic.progress} total={topic.items} />
             <div style={{ marginTop: 12 }}>
               {allowed ? (
                 <Link className="btn btn-small" href={`/practice/${topic.code}`}>

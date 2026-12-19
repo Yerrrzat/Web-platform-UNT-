@@ -8,7 +8,7 @@ import { formatKey } from "@/modules/results/results";
 import { scoreItem, type AnswerKey, type ItemType } from "@/modules/scoring";
 import { toPublicItem, type PublicItem } from "@/modules/session/rules";
 import { parseResponse, SessionError } from "@/modules/session/service";
-import { mistakeItemIds, pickNextItem, topicStats, type GradedAnswer, type TopicStat } from "./rules";
+import { mistakeItemIds, pickNextItem, topicProgress, type GradedAnswer, type TopicProgress } from "./rules";
 
 /** Practice by topic and mistakes review (instant check with explanation). */
 
@@ -23,7 +23,7 @@ function hasResponse(r: unknown): boolean {
 }
 
 /** Every graded answer of the student: answered items of submitted tests and practice answers. */
-export async function gradedAnswers(userId: string): Promise<(GradedAnswer & { topic: string | null })[]> {
+export async function gradedAnswers(userId: string): Promise<(GradedAnswer & { topic: string | null; published: boolean })[]> {
   const [fromTests, fromPractice] = await Promise.all([
     prisma.answer.findMany({
       where: { attempt: { userId, submittedAt: { not: null } }, points: { not: null } },
@@ -32,7 +32,7 @@ export async function gradedAnswers(userId: string): Promise<(GradedAnswer & { t
         points: true,
         response: true,
         attempt: { select: { submittedAt: true } },
-        item: { select: { maxPoints: true, topics: { select: { topic: { select: { code: true } } }, take: 1 } } },
+        item: { select: { maxPoints: true, version: { select: { status: true } }, topics: { select: { topic: { select: { code: true } } }, take: 1 } } },
       },
     }),
     prisma.practiceAnswer.findMany({
@@ -42,7 +42,7 @@ export async function gradedAnswers(userId: string): Promise<(GradedAnswer & { t
         points: true,
         maxPoints: true,
         createdAt: true,
-        item: { select: { topics: { select: { topic: { select: { code: true } } }, take: 1 } } },
+        item: { select: { version: { select: { status: true } }, topics: { select: { topic: { select: { code: true } } }, take: 1 } } },
       },
     }),
   ]);
@@ -54,6 +54,7 @@ export async function gradedAnswers(userId: string): Promise<(GradedAnswer & { t
         points: a.points ?? 0,
         maxPoints: a.item.maxPoints,
         at: a.attempt.submittedAt!,
+        published: a.item.version.status === "published",
         topic: a.item.topics[0]?.topic.code ?? null,
       })),
     ...fromPractice.map((a) => ({
@@ -61,36 +62,45 @@ export async function gradedAnswers(userId: string): Promise<(GradedAnswer & { t
       points: a.points,
       maxPoints: a.maxPoints,
       at: a.createdAt,
+      published: a.item.version.status === "published",
       topic: a.item.topics[0]?.topic.code ?? null,
     })),
   ];
 }
 
-export async function userTopicStats(userId: string): Promise<TopicStat[]> {
-  const answers = await gradedAnswers(userId);
-  return topicStats(answers.filter((a) => a.topic).map((a) => ({ topic: a.topic!, points: a.points, maxPoints: a.maxPoints })));
+/** Solved items and mistakes per topic. Only published items count, as in the number of items of a topic. */
+async function userTopicProgress(userId: string) {
+  return topicProgress((await gradedAnswers(userId)).filter((a) => a.published));
 }
 
-/** Topics for the practice page: how many items each has and how the student does in it. */
+/** The progress bar of one topic. */
+export async function oneTopicProgress(userId: string, topic: string): Promise<TopicProgress & { total: number }> {
+  const [total, all] = await Promise.all([
+    prisma.item.count({ where: { version: { status: "published" }, topics: { some: { topic: { code: topic } } } } }),
+    userTopicProgress(userId),
+  ]);
+  return { ...(all.get(topic) ?? { solved: 0, mistakes: 0 }), total };
+}
+
+/** Topics for the practice page: how many items each has and how many of them the student has solved. */
 export async function practiceTopics(userId: string, locale: Locale = DEFAULT_LOCALE) {
-  const [counts, stats] = await Promise.all([
+  const [counts, progress] = await Promise.all([
     prisma.itemTopic.groupBy({
       by: ["topicId"],
       where: { item: { version: { status: "published" } } },
       _count: { _all: true },
     }),
-    userTopicStats(userId),
+    userTopicProgress(userId),
   ]);
   const topics = await prisma.topic.findMany();
   const countById = new Map(counts.map((c) => [c.topicId, c._count._all]));
-  const statByCode = new Map(stats.map((s) => [s.topic, s]));
   return TOPICS.map((t) => {
     const row = topics.find((x) => x.code === t.code);
     return {
       code: t.code,
       name: topicName(t, locale),
       items: row ? (countById.get(row.id) ?? 0) : 0,
-      stat: statByCode.get(t.code) ?? null,
+      progress: progress.get(t.code) ?? { solved: 0, mistakes: 0 },
     };
   });
 }

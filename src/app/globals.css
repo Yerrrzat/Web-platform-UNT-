@@ -1469,6 +1469,54 @@ table.list td {
   font-size: 0.9rem;
 }
 
+/* Progress in a topic: solved, with a mistake, not done yet */
+.topic-progress {
+  margin: 8px 0;
+}
+
+.topic-progress .bar {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+}
+
+.topic-progress .seg {
+  min-width: 4px; /* one solved item of a hundred must be seen */
+}
+
+.topic-progress .seg.solved,
+.topic-progress li.solved::before {
+  background: var(--ok);
+}
+
+.topic-progress .seg.mistakes,
+.topic-progress li.mistakes::before {
+  background: var(--flag);
+}
+
+.topic-progress ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic-progress li::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+.topic-progress li.left::before {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--hb);
+}
+
 .score-big {
   font-size: 2rem;
   font-weight: 800;
