@@ -23,9 +23,15 @@ test("the intro plays on the first visit only and can be replayed", async ({ pag
 
 test("the intro can be skipped and is not shown to a logged-in student", async ({ page }) => {
   const intro = page.getByTestId("intro");
-  await open(page, "/");
+  // the clock stands still: on a slow machine the intro would end by itself before the click
+  await page.clock.install();
+  await page.clock.pauseAt(Date.now() + 60_000);
+  await page.goto("/");
+  await expect(intro).toHaveAttribute("data-playing"); // the scripts are running
   await intro.getByRole("button", { name: "Өткізіп жіберу" }).click();
+  await page.clock.runFor(1000); // only the fade, not the whole intro
   await expect(intro).toHaveCount(0);
+  await page.clock.resume();
 
   await page.context().clearCookies();
   await login(page, "demo@unt.kz", "Demo12345");
