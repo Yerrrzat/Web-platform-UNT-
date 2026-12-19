@@ -37,6 +37,12 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:coverage
+      # the dev server compiles more than the build does (the edge runtime), so it can break on its own
+      - name: The dev server opens the home page
+        run: |
+          node_modules/.bin/next dev -p 3200 > dev.log 2>&1 &
+          curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 1 --retry-connrefused --max-time 120 http://localhost:3200/ || { cat dev.log; exit 1; }
+          kill $! && wait $! || true # the build uses the same folder
       - run: npm run build
       # E2E (NFR-02, NFR-08): desktop Chromium and WebKit, and a 375 px phone
       - run: npx playwright install --with-deps chromium webkit
