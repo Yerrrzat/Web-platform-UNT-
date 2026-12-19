@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { kk } from "@/i18n/kk";
+import type { ItemTypeName } from "@/modules/results/results";
 import { AnswerInput } from "./AnswerInput";
 import { ItemBody, type ItemBodyData, type OptionData } from "./ItemBody";
 
@@ -11,7 +12,7 @@ type Response = { choice?: string; choices?: string[]; pairs?: Record<string, st
 type PublicItem = {
   id: string;
   position: number;
-  type: string;
+  type: ItemTypeName;
   body: ItemBodyData;
   options: OptionData[];
   maxPoints: number;
@@ -198,7 +199,6 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
           <div className="dock-eyebrow">{view.version.title}</div>
           <h1>
             {kk.test.item} {item.position} {kk.test.of} {total}
-            <span className="dock-points"> · {item.maxPoints} {kk.test.points}</span>
           </h1>
         </div>
         <div className="dock-stats">
@@ -248,6 +248,12 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
       <div className="runner">
         <div className="runner-column">
           <section className="card runner-item">
+            <div className="item-badges" data-testid="item-badges">
+              <span className="badge">{kk.results.types[item.type]}</span>
+              <span className="badge">
+                {item.maxPoints} {kk.test.points}
+              </span>
+            </div>
             <ItemBody body={item.body} />
             <AnswerInput
               type={item.type}
@@ -265,7 +271,7 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
             <button className="btn btn-secondary" disabled={current === 0} onClick={() => setCurrent(current - 1)}>
               {kk.test.prev}
             </button>
-            <button className="btn btn-secondary" disabled={current === total - 1} onClick={() => setCurrent(current + 1)}>
+            <button className="btn" disabled={current === total - 1} onClick={() => setCurrent(current + 1)}>
               {kk.test.next}
             </button>
             <button

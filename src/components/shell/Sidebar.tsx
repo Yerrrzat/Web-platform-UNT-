@@ -98,7 +98,11 @@ export function AppShell({ user, children }: { user: ShellUser | null; children:
 
   const brand = (
     <Link href="/" className="brand" aria-label={kk.appName}>
-      <span className="brand-mark">ҰБТ</span>
+      <span className="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 7h4a2.5 2.5 0 1 1 5 0h4v4a2.5 2.5 0 1 1 0 5v4h-4a2.5 2.5 0 1 0-5 0H4v-4a2.5 2.5 0 1 0 0-5z" />
+        </svg>
+      </span>
       <span>
         <span className="brand-name">{n.brand}</span>
         <br />

@@ -13,7 +13,8 @@ export type AttemptRow = {
   maxScore: number;
 };
 
-export type EventRow = { name: string; userId: string | null; createdAt: Date };
+/** props.visitor: anonymous id from a cookie, for demo events of guests. */
+export type EventRow = { name: string; userId: string | null; createdAt: Date; props?: unknown };
 
 function pct(part: number, whole: number): number | null {
   if (whole === 0) return null;
@@ -75,7 +76,9 @@ export function conversionRate(events: EventRow[]): number | null {
 }
 
 export const FUNNEL_STEPS = [
+  "demo_start",
   "registration",
+  "email_verified",
   "test_start",
   "test_finish",
   "paywall_view",
@@ -83,12 +86,118 @@ export const FUNNEL_STEPS = [
   "payment",
 ] as const;
 
-/** Unique users per funnel step. */
-export function funnel(events: EventRow[]): { name: string; users: number }[] {
-  return FUNNEL_STEPS.map((name) => ({
+function visitorOf(e: EventRow): string | null {
+  const v = (e.props as { visitor?: unknown } | null | undefined)?.visitor;
+  return typeof v === "string" && v ? v : null;
+}
+
+/**
+ * Unique people per funnel step, with the share of the previous step.
+ * Demo opens are mostly by guests: they are counted by the anonymous visitor id,
+ * a guest event without one counts as one visitor. Email verification is not an event,
+ * so the ids of users verified in the period are passed in.
+ */
+export function funnel(
+  events: EventRow[],
+  verifiedUserIds: string[] = [],
+): { name: string; users: number; ofPrevious: number | null }[] {
+  const counts = FUNNEL_STEPS.map((name) => {
+    if (name === "email_verified") return new Set(verifiedUserIds).size;
+    const people = new Set<string>();
+    events.forEach((e, i) => {
+      if (e.name !== name) return;
+      if (e.userId) people.add(`u:${e.userId}`);
+      else if (name === "demo_start") people.add(`v:${visitorOf(e) ?? `event-${i}`}`);
+    });
+    return people.size;
+  });
+  return FUNNEL_STEPS.map((name, i) => ({
     name,
-    users: new Set(events.filter((e) => e.name === name && e.userId).map((e) => e.userId)).size,
+    users: counts[i],
+    ofPrevious: i === 0 ? null : pct(counts[i], counts[i - 1]),
   }));
+}
+
+/** Analytics period: 7 or 30 days, or all time (null). */
+export type Period = 7 | 30 | null;
+
+export function parsePeriod(raw: string | undefined | null): Period {
+  if (raw === "7") return 7;
+  if (raw === "all") return null;
+  return 30;
+}
+
+export function periodParam(p: Period): string {
+  return p === null ? "all" : String(p);
+}
+
+/**
+ * Active students per week: unique students who started at least one test.
+ * Weeks are 7-day windows that end now, oldest first.
+ */
+export function weeklyActive(
+  attempts: { userId: string; startedAt: Date }[],
+  weeks: number,
+  now: Date,
+): { start: Date; users: number }[] {
+  const week = 7 * 24 * 60 * 60 * 1000;
+  const out: { start: Date; users: number }[] = [];
+  for (let i = weeks - 1; i >= 0; i--) {
+    const end = now.getTime() - i * week;
+    const start = end - week;
+    const users = new Set(
+      attempts.filter((a) => a.startedAt.getTime() > start && a.startedAt.getTime() <= end).map((a) => a.userId),
+    );
+    out.push({ start: new Date(start), users: users.size });
+  }
+  return out;
+}
+
+/** Pseudonymous student id for the pilot table: S-001 is the first student who registered. */
+export function pseudonym(n: number): string {
+  return `S-${String(n).padStart(3, "0")}`;
+}
+
+export type StudentRow = {
+  id: string;
+  grade: number | null;
+  tests: number;
+  first: number | null;
+  last: number | null;
+  growth: number | null;
+  subscribed: boolean;
+};
+
+/**
+ * One row per student for the pilot table and its CSV. No names or emails:
+ * students are numbered by registration order (`order`, the ids of all students, oldest first).
+ * Growth is last − first submitted score, only for students with at least 2 tests.
+ */
+export function studentRows(
+  students: { id: string; grade: number | null }[],
+  order: string[],
+  attempts: AttemptRow[],
+  subscribed: Set<string>,
+): StudentRow[] {
+  const number = new Map(order.map((id, i) => [id, i + 1]));
+  return students
+    .map((st) => {
+      const done = attempts
+        .filter((a) => a.userId === st.id && a.submittedAt)
+        .sort((x, y) => x.submittedAt!.getTime() - y.submittedAt!.getTime());
+      const first = done[0];
+      const last = done[done.length - 1];
+      return {
+        id: pseudonym(number.get(st.id) ?? 0),
+        grade: st.grade,
+        tests: done.length,
+        first: first ? (first.score ?? 0) : null,
+        last: last ? (last.score ?? 0) : null,
+        growth: done.length >= 2 ? (last.score ?? 0) - (first.score ?? 0) : null,
+        subscribed: subscribed.has(st.id),
+      };
+    })
+    .sort((a, b) => b.tests - a.tests || a.id.localeCompare(b.id));
 }
 
 function dayKey(d: Date): string {

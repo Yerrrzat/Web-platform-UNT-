@@ -21,9 +21,6 @@ export function LoginForm({ next }: { next?: string }) {
       <button className="btn btn-block" disabled={pending}>
         {t.submitLogin}
       </button>
-      <p className="muted small">
-        {t.noAccount} <Link href={`/register${next ? `?next=${encodeURIComponent(next)}` : ""}`}>{kk.nav.register}</Link>
-      </p>
     </form>
   );
 }

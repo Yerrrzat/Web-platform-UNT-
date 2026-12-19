@@ -16,7 +16,7 @@ export function TopicBreakdown({ topics }: { topics: TopicScore[] }) {
               {t.name}
               {t.weakest && <span className="badge badge-bad">{kk.results.weakest}</span>}
             </span>
-            <strong>
+            <strong className="nowrap">
               {t.percent}% <span className="muted">({t.earned}/{t.max})</span>
             </strong>
           </div>

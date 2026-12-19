@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState } from "react";
 import { kk } from "@/i18n/kk";
 import { registerAction, type FormState } from "@/modules/auth/actions";
@@ -31,9 +30,6 @@ export function RegisterForm({ next }: { next?: string }) {
       <button className="btn btn-block" disabled={pending}>
         {t.submitRegister}
       </button>
-      <p className="muted small">
-        {t.haveAccount} <Link href={`/login${next ? `?next=${encodeURIComponent(next)}` : ""}`}>{kk.nav.login}</Link>
-      </p>
     </form>
   );
 }

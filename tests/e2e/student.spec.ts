@@ -19,6 +19,16 @@ test("a new student registers, verifies the email, subscribes and passes a test"
   await expect(page).toHaveURL(/\/test\//);
   await expect(page.getByTestId("timer")).toBeVisible();
 
+  // the badges over the question follow the item type: item 1 is single choice, item 40 multiple choice
+  const badges = page.getByTestId("item-badges");
+  await expect(badges).toContainText("Бір жауапты");
+  await expect(badges).toContainText("1 балл");
+  const navigator = page.getByRole("navigation", { name: "Тапсырмалар бойынша навигация" });
+  await navigator.getByRole("button", { name: "40", exact: true }).click();
+  await expect(badges).toContainText("Көп жауапты");
+  await expect(badges).toContainText("2 балл");
+  await navigator.getByRole("button", { name: "1", exact: true }).click();
+
   // answer the first item and finish
   await page.locator("label.option").first().click();
   await expect(page.getByText("Сақталды")).toBeVisible();
@@ -27,8 +37,24 @@ test("a new student registers, verifies the email, subscribes and passes a test"
   await expect(page).toHaveURL(/\/results\//);
   await expect(page.getByRole("heading", { name: "Тест нәтижесі" })).toBeVisible();
   await expect(page.getByText("Тақырыптар бойынша нәтиже")).toBeVisible();
+  // points by item type: the four UNT types, 25 single-choice items; time spent as m:ss
+  await expect(page.getByTestId("type-breakdown").locator("li")).toHaveCount(4);
+  await expect(page.getByTestId("type-single")).toContainText("/ 25");
+  await expect(page.getByTestId("result-time")).toHaveText(/^\d{1,2}:\d{2}$/);
   // every item has an explanation (FR-08)
   await expect(page.locator("article.result-item")).toHaveCount(40);
+});
+
+/** The login and registration tabs keep the page the visitor was going to. */
+test("login and registration tabs keep the return address", async ({ page }) => {
+  await open(page, "/login?next=/progress");
+  const tabs = page.getByRole("navigation", { name: "Кіру немесе тіркелу" });
+  await tabs.getByRole("link", { name: "Тіркелу" }).click();
+  await expect(page).toHaveURL("/register?next=%2Fprogress");
+  await expect(page.getByRole("heading", { name: "Тіркелу" })).toBeVisible();
+  await tabs.getByRole("link", { name: "Кіру" }).click();
+  await expect(page).toHaveURL("/login?next=%2Fprogress");
+  await expect(page.getByRole("heading", { name: "Кіру" })).toBeVisible();
 });
 
 /** FR-02: password reset through the emailed link. */
