@@ -1,6 +1,9 @@
+import type { Dictionary } from "@/i18n";
 import type { Mail } from "./mailer";
 
-/** Email texts in Kazakh. */
+/** Emails with a one-time link, in the language of the account. */
+
+type Texts = Dictionary["mail"];
 
 function escape(s: string) {
   return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -15,24 +18,16 @@ ${lines.map((l) => `<p>${escape(l)}</p>`).join("\n")}
 </div>`;
 }
 
-export function verifyEmailMail(to: string, name: string, link: string): Mail {
-  const subject = "ҰБТ Информатика: email-ді растаңыз";
-  const lines = [`Сәлеметсіз бе, ${name}!`, "Тіркелу аяқталуы үшін email-ді растаңыз. Сілтеме 24 сағат жарамды."];
-  return {
-    to,
-    subject,
-    text: `${lines.join("\n")}\n\n${link}\n\nЕгер сіз тіркелмеген болсаңыз, бұл хатты елемеңіз.`,
-    html: layout(subject, lines, link, "Email-ді растау"),
-  };
+function linkMail(t: Texts, kind: "verify" | "reset", to: string, name: string, link: string): Mail {
+  const { subject, text, button, ignore } = t[kind];
+  const lines = [t.hello(name), text, ignore];
+  return { to, subject, text: `${lines.join("\n")}\n\n${link}`, html: layout(subject, lines, link, button) };
 }
 
-export function resetPasswordMail(to: string, name: string, link: string): Mail {
-  const subject = "ҰБТ Информатика: құпиясөзді қалпына келтіру";
-  const lines = [`Сәлеметсіз бе, ${name}!`, "Жаңа құпиясөз орнату үшін сілтемені ашыңыз. Сілтеме 60 минут жарамды.", "Егер сұрауды сіз жібермеген болсаңыз, бұл хатты елемеңіз — құпиясөз өзгермейді."];
-  return {
-    to,
-    subject,
-    text: `${lines.join("\n")}\n\n${link}`,
-    html: layout(subject, lines, link, "Жаңа құпиясөз орнату"),
-  };
+export function verifyEmailMail(t: Texts, to: string, name: string, link: string): Mail {
+  return linkMail(t, "verify", to, name, link);
+}
+
+export function resetPasswordMail(t: Texts, to: string, name: string, link: string): Mail {
+  return linkMail(t, "reset", to, name, link);
 }

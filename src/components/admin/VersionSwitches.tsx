@@ -1,9 +1,10 @@
-import { kk } from "@/i18n/kk";
+import { getDict } from "@/i18n/server";
 import { changeVersionAction } from "@/modules/content/actions";
 
 /** Publish/unpublish and free/premium buttons for one version (FR-15). */
-export function VersionSwitches({ id, status, access }: { id: string; status: string; access: string }) {
-  const t = kk.admin;
+export async function VersionSwitches({ id, status, access }: { id: string; status: string; access: string }) {
+  const dict = await getDict();
+  const t = dict.admin;
   const button = (field: "status" | "access", to: string, label: string, secondary: boolean) => (
     <form action={changeVersionAction}>
       <input type="hidden" name="versionId" value={id} />

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { kk } from "@/i18n/kk";
+import { formatDate } from "@/i18n/format";
+import { getDict, getLocale } from "@/i18n/server";
 import { prisma } from "@/lib/db";
 import { requireTeacher } from "@/modules/auth/session";
 import { assignAction, removeMemberAction, unassignAction } from "@/modules/classes/actions";
@@ -8,17 +9,18 @@ import { classResults, getTeacherClass } from "@/modules/classes/service";
 
 export const dynamic = "force-dynamic";
 
-const t = kk.teacher;
-
 /** One class: join code, assignments, results table, class topics. */
 export default async function TeacherClassPage({ params }: { params: Promise<{ id: string }> }) {
+  const dict = await getDict();
+  const locale = await getLocale();
+  const t = dict.teacher;
   const { id } = await params;
   const teacher = await requireTeacher(`/teacher/${id}`);
   const c = await getTeacherClass(id, teacher.id, teacher.role === "admin").catch(() => null);
   if (!c) notFound();
   const [results, versions] = await Promise.all([
-    classResults(c),
-    prisma.testVersion.findMany({ where: { status: "published" }, orderBy: { number: "asc" }, select: { id: true, title: true } }),
+    classResults(c, locale),
+    prisma.testVersion.findMany({ where: { status: "published" }, orderBy: { number: "asc" }, select: { id: true, number: true } }),
   ]);
   const assignedIds = new Set(c.assignments.map((a) => a.versionId));
   const appUrl = (process.env.APP_URL || "").replace(/\/+$/, "");
@@ -52,7 +54,7 @@ export default async function TeacherClassPage({ params }: { params: Promise<{ i
                 .filter((v) => !assignedIds.has(v.id))
                 .map((v) => (
                   <option key={v.id} value={v.id}>
-                    {v.title}
+                    {dict.version(v.number)}
                   </option>
                 ))}
             </select>
@@ -72,10 +74,10 @@ export default async function TeacherClassPage({ params }: { params: Promise<{ i
                 <form action={unassignAction} className="row-tight">
                   <input type="hidden" name="classroomId" value={c.id} />
                   <input type="hidden" name="versionId" value={a.versionId} />
-                  <strong>{a.version.title}</strong>
+                  <strong>{dict.version(a.version.number)}</strong>
                   {a.dueAt && (
                     <span className="muted small">
-                      {t.dueAt}: {a.dueAt.toLocaleDateString("ru-RU", { timeZone: "Asia/Almaty" })}
+                      {t.dueAt}: {formatDate(a.dueAt, locale)}
                     </span>
                   )}
                   <button className="link-button small">{t.remove}</button>
@@ -88,7 +90,7 @@ export default async function TeacherClassPage({ params }: { params: Promise<{ i
 
       <section className="card section table-wrap">
         <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>
-          {t.results} · {c.members.length} {t.students}
+          {t.results} · {c.members.length} {t.students(c.members.length)}
         </h2>
         {c.members.length === 0 ? (
           <p className="muted">{t.noStudents}</p>
@@ -98,7 +100,7 @@ export default async function TeacherClassPage({ params }: { params: Promise<{ i
               <tr>
                 <th>{t.student}</th>
                 {c.assignments.map((a) => (
-                  <th key={a.id}>{a.version.title}</th>
+                  <th key={a.id}>{dict.version(a.version.number)}</th>
                 ))}
                 <th />
               </tr>

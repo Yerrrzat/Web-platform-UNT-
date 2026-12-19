@@ -2,13 +2,15 @@
 
 import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
+import { getLocale } from "@/i18n/server";
 import { getCurrentUser } from "@/modules/auth/session";
 import { secureCookies } from "@/modules/auth/token";
 import { checkDemoAnswer } from "@/modules/demo/demo";
 import { trackEvent } from "@/modules/events/track";
 import { createReport, ReportError } from "@/modules/reports/service";
 import { SessionError } from "@/modules/session/service";
-import { checkPracticeAnswer, nextPracticeItem, type CheckResult, type PracticeItem, type PracticeMode } from "./service";
+import type { TopicProgress } from "./rules";
+import { checkPracticeAnswer, nextPracticeItem, oneTopicProgress, type CheckResult, type PracticeItem, type PracticeMode } from "./service";
 
 /** Calls from the practice, mistakes and demo screens. Errors come back as codes, not exceptions. */
 
@@ -35,17 +37,19 @@ export async function nextItemAction(mode: PracticeMode, skip: string[]): Promis
   const user = await getCurrentUser();
   if (!user) return { error: "login" };
   try {
-    return { item: await nextPracticeItem(user, validMode(mode), skip.slice(-500)) };
+    return { item: await nextPracticeItem(user, validMode(mode), skip.slice(-500), await getLocale()) };
   } catch (e) {
     return fail(e);
   }
 }
 
-export async function checkAction(mode: PracticeMode, itemId: string, response: unknown): Promise<{ result: CheckResult } | Fail> {
+export async function checkAction(mode: PracticeMode, itemId: string, response: unknown): Promise<{ result: CheckResult; progress: (TopicProgress & { total: number }) | null } | Fail> {
   const user = await getCurrentUser();
   if (!user) return { error: "login" };
   try {
-    return { result: await checkPracticeAnswer(user, validMode(mode), itemId, response) };
+    const valid = validMode(mode);
+    const result = await checkPracticeAnswer(user, valid, itemId, response);
+    return { result, progress: valid.kind === "topic" ? await oneTopicProgress(user.id, valid.topic) : null };
   } catch (e) {
     return fail(e);
   }

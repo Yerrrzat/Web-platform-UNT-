@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { prisma } from "@/lib/db";
 import { classResults, createClassroom, getTeacherClass, joinClassroom, assignVersion } from "@/modules/classes/service";
 import { checkDemoAnswer, DEMO_POSITIONS, DEMO_VERSION } from "@/modules/demo/demo";
-import { checkPracticeAnswer, listMistakes, nextPracticeItem } from "@/modules/practice/service";
+import { checkPracticeAnswer, listMistakes, nextPracticeItem, oneTopicProgress, practiceTopics } from "@/modules/practice/service";
 import { getDashboard } from "@/modules/dashboard/service";
 import { getProgress } from "@/modules/progress/service";
 import { createReport, ReportError, resolveReport } from "@/modules/reports/service";
@@ -91,6 +91,8 @@ describe.skipIf(!hasDb)("practice and classes (PostgreSQL)", () => {
   });
 
   it("the wrong answer is in mistakes; solving it in practice removes it", async () => {
+    // item 1 right, item 2 wrong; item 3 was not answered, so it is not done yet
+    expect(await oneTopicProgress(student.id, "LOG")).toMatchObject({ solved: 1, mistakes: 1 });
     let mistakes = await listMistakes(student.id);
     expect(mistakes.map((m) => m.position)).toEqual([2]);
 
@@ -105,6 +107,10 @@ describe.skipIf(!hasDb)("practice and classes (PostgreSQL)", () => {
 
     mistakes = await listMistakes(student.id);
     expect(mistakes).toEqual([]);
+    const progress = await oneTopicProgress(student.id, "LOG");
+    expect(progress).toMatchObject({ solved: 2, mistakes: 0 });
+    const card = (await practiceTopics(student.id)).find((t) => t.code === "LOG")!;
+    expect({ ...card.progress, total: card.items }).toEqual(progress);
     // an item that is not a mistake cannot be "practised" without a subscription
     await expect(checkPracticeAnswer(student, { kind: "mistakes" }, items[0].id, { choice: "B" })).rejects.toMatchObject({ code: "forbidden" });
   });

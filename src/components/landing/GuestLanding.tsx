@@ -1,10 +1,7 @@
 import Link from "next/link";
 import { IntroReplay } from "@/components/intro/Intro";
-import { kk } from "@/i18n/kk";
+import { getDict } from "@/i18n/server";
 import { CircuitTree } from "./CircuitTree";
-
-const l = kk.home.landing;
-const h = kk.home;
 
 export type LandingFacts = {
   freeVersions: number;
@@ -48,7 +45,10 @@ const WHO_ICONS = [
 ];
 
 /** Guest home page after the Home mock-up: circuit tree, glass cards, white wave, dark block, audiences. */
-export function GuestLanding({ facts }: { facts: LandingFacts }) {
+export async function GuestLanding({ facts }: { facts: LandingFacts }) {
+  const dict = await getDict();
+  const l = dict.home.landing;
+  const h = dict.home;
   return (
     <div className="lp">
       <div className="lp-top">
@@ -120,7 +120,7 @@ export function GuestLanding({ facts }: { facts: LandingFacts }) {
         </div>
         <div className="lp-wave-center">
           <Link href="/demo" className="lp-outline-btn">
-            {kk.demo.cta} <span aria-hidden="true">⟶</span>
+            {dict.demo.cta} <span aria-hidden="true">⟶</span>
           </Link>
           <h1 className="lp-slogan">
             {l.sloganA}

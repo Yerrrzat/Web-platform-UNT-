@@ -1,6 +1,6 @@
 "use client";
 
-import { kk } from "@/i18n/kk";
+import { useDict } from "@/i18n/client";
 import { ItemImage, type ItemBodyData, type OptionData } from "./ItemBody";
 
 type Response = { choice?: string; choices?: string[]; pairs?: Record<string, string> } | null;
@@ -16,7 +16,7 @@ type Props = {
 
 function OptionContent({ option }: { option: OptionData }) {
   return (
-    <span className="option-content">
+    <span className="option-content" lang="kk">
       <strong>{option.id})</strong> {option.text}
       {option.images?.map((src) => <ItemImage key={src} src={src} />)}
     </span>
@@ -29,10 +29,11 @@ function short(text: string) {
 
 /** Answer controls for the four UNT item types. */
 export function AnswerInput({ type, body, options, value, disabled, onChange }: Props) {
+  const dict = useDict();
   if (type === "single" || type === "context") {
     return (
       <div className="options" role="radiogroup">
-        <p className="muted" style={{ margin: 0 }}>{kk.test.chooseOne}</p>
+        <p className="muted" style={{ margin: 0 }}>{dict.test.chooseOne}</p>
         {options.map((o) => {
           const selected = value?.choice === o.id;
           return (
@@ -55,7 +56,7 @@ export function AnswerInput({ type, body, options, value, disabled, onChange }: 
     const chosen = new Set(value?.choices ?? []);
     return (
       <div className="options">
-        <p className="muted" style={{ margin: 0 }}>{kk.test.chooseMany}</p>
+        <p className="muted" style={{ margin: 0 }}>{dict.test.chooseMany}</p>
         {options.map((o) => {
           const selected = chosen.has(o.id);
           return (
@@ -83,7 +84,7 @@ export function AnswerInput({ type, body, options, value, disabled, onChange }: 
   const pairs = value?.pairs ?? {};
   return (
     <div>
-      <p className="muted">{kk.test.matchHint}</p>
+      <p className="muted">{dict.test.matchHint}</p>
       <div className="match-options">
         {options.map((o) => (
           <div key={o.id} className="match-option">
@@ -93,7 +94,7 @@ export function AnswerInput({ type, body, options, value, disabled, onChange }: 
       </div>
       {(body.left ?? []).map((l) => (
         <div key={l.id} className="match-row">
-          <div className="match-left">
+          <div className="match-left" lang="kk">
             <strong>{l.id}.</strong> {l.text}
             {l.code && <pre className="code">{l.code}</pre>}
             {l.images?.map((src) => <ItemImage key={src} src={src} />)}
@@ -104,9 +105,9 @@ export function AnswerInput({ type, body, options, value, disabled, onChange }: 
             disabled={disabled}
             onChange={(e) => onChange({ pairs: { ...pairs, [l.id]: e.target.value } })}
           >
-            <option value="">{kk.test.choose}</option>
+            <option value="">{dict.test.choose}</option>
             {options.map((o) => (
-              <option key={o.id} value={o.id}>
+              <option key={o.id} value={o.id} lang="kk">
                 {o.id}) {short(o.text)}
               </option>
             ))}

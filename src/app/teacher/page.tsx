@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { CreateClassForm } from "@/components/forms/CreateClassForm";
-import { kk } from "@/i18n/kk";
+import { getDict } from "@/i18n/server";
 import { requireTeacher } from "@/modules/auth/session";
 import { listTeacherClasses } from "@/modules/classes/service";
 
 export const dynamic = "force-dynamic";
 
-const t = kk.teacher;
-
 export default async function TeacherPage() {
+  const dict = await getDict();
+  const t = dict.teacher;
   const teacher = await requireTeacher("/teacher");
   const classes = await listTeacherClasses(teacher.id);
   return (
@@ -27,7 +27,7 @@ export default async function TeacherPage() {
             <div key={c.id} className="card" data-testid="class-card">
               <h2 style={{ margin: "0 0 6px" }}>{c.name}</h2>
               <p className="muted" style={{ margin: "0 0 4px" }}>
-                {c._count.members} {t.students} · {c._count.assignments} {t.assignments}
+                {c._count.members} {t.students(c._count.members)} · {c._count.assignments} {t.assignments(c._count.assignments)}
               </p>
               <p style={{ margin: "0 0 12px" }}>
                 {t.code}: <strong>{c.joinCode}</strong>

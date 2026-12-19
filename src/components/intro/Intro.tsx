@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { kk } from "@/i18n/kk";
+import { useDict } from "@/i18n/client";
 import { INTRO_COOKIE } from "./cookie";
 import { ASSEMBLED_AT, FLYING, LEAVE_AT, placedCount, TIMING } from "./pieces";
 import { createScene } from "./scene";
 
-const t = kk.home.intro;
 const PLAY_EVENT = "intro:play";
 
 type Phase = "off" | "play" | "done" | "leaving";
@@ -19,6 +18,8 @@ const seen = () => typeof document !== "undefined" && document.cookie.includes(`
  * It never blocks the site: it can be skipped, it is off with prefers-reduced-motion, and CSS hides it without JS.
  */
 export function Intro({ auto }: { auto: boolean }) {
+  const dict = useDict();
+  const t = dict.home.intro;
   // the cookie is checked again because the browser's back button may bring back the first render
   const [phase, setPhase] = useState<Phase>(() => (auto && !seen() ? "play" : "off"));
   const [placed, setPlaced] = useState(0);
@@ -116,7 +117,7 @@ export function Intro({ auto }: { auto: boolean }) {
         </p>
       ) : (
         <div className="intro-title">
-          <strong>{kk.home.landing.cardBrand}</strong>
+          <strong>{dict.home.landing.cardBrand}</strong>
           <span>{t.ready}</span>
         </div>
       )}
@@ -126,6 +127,8 @@ export function Intro({ auto }: { auto: boolean }) {
 
 /** Plays the intro again (footer of the guest home page). Passes itself on to get the focus back: Safari does not focus a clicked button. */
 export function IntroReplay() {
+  const dict = useDict();
+  const t = dict.home.intro;
   return (
     <button type="button" className="intro-replay" onClick={(e) => window.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: e.currentTarget }))}>
       {t.replay}

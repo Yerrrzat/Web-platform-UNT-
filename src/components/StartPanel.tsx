@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { kk } from "@/i18n/kk";
+import type { Dictionary } from "@/i18n";
+import { useDict } from "@/i18n/client";
 import { StartTestButton } from "./StartTestButton";
-
-const t = kk.start;
 
 export type StartVersion = {
   id: string;
@@ -20,18 +19,21 @@ export type StartVersion = {
   best: number | null;
 };
 
-function optionLabel(v: StartVersion) {
+function optionLabel(v: StartVersion, dict: Dictionary) {
+  const t = dict.start;
   const tags = [v.assigned ? t.assignedTag : v.locked ? `🔒 ${t.lockedTag}` : v.access === "free" ? t.freeTag : null];
   if (v.best !== null) tags.push(`✓ ${v.best}/${v.maxScore}`);
-  return [v.title, ...tags.filter(Boolean)].join(" · ");
+  return [dict.version(v.number), ...tags.filter(Boolean)].join(" · ");
 }
 
 /** "Before the start" (drill): one list of versions and one button instead of a card per version. */
 export function StartPanel({ versions, initialId, signedIn }: { versions: StartVersion[]; initialId: string | null; signedIn: boolean }) {
+  const dict = useDict();
+  const t = dict.start;
   const [id, setId] = useState(initialId ?? versions[0]?.id ?? "");
   const chosen = versions.find((v) => v.id === id) ?? versions[0];
 
-  if (!chosen) return <p className="muted">{kk.catalogue.empty}</p>;
+  if (!chosen) return <p className="muted">{dict.catalogue.empty}</p>;
 
   return (
     <>
@@ -68,7 +70,7 @@ export function StartPanel({ versions, initialId, signedIn }: { versions: StartV
           >
             {versions.map((v) => (
               <option key={v.id} value={v.id} data-number={v.number}>
-                {optionLabel(v)}
+                {optionLabel(v, dict)}
               </option>
             ))}
           </select>
@@ -78,7 +80,7 @@ export function StartPanel({ versions, initialId, signedIn }: { versions: StartV
             </Link>
           ) : chosen.locked ? (
             <Link className="btn btn-accent" href="/account/subscription?from=paywall">
-              🔒 {kk.catalogue.unlock}
+              🔒 {dict.catalogue.unlock}
             </Link>
           ) : (
             <StartTestButton key={chosen.id} versionId={chosen.id} />

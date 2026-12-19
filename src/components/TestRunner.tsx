@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { kk } from "@/i18n/kk";
+import { useDict } from "@/i18n/client";
 import type { ItemTypeName } from "@/modules/results/results";
 import { AnswerInput } from "./AnswerInput";
 import { ItemBody, type ItemBodyData, type OptionData } from "./ItemBody";
@@ -55,6 +55,7 @@ function hasAnswer(r: Response | undefined) {
  * - the test is submitted automatically when the time is over.
  */
 export function TestRunner({ attemptId }: { attemptId: string }) {
+  const dict = useDict();
   const router = useRouter();
   const [view, setView] = useState<AttemptView | null>(null);
   const [error, setError] = useState(false);
@@ -185,8 +186,8 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
     return () => clearInterval(timer);
   }, [view, finished, finish]);
 
-  if (error) return <p>{kk.test.loadError}</p>;
-  if (!view || finished) return <p>{kk.test.loading}</p>;
+  if (error) return <p>{dict.test.loadError}</p>;
+  if (!view || finished) return <p>{dict.test.loading}</p>;
 
   const item = view.items[current];
   const total = view.items.length;
@@ -198,9 +199,9 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
     <div className="runner-page">
       <div className="dock">
         <div className="dock-title">
-          <div className="dock-eyebrow">{view.version.title}</div>
+          <div className="dock-eyebrow">{dict.version(view.version.number)}</div>
           <h1>
-            {kk.test.item} {item.position} {kk.test.of} {total}
+            {dict.test.item} {item.position} {dict.test.of} {total}
           </h1>
         </div>
         <div className="dock-stats">
@@ -222,13 +223,13 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
             )}
           </svg>
           <span>
-            {kk.test.answeredLabel}: <b>{answeredCount} / {total}</b>
+            {dict.test.answeredLabel}: <b>{answeredCount} / {total}</b>
           </span>
           <button
             type="button"
             className={`timer-chip mono ${low ? "low" : ""}`}
             aria-pressed={timerShown}
-            aria-label={`${kk.test.timeLeft}. ${kk.test.showTimer}`}
+            aria-label={`${dict.test.timeLeft}. ${dict.test.showTimer}`}
             onClick={() => setTimerShown(!timerShown)}
             data-testid="timer"
           >
@@ -237,13 +238,13 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
         </div>
         <div className="dock-actions">
           <button type="button" className="btn btn-small" onClick={() => setConfirming(true)}>
-            {kk.test.finish}
+            {dict.test.finish}
           </button>
         </div>
         <span role="status" aria-live="polite" className={`save-status ${saveState === "offline" ? "offline" : ""}`}>
-          {saveState === "saving" && kk.test.saving}
-          {saveState === "saved" && kk.test.saved}
-          {saveState === "offline" && kk.test.offline}
+          {saveState === "saving" && dict.test.saving}
+          {saveState === "saved" && dict.test.saved}
+          {saveState === "offline" && dict.test.offline}
         </span>
       </div>
 
@@ -251,9 +252,9 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
         <div className="runner-column">
           <section className="card runner-item">
             <div className="item-badges" data-testid="item-badges">
-              <span className="badge">{kk.results.types[item.type]}</span>
+              <span className="badge">{dict.results.types[item.type]}</span>
               <span className="badge">
-                {item.maxPoints} {kk.test.points}
+                {item.maxPoints} {dict.test.points(item.maxPoints)}
               </span>
             </div>
             <ItemBody body={item.body} />
@@ -271,10 +272,10 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
 
           <div className="row runner-nav">
             <button className="btn btn-secondary" disabled={current === 0} onClick={() => setCurrent(current - 1)}>
-              {kk.test.prev}
+              {dict.test.prev}
             </button>
             <button className="btn" disabled={current === total - 1} onClick={() => setCurrent(current + 1)}>
-              {kk.test.next}
+              {dict.test.next}
             </button>
             <button
               className={`btn btn-secondary ${flags[item.id] ? "is-on" : ""}`}
@@ -285,14 +286,14 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
                 queue({ itemId: item.id, flagged: next });
               }}
             >
-              {flags[item.id] ? kk.test.unflag : kk.test.flag}
+              {flags[item.id] ? dict.test.unflag : dict.test.flag}
             </button>
           </div>
         </div>
 
         <aside className="card navigator">
-          <h2>{kk.test.items}</h2>
-          <nav className="nav-grid" aria-label={kk.test.navLabel}>
+          <h2>{dict.test.items}</h2>
+          <nav className="nav-grid" aria-label={dict.test.navLabel}>
             {view.items.map((i, idx) => (
               <button
                 key={i.id}
@@ -313,15 +314,15 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
           <ul className="legend">
             <li>
               <i className="answered" />
-              {kk.test.legendAnswered}
+              {dict.test.legendAnswered}
             </li>
             <li>
               <i className="flagged" />
-              {kk.test.legendFlagged}
+              {dict.test.legendFlagged}
             </li>
             <li>
               <i className="current" />
-              {kk.test.legendCurrent}
+              {dict.test.legendCurrent}
             </li>
           </ul>
         </aside>
@@ -337,23 +338,23 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
           onKeyDown={(e) => e.key === "Escape" && setConfirming(false)}
         >
           <div className="modal">
-            <h2 id="finish-title">{kk.test.finishTitle}</h2>
+            <h2 id="finish-title">{dict.test.finishTitle}</h2>
             <p className="muted">
-              {kk.test.answeredLabel}: {answeredCount} / {total}. {kk.test.finishText}
+              {dict.test.answeredLabel}: {answeredCount} / {total}. {dict.test.finishText}
             </p>
             {total - answeredCount > 0 && (
               <p className="modal-warn">
-                {kk.test.unanswered}: {total - answeredCount}
+                {dict.test.unanswered}: {total - answeredCount}
               </p>
             )}
             {flaggedCount > 0 && (
               <p className="modal-warn">
-                {kk.test.flaggedCount}: {flaggedCount}
+                {dict.test.flaggedCount}: {flaggedCount}
               </p>
             )}
             <div className="modal-actions">
               <button type="button" className="btn btn-secondary" autoFocus onClick={() => setConfirming(false)}>
-                {kk.test.stay}
+                {dict.test.stay}
               </button>
               <button
                 type="button"
@@ -363,7 +364,7 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
                   finish();
                 }}
               >
-                {kk.test.confirm}
+                {dict.test.confirm}
               </button>
             </div>
           </div>

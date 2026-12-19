@@ -4,7 +4,8 @@ import { ResendVerificationForm } from "@/components/forms/ResendVerificationFor
 import { INTRO_COOKIE } from "@/components/intro/cookie";
 import { Intro } from "@/components/intro/Intro";
 import { GuestLanding } from "@/components/landing/GuestLanding";
-import { kk } from "@/i18n/kk";
+import { formatDate, formatMoney } from "@/i18n/format";
+import { getDict, getLocale } from "@/i18n/server";
 import { getCurrentUser } from "@/modules/auth/session";
 import { PLANS } from "@/modules/billing/access";
 import { getAccessContext } from "@/modules/billing/service";
@@ -13,12 +14,6 @@ import { studentClasses } from "@/modules/classes/service";
 import { getDashboard } from "@/modules/dashboard/service";
 
 export const dynamic = "force-dynamic";
-
-const h = kk.home;
-
-const kzt = (n: number) => `${n.toLocaleString("ru-RU")} ₸`;
-
-const fmt = (d: Date) => d.toLocaleDateString("ru-RU", { timeZone: "Asia/Almaty" });
 
 function Icon({ path }: { path: string }) {
   return (
@@ -29,13 +24,17 @@ function Icon({ path }: { path: string }) {
 }
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ passwordReset?: string }> }) {
+  const dict = await getDict();
+  const locale = await getLocale();
+  const h = dict.home;
+  const fmt = (d: Date) => formatDate(d, locale);
   const { passwordReset } = await searchParams;
   const user = await getCurrentUser();
   const ctx = await getAccessContext(user);
   const [versions, classes, dash] = await Promise.all([
     listPublishedVersions(ctx),
     user?.role === "student" ? studentClasses(user.id) : Promise.resolve([]),
-    user ? getDashboard(user) : Promise.resolve(null),
+    user ? getDashboard(user, locale) : Promise.resolve(null),
   ]);
   const assignments = classes.flatMap((c) =>
     c.assignments.filter((a) => a.version.status === "published").map((a) => ({ ...a, className: c.name })),
@@ -56,13 +55,13 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       </section>
       )}
 
-      {passwordReset && <div className="success">{kk.auth.passwordResetDone}</div>}
+      {passwordReset && <div className="success">{dict.auth.passwordResetDone}</div>}
       {user && !user.emailVerifiedAt && <ResendVerificationForm />}
 
       {dash?.open.map((a) => (
         <Link key={a.attemptId} href={`/test/${a.attemptId}`} className="continue-banner" data-testid="continue-banner">
           <span>
-            {a.title} · {h.started} {fmt(a.startedAt)} · {a.answered} {h.answered}
+            {dict.version(a.versionNumber)} · {h.started} {fmt(a.startedAt)} · {a.answered} {h.answered(a.answered)}
           </span>
           <strong>{h.continueAttempt}</strong>
         </Link>
@@ -75,8 +74,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             itemsPerVersion: versions[0]?.itemCount ?? 40,
             maxScore: versions[0]?.maxScore ?? 50,
             minutes: versions[0]?.timeLimitMin ?? 240,
-            monthly: kzt(PLANS.monthly.priceKzt),
-            untilUnt: kzt(PLANS.until_unt.priceKzt),
+            monthly: formatMoney(PLANS.monthly.priceKzt, locale),
+            untilUnt: formatMoney(PLANS.until_unt.priceKzt, locale),
           }}
         />
       )}
@@ -147,7 +146,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               <div className="tile">
                 <span className="tile-label">{h.streak}</span>
                 <span className="tile-value" data-testid="streak">
-                  {dash.stats.streak} <small>{h.days}</small>
+                  {dash.stats.streak} <small>{h.days(dash.stats.streak)}</small>
                 </span>
               </div>
             </div>
@@ -182,7 +181,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                       <span className="small mono">{tp.percent}%</span>
                     </div>
                     <p className="muted small" style={{ margin: 0 }}>
-                      {tp.points}/{tp.max} · {tp.answered} {h.answered}
+                      {tp.points}/{tp.max} · {tp.answered} {h.answered(tp.answered)}
                     </p>
                     <Link className="btn btn-small btn-secondary" href={`/practice/${tp.topic}`}>
                       {h.train}
@@ -206,7 +205,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               dash.recent.map((r) => (
                 <div key={r.attemptId} className="recent-row">
                   <div>
-                    <strong>{r.versionTitle}</strong>
+                    <strong>{dict.version(r.versionNumber)}</strong>
                     <div className="muted small">{fmt(r.submittedAt)}</div>
                   </div>
                   <span className="recent-score">{r.percent}%</span>
@@ -222,15 +221,15 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
       {assignments.length > 0 && (
         <section className="section">
-          <h2 className="section-title">{kk.join.assigned}</h2>
+          <h2 className="section-title">{dict.join.assigned}</h2>
           <ul className="log">
             {assignments.map((a) => (
               <li key={a.id}>
-                <Link href={`/start?v=${a.version.number}`}>{a.version.title}</Link> · {a.className}
+                <Link href={`/start?v=${a.version.number}`}>{dict.version(a.version.number)}</Link> · {a.className}
                 {a.dueAt && (
                   <span className="muted small">
                     {" "}
-                    · {kk.teacher.dueAt}: {fmt(a.dueAt)}
+                    · {dict.teacher.dueAt}: {fmt(a.dueAt)}
                   </span>
                 )}
               </li>

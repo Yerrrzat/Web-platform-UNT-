@@ -1,19 +1,15 @@
 "use client";
 
 import { useActionState } from "react";
-import { kk } from "@/i18n/kk";
+import { useDict } from "@/i18n/client";
 import { joinClassAction, type ClassFormState } from "@/modules/classes/actions";
-
-const messages: Record<string, string> = {
-  bad_code: kk.join.badCode,
-  not_found: kk.join.notFound,
-  teacher_cannot_join: kk.join.teacher,
-};
 
 /** A student enters the 6-character code from the teacher. */
 export function JoinClassForm({ initialCode = "" }: { initialCode?: string }) {
+  const dict = useDict();
   const [state, action, pending] = useActionState<ClassFormState, FormData>(joinClassAction, {});
-  const t = kk.join;
+  const t = dict.join;
+  const messages: Record<string, string> = { bad_code: t.badCode, not_found: t.notFound, teacher_cannot_join: t.teacher };
   return (
     <form action={action} className="inline-form">
       <div className="field">

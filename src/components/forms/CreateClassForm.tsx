@@ -1,12 +1,13 @@
 "use client";
 
 import { useActionState } from "react";
-import { kk } from "@/i18n/kk";
+import { useDict } from "@/i18n/client";
 import { createClassAction, type ClassFormState } from "@/modules/classes/actions";
 
 export function CreateClassForm() {
+  const dict = useDict();
   const [state, action, pending] = useActionState<ClassFormState, FormData>(createClassAction, {});
-  const t = kk.teacher;
+  const t = dict.teacher;
   return (
     <form action={action} className="inline-form">
       <div className="field">

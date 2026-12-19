@@ -1,4 +1,5 @@
-import { kk } from "@/i18n/kk";
+import { formatDate, formatMoney } from "@/i18n/format";
+import { getDict, getLocale } from "@/i18n/server";
 import { requireUser } from "@/modules/auth/session";
 import { isSubscriptionActive, PLANS, type PlanId } from "@/modules/billing/access";
 import { cancelAction, checkoutAction } from "@/modules/billing/actions";
@@ -7,17 +8,14 @@ import { trackEvent } from "@/modules/events/track";
 
 export const dynamic = "force-dynamic";
 
-const t = kk.account;
-
-function kzt(n: number) {
-  return `${n.toLocaleString("ru-RU")} ₸`;
-}
-
 export default async function SubscriptionPage({
   searchParams,
 }: {
   searchParams: Promise<{ from?: string }>;
 }) {
+  const dict = await getDict();
+  const locale = await getLocale();
+  const t = dict.account;
   const user = await requireUser("/account/subscription");
   const { from } = await searchParams;
   if (from === "paywall") await trackEvent("paywall_view", user.id);
@@ -33,8 +31,8 @@ export default async function SubscriptionPage({
         {from === "paywall" && <div className="notice">{t.paywallNote}</div>}
         {active && sub ? (
           <div className="success" data-testid="sub-status">
-            {sub.status === "cancelled" ? t.subCancelled : t.subActive}: {PLANS[sub.plan as PlanId].titleKk} ·{" "}
-            {sub.paidUntil.toLocaleDateString("ru-RU")} {t.paidUntil}
+            {sub.status === "cancelled" ? t.subCancelled : t.subActive}: {dict.plans[sub.plan as PlanId].title} ·{" "}
+            {t.paidUntil(formatDate(sub.paidUntil, locale))}
           </div>
         ) : (
           <p className="muted" data-testid="sub-status">{t.subNone}</p>
@@ -51,9 +49,9 @@ export default async function SubscriptionPage({
         <div className="grid">
           {(Object.keys(PLANS) as PlanId[]).map((id) => (
             <form key={id} action={checkoutAction} className={`card price-card ${id === "until_unt" ? "featured" : ""}`}>
-              <strong>{PLANS[id].titleKk}</strong>
-              <div className="price">{kzt(PLANS[id].priceKzt)}</div>
-              <p className="muted">{PLANS[id].noteKk}</p>
+              <strong>{dict.plans[id].title}</strong>
+              <div className="price">{formatMoney(PLANS[id].priceKzt, locale)}</div>
+              <p className="muted">{dict.plans[id].note}</p>
               <input type="hidden" name="plan" value={id} />
               <button className="btn" disabled={!open}>{t.payTest}</button>
             </form>
@@ -67,26 +65,28 @@ export default async function SubscriptionPage({
         {payments.length === 0 ? (
           <p className="muted">{t.noPayments}</p>
         ) : (
-          <table className="list">
-            <thead>
-              <tr>
-                <th>{t.date}</th>
-                <th>{t.plan}</th>
-                <th>{t.amount}</th>
-                <th>{t.status}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {payments.map((p) => (
-                <tr key={p.id}>
-                  <td>{p.createdAt.toLocaleDateString("ru-RU")}</td>
-                  <td>{PLANS[p.subscription.plan as PlanId].titleKk}</td>
-                  <td>{kzt(p.amountKzt)}</td>
-                  <td>{p.status === "succeeded" ? "✓" : p.status}</td>
+          <div className="table-wrap">
+            <table className="list">
+              <thead>
+                <tr>
+                  <th>{t.date}</th>
+                  <th>{t.plan}</th>
+                  <th>{t.amount}</th>
+                  <th>{t.status}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {payments.map((p) => (
+                  <tr key={p.id}>
+                    <td>{formatDate(p.createdAt, locale)}</td>
+                    <td>{dict.plans[p.subscription.plan as PlanId].title}</td>
+                    <td>{formatMoney(p.amountKzt, locale)}</td>
+                    <td>{p.status === "succeeded" ? "✓" : p.status}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </>

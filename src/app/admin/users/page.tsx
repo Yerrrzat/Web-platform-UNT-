@@ -1,13 +1,13 @@
-import { kk } from "@/i18n/kk";
+import { getDict } from "@/i18n/server";
 import { prisma } from "@/lib/db";
 import { setRoleAction } from "@/modules/content/actions";
 
 export const dynamic = "force-dynamic";
 
-const t = kk.admin;
-
 /** Teacher role management. */
 export default async function AdminUsersPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const dict = await getDict();
+  const t = dict.admin;
   const { q = "" } = await searchParams;
   const query = q.trim().toLowerCase();
   const users = await prisma.user.findMany({
@@ -35,7 +35,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
             <thead>
               <tr>
                 <th>Email</th>
-                <th>{kk.auth.name}</th>
+                <th>{dict.auth.name}</th>
                 <th>{t.role}</th>
                 <th>{t.actions}</th>
               </tr>

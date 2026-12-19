@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { kk } from "@/i18n/kk";
+import { ru } from "@/i18n/ru";
 import { hashPassword, verifyPassword } from "@/modules/auth/password";
 import { createSessionToken, secureCookies, verifySessionToken } from "@/modules/auth/token";
 import {
@@ -82,7 +84,7 @@ describe("registration rules (FR-01)", () => {
   ])("rejects %s", (_name, change, field) => {
     const r = registerSchema.safeParse({ ...valid, ...change });
     expect(r.success).toBe(false);
-    expect(toFieldErrors(r.error!)).toHaveProperty(field);
+    expect(toFieldErrors(r.error!, kk.validation)).toHaveProperty(field);
   });
 });
 
@@ -92,15 +94,26 @@ describe("login, profile and password change rules", () => {
     expect(loginSchema.safeParse({ email: "a@b.kz", password: "" }).success).toBe(false);
   });
 
-  it("profile accepts only kk or ru as language", () => {
+  it("messages are in the language of the page", () => {
+    const r = loginSchema.safeParse({ email: "not-an-email", password: "" });
+    expect(toFieldErrors(r.error!, ru.validation)).toEqual({ email: "Неверный email", password: "Введите пароль" });
+  });
+
+  it("a zod message without a translation becomes a general one", () => {
+    const r = loginSchema.safeParse({ email: "a@b.kz" });
+    expect(toFieldErrors(r.error!, ru.validation)).toEqual({ password: ru.validation.other });
+  });
+
+  it("profile accepts only kk, ru or en as language", () => {
     expect(profileSchema.safeParse({ displayName: "Ерлан", grade: "", locale: "ru" }).success).toBe(true);
-    expect(profileSchema.safeParse({ displayName: "Ерлан", grade: "", locale: "en" }).success).toBe(false);
+    expect(profileSchema.safeParse({ displayName: "Ерлан", grade: "", locale: "en" }).success).toBe(true);
+    expect(profileSchema.safeParse({ displayName: "Ерлан", grade: "", locale: "de" }).success).toBe(false);
   });
 
   it("new passwords must match", () => {
     const r = changePasswordSchema.safeParse({ current: "Old12345", next: "New12345", repeat: "New12346" });
     expect(r.success).toBe(false);
-    expect(toFieldErrors(r.error!)).toHaveProperty("repeat");
+    expect(toFieldErrors(r.error!, kk.validation)).toHaveProperty("repeat");
   });
 });
 

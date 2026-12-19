@@ -1,10 +1,11 @@
 import { PasswordForm } from "@/components/forms/PasswordForm";
-import { kk } from "@/i18n/kk";
+import { getDict } from "@/i18n/server";
 
-export default function SecurityPage() {
+export default async function SecurityPage() {
+  const dict = await getDict();
   return (
     <section className="card">
-      <h2 style={{ marginTop: 0 }}>{kk.account.security}</h2>
+      <h2 style={{ marginTop: 0 }}>{dict.account.security}</h2>
       <PasswordForm />
     </section>
   );

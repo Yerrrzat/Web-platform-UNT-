@@ -1,21 +1,16 @@
 import Link from "next/link";
 import { LineChart } from "@/components/LineChart";
 import { StatCard } from "@/components/StatCard";
-import { kk } from "@/i18n/kk";
+import { getDict } from "@/i18n/server";
 import { parsePeriod, periodParam, type Period } from "@/modules/analytics/metrics";
 import { getDashboard, getStudentTable } from "@/modules/analytics/queries";
 import { requireAdmin } from "@/modules/auth/session";
 
 export const dynamic = "force-dynamic";
 
-const t = kk.analytics;
 const PERIODS: Period[] = [7, 30, null];
 /** Rows shown on the page; the CSV has all of them. */
 const TABLE_LIMIT = 30;
-
-function percent(v: number | null) {
-  return v === null ? t.noData : `${v}%`;
-}
 
 function signed(v: number) {
   return `${v > 0 ? "+" : ""}${v}`;
@@ -31,6 +26,9 @@ export default async function AnalyticsPage({
 }: {
   searchParams: Promise<{ days?: string }>;
 }) {
+  const dict = await getDict();
+  const t = dict.analytics;
+  const percent = (v: number | null) => (v === null ? t.noData : `${v}%`);
   await requireAdmin("/admin/analytics"); // also checked in the admin layout
   const { days: raw } = await searchParams;
   const period = parsePeriod(raw);
@@ -51,7 +49,7 @@ export default async function AnalyticsPage({
               href={`?days=${periodParam(p)}`}
               aria-current={p === period ? "page" : undefined}
             >
-              {p === null ? t.allTime : `${p} ${t.days}`}
+              {p === null ? t.allTime : `${p} ${t.days(p)}`}
             </Link>
           ))}
         </div>
@@ -66,7 +64,7 @@ export default async function AnalyticsPage({
         <StatCard
           title={t.growth}
           value={d.growth.average === null ? t.noData : `${signed(d.growth.average)} ${t.pp}`}
-          hint={`${t.growthHint} · ${d.growth.students} ${t.basedOn}`}
+          hint={`${t.growthHint} · ${d.growth.students} ${t.basedOn(d.growth.students)}`}
           target={`${t.target}: +10 ${t.pp}`}
         />
         <StatCard title={t.conversion} value={percent(d.conversion)} hint={t.conversionHint} target={`${t.target}: 3%`} />

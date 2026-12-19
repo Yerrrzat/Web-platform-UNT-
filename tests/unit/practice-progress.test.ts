@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { canOpen, canPractice, NO_ACCESS } from "@/modules/billing/access";
 import { newJoinCode, normalizeJoinCode, validClassName } from "@/modules/classes/rules";
-import { mistakeItemIds, pickNextItem, topicStats } from "@/modules/practice/rules";
+import { mistakeItemIds, pickNextItem, topicProgress, topicStats } from "@/modules/practice/rules";
 import { forecastScore, recommendations, weakTopics } from "@/modules/progress/forecast";
 
 const day = (n: number) => new Date(Date.UTC(2026, 11, n));
@@ -38,6 +38,21 @@ describe("practice item choice", () => {
     ]);
     expect(stats.find((s) => s.topic === "SQL")).toMatchObject({ answered: 2, percent: 50 });
     expect(stats.find((s) => s.topic === "LOG")).toMatchObject({ percent: 100 });
+  });
+});
+
+describe("progress in a topic", () => {
+  const a = (itemId: string, points: number, n: number, topic: string | null = "SQL", maxPoints = 1) => ({ itemId, points, maxPoints, at: day(n), topic });
+
+  it("counts different items, so solving one item again does not move the bar", () => {
+    expect(topicProgress([a("a", 1, 1), a("a", 1, 2), a("a", 1, 3)]).get("SQL")).toEqual({ solved: 1, mistakes: 0 });
+  });
+
+  it("looks at the latest answer, and a partly correct one is a mistake", () => {
+    const p = topicProgress([a("a", 0, 1), a("a", 1, 2), a("b", 1, 1), a("b", 0, 2), a("c", 1, 1, "SQL", 2), a("d", 1, 1, "LOG"), a("e", 1, 1, null)]);
+    expect(p.get("SQL")).toEqual({ solved: 1, mistakes: 2 });
+    expect(p.get("LOG")).toEqual({ solved: 1, mistakes: 0 });
+    expect(p.size).toBe(2);
   });
 });
 

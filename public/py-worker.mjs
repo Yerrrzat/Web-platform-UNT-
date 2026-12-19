@@ -3,14 +3,30 @@
 import { loadPyodide } from "/pyodide/pyodide.mjs";
 
 const MAX_CHARS = 20000;
+
+// Pyodide waits forever if one of its files does not download, so the page is told about it here
+let loading = true;
+const download = self.fetch.bind(self);
+self.fetch = async (...args) => {
+  try {
+    const res = await download(...args);
+    if (loading && !res.ok) throw new Error(`${res.status} ${res.url}`);
+    return res;
+  } catch (e) {
+    if (loading) self.postMessage({ type: "load-error", message: String(e) });
+    throw e;
+  }
+};
+
 const ready = loadPyodide({ indexURL: "/pyodide/" }).then((py) => {
+  loading = false;
   self.postMessage({ type: "ready" });
   return py;
 });
 ready.catch((e) => self.postMessage({ type: "load-error", message: String(e) }));
 
 self.onmessage = async ({ data }) => {
-  const { id, code, stdin } = data;
+  const { id, code, stdin, cut } = data;
   let py;
   try {
     py = await ready;
@@ -21,7 +37,7 @@ self.onmessage = async ({ data }) => {
   const send = (kind, text) => {
     if (size > MAX_CHARS) return;
     size += text.length;
-    self.postMessage({ type: "out", id, kind, text: size > MAX_CHARS ? text.slice(0, 200) + "\n… (шығыс тым ұзын, қысқартылды)" : text });
+    self.postMessage({ type: "out", id, kind, text: size > MAX_CHARS ? text.slice(0, 200) + `\n… ${cut}` : text });
   };
   const lines = String(stdin ?? "").split("\n");
   if (lines.length && lines[lines.length - 1] === "") lines.pop();

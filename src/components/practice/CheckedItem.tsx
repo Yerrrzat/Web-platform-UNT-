@@ -2,7 +2,7 @@
 
 import { AnswerInput } from "@/components/AnswerInput";
 import { ItemBody, type ItemBodyData, type OptionData } from "@/components/ItemBody";
-import { kk } from "@/i18n/kk";
+import { useDict } from "@/i18n/client";
 import type { CheckResult } from "@/modules/practice/service";
 import { ReportButton } from "./ReportButton";
 
@@ -24,7 +24,8 @@ export function CheckedItem({
   result: CheckResult | null;
   canReport: boolean;
 }) {
-  const t = kk.practice;
+  const dict = useDict();
+  const t = dict.practice;
   return (
     <>
       <ItemBody body={item.body as ItemBodyData} />
@@ -32,13 +33,13 @@ export function CheckedItem({
       {result && (
         <div className={`result-item ${result.status}`} data-testid="check-result" style={{ marginTop: 14 }}>
           <span className={`status ${result.status}`}>
-            {t[result.status]} · {result.points}/{result.maxPoints} {t.points}
+            {t[result.status]} · {result.points}/{result.maxPoints} {t.points(result.maxPoints)}
           </span>
           <div className="answer-grid" style={{ marginTop: 10 }}>
             <span className="muted">{t.correctAnswer}</span>
-            <strong>{result.correctText}</strong>
+            <strong lang="kk">{result.correctText}</strong>
             <span className="muted">{t.explanation}</span>
-            <span>{result.explanation}</span>
+            <span lang="kk">{result.explanation}</span>
           </div>
           {canReport && (
             <div style={{ marginTop: 8 }}>

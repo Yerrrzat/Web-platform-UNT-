@@ -1,8 +1,9 @@
+import { kk, type Dictionary } from "../../i18n/kk";
 import { TOPIC_CODES } from "./topics";
 
 /**
  * Checks one test version file (content/versions/NN.json format) before it is imported (FR-14).
- * Pure function: no database, no file system. Error messages are in Kazakh for the admin page.
+ * Pure function: no database, no file system. Error messages are in the language of the admin page.
  */
 
 export type ItemType = "single" | "context" | "matching" | "multiple";
@@ -66,66 +67,66 @@ export function itemImages(item: { body: unknown; options: unknown }): string[] 
   return out;
 }
 
-function checkItem(raw: unknown, index: number, errors: ValidationError[]) {
+function checkItem(raw: unknown, index: number, errors: ValidationError[], m: Dictionary["importErrors"]) {
   const pos = index + 1;
   const err = (message: string) => errors.push({ item: pos, message });
-  if (!isObject(raw)) return err("тапсырма объект болуы керек");
+  if (!isObject(raw)) return err(m.itemNotObject);
 
-  if (raw.position !== pos) err(`position = ${String(raw.position)}, ал ${pos} болуы керек`);
+  if (raw.position !== pos) err(m.value("position", String(raw.position), String(pos)));
   const type = expectedType(pos);
-  if (raw.type !== type) err(`түрі "${String(raw.type)}", ал "${type}" болуы керек`);
-  if (raw.maxPoints !== expectedMaxPoints(type)) err(`maxPoints = ${String(raw.maxPoints)}, ал ${expectedMaxPoints(type)} болуы керек`);
+  if (raw.type !== type) err(m.value("type", String(raw.type), type));
+  if (raw.maxPoints !== expectedMaxPoints(type)) err(m.value("maxPoints", String(raw.maxPoints), String(expectedMaxPoints(type))));
 
   const body = raw.body;
-  if (!isObject(body) || !isText(body.text)) err("body.text (сұрақтың мәтіні) жоқ");
-  else if (!body.text.trim() && !Array.isArray(body.blocks) && !isObject(body.context)) err("сұрақтың мәтіні бос");
+  if (!isObject(body) || !isText(body.text)) err(m.noText);
+  else if (!body.text.trim() && !Array.isArray(body.blocks) && !isObject(body.context)) err(m.emptyText);
 
-  if (!isText(raw.explanation) || !raw.explanation.trim()) err("түсіндірме (explanation) жоқ");
-  if (!isText(raw.topic) || !TOPIC_CODES.includes(raw.topic)) err(`белгісіз тақырып "${String(raw.topic)}" (рұқсат: ${TOPIC_CODES.join(", ")})`);
+  if (!isText(raw.explanation) || !raw.explanation.trim()) err(m.noExplanation);
+  if (!isText(raw.topic) || !TOPIC_CODES.includes(raw.topic)) err(m.badTopic(String(raw.topic), TOPIC_CODES.join(", ")));
 
   // options
   const wantOptions = type === "multiple" ? 6 : 4;
   const ids: string[] = [];
-  if (!Array.isArray(raw.options)) err("options тізімі жоқ");
+  if (!Array.isArray(raw.options)) err(m.noOptions);
   else {
-    if (raw.options.length !== wantOptions) err(`${wantOptions} жауап нұсқасы болуы керек, бар: ${raw.options.length}`);
+    if (raw.options.length !== wantOptions) err(m.optionCount(wantOptions, raw.options.length));
     for (const o of raw.options) {
       if (!isObject(o) || !isText(o.id) || !isText(o.text)) {
-        err("жауап нұсқасында id және text болуы керек");
+        err(m.optionShape);
         continue;
       }
-      if (ids.includes(o.id)) err(`"${o.id}" нұсқасы қайталанады`);
+      if (ids.includes(o.id)) err(m.optionTwice(o.id));
       ids.push(o.id);
       const hasImages = Array.isArray(o.images) && o.images.length > 0;
-      if (!o.text.trim() && !hasImages) err(`${o.id} нұсқасы бос`);
+      if (!o.text.trim() && !hasImages) err(m.optionEmpty(o.id));
     }
   }
 
   // answer key
   const key = isObject(raw.answerKey) ? raw.answerKey.correct : undefined;
-  if (key === undefined) return err("answerKey.correct (дұрыс жауап) жоқ");
+  if (key === undefined) return err(m.noKey);
   if (type === "single" || type === "context") {
-    if (!isText(key) || !ids.includes(key)) err(`дұрыс жауап "${String(key)}" нұсқалардың ішінде жоқ`);
+    if (!isText(key) || !ids.includes(key)) err(m.keyUnknown(String(key)));
   } else if (type === "multiple") {
-    if (!Array.isArray(key) || key.length === 0) err("көп жауапты тапсырмада дұрыс жауаптар тізім болуы керек");
+    if (!Array.isArray(key) || key.length === 0) err(m.keyList);
     else {
-      for (const k of key) if (!isText(k) || !ids.includes(k)) err(`дұрыс жауап "${String(k)}" нұсқалардың ішінде жоқ`);
-      if (new Set(key).size !== key.length) err("дұрыс жауаптар қайталанады");
+      for (const k of key) if (!isText(k) || !ids.includes(k)) err(m.keyUnknown(String(k)));
+      if (new Set(key).size !== key.length) err(m.keyTwice);
     }
   } else {
     const left = isObject(body) && Array.isArray(body.left) ? body.left : [];
     const leftIds = left.filter(isObject).map((l) => String(l.id));
-    if (leftIds.length < 2) err("сәйкестендіруде body.left (сол жақ) кемінде 2 элемент болуы керек");
-    if (!isObject(key)) err("сәйкестендірудің дұрыс жауабы {\"1\": \"A\"} түрінде болуы керек");
+    if (leftIds.length < 2) err(m.leftCount);
+    if (!isObject(key)) err(m.keyPairs);
     else {
       const keyIds = Object.keys(key).sort();
-      if (keyIds.join() !== [...leftIds].sort().join()) err(`дұрыс жауаптың кілттері (${keyIds.join(", ")}) сол жақпен (${leftIds.join(", ")}) сәйкес емес`);
-      for (const v of Object.values(key)) if (!isText(v) || !ids.includes(v)) err(`дұрыс жауап "${String(v)}" нұсқалардың ішінде жоқ`);
+      if (keyIds.join() !== [...leftIds].sort().join()) err(m.keyMismatch(keyIds.join(", "), leftIds.join(", ")));
+      for (const v of Object.values(key)) if (!isText(v) || !ids.includes(v)) err(m.keyUnknown(String(v)));
     }
   }
 
   for (const src of itemImages(raw as { body: unknown; options: unknown })) {
-    if (!IMAGE_NAME_RE.test(src)) err(`сурет атауы дұрыс емес: ${src}`);
+    if (!IMAGE_NAME_RE.test(src)) err(m.imageName(src));
   }
 }
 
@@ -133,24 +134,24 @@ function checkItem(raw: unknown, index: number, errors: ValidationError[]) {
  * Validates a parsed JSON file. `availableImages` = images that exist (already on the server or uploaded now);
  * pass null to skip the image check.
  */
-export function validateVersion(data: unknown, availableImages: ReadonlySet<string> | null = null): ValidationResult {
+export function validateVersion(data: unknown, availableImages: ReadonlySet<string> | null = null, m: Dictionary["importErrors"] = kk.importErrors): ValidationResult {
   const errors: ValidationError[] = [];
-  if (!isObject(data)) return { ok: false, errors: [{ item: null, message: "Файл JSON объект болуы керек" }] };
+  if (!isObject(data)) return { ok: false, errors: [{ item: null, message: m.notObject }] };
   if (!Number.isInteger(data.number) || (data.number as number) < 1 || (data.number as number) > 999) {
-    errors.push({ item: null, message: "number — нұсқа нөмірі (1–999) болуы керек" });
+    errors.push({ item: null, message: m.number });
   }
   if (!Array.isArray(data.items)) {
-    errors.push({ item: null, message: "items тізімі жоқ" });
+    errors.push({ item: null, message: m.noItems });
     return { ok: false, errors };
   }
   if (data.items.length !== ITEM_COUNT) {
-    errors.push({ item: null, message: `${ITEM_COUNT} тапсырма болуы керек, бар: ${data.items.length}` });
+    errors.push({ item: null, message: m.itemCount(ITEM_COUNT, data.items.length) });
   }
-  data.items.forEach((item, i) => checkItem(item, i, errors));
+  data.items.forEach((item, i) => checkItem(item, i, errors, m));
 
   const total = data.items.reduce((s: number, i) => s + (isObject(i) && typeof i.maxPoints === "number" ? i.maxPoints : 0), 0);
   if (data.items.length === ITEM_COUNT && total !== MAX_SCORE) {
-    errors.push({ item: null, message: `Ең көп балл ${MAX_SCORE} болуы керек, бар: ${total}` });
+    errors.push({ item: null, message: m.maxScore(MAX_SCORE, total) });
   }
 
   const images = [...new Set(data.items.flatMap((i) => (isObject(i) ? itemImages(i as { body: unknown; options: unknown }) : [])))];
@@ -158,7 +159,7 @@ export function validateVersion(data: unknown, availableImages: ReadonlySet<stri
     data.items.forEach((item, i) => {
       if (!isObject(item)) return;
       for (const src of itemImages(item as { body: unknown; options: unknown })) {
-        if (IMAGE_NAME_RE.test(src) && !availableImages.has(src)) errors.push({ item: i + 1, message: `сурет жүктелмеген: ${src}` });
+        if (IMAGE_NAME_RE.test(src) && !availableImages.has(src)) errors.push({ item: i + 1, message: m.imageMissing(src) });
       }
     });
   }

@@ -1,10 +1,12 @@
-import { kk } from "@/i18n/kk";
-import type { TypeScore } from "@/modules/results/results";
+"use client";
 
-const t = kk.results;
+import { useDict } from "@/i18n/client";
+import type { TypeScore } from "@/modules/results/results";
 
 /** Points per UNT item type: single, context, matching, multiple (Results mock-up). */
 export function TypeBreakdown({ types }: { types: TypeScore[] }) {
+  const dict = useDict();
+  const t = dict.results;
   return (
     <ul className="topic-list" data-testid="type-breakdown">
       {types.map((r) => (
@@ -17,7 +19,7 @@ export function TypeBreakdown({ types }: { types: TypeScore[] }) {
               </span>
             </span>
             <strong className="nowrap">
-              {r.earned} / {r.max} <span className="muted">{t.points}</span>
+              {r.earned} / {r.max} <span className="muted">{t.points(r.max)}</span>
             </strong>
           </div>
           <div className="bar" role="progressbar" aria-label={t.types[r.type]} aria-valuenow={r.percent} aria-valuemin={0} aria-valuemax={100}>

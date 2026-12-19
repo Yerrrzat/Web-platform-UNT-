@@ -1,3 +1,7 @@
+"use client";
+
+import { useDict } from "@/i18n/client";
+
 /** Labelled input with an error message under it. */
 export function Field({
   label,
@@ -34,11 +38,12 @@ export function Field({
 }
 
 export function GradeSelect({ error, defaultValue }: { error?: string; defaultValue?: string }) {
+  const t = useDict().auth;
   return (
     <div className="field">
-      <label htmlFor="grade">Сынып</label>
+      <label htmlFor="grade">{t.grade}</label>
       <select id="grade" name="grade" defaultValue={defaultValue ?? ""}>
-        <option value="">— көрсетпеу —</option>
+        <option value="">{t.gradeNone}</option>
         <option value="9">9</option>
         <option value="10">10</option>
         <option value="11">11</option>

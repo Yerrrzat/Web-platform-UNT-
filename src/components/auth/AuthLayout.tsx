@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { CircuitTree } from "@/components/landing/CircuitTree";
-import { kk } from "@/i18n/kk";
-
-const t = kk.auth;
+import { getDict } from "@/i18n/server";
 
 /** Login and registration after the Login mock-up: blue side panel, tabs and the form card. */
-export function AuthLayout({ mode, next, children }: { mode: "login" | "register"; next?: string; children: React.ReactNode }) {
+export async function AuthLayout({ mode, next, children }: { mode: "login" | "register"; next?: string; children: React.ReactNode }) {
+  const dict = await getDict();
+  const t = dict.auth;
   const query = next ? `?next=${encodeURIComponent(next)}` : "";
   const side = t.side[mode];
   const tabs = [
-    { mode: "login", href: `/login${query}`, label: kk.nav.login },
-    { mode: "register", href: `/register${query}`, label: kk.nav.register },
+    { mode: "login", href: `/login${query}`, label: dict.nav.login },
+    { mode: "register", href: `/register${query}`, label: dict.nav.register },
   ];
   return (
     <div className="auth">
@@ -23,7 +23,7 @@ export function AuthLayout({ mode, next, children }: { mode: "login" | "register
             <p>{side.text}</p>
           </div>
           <div className="auth-tree" aria-hidden="true">
-            <CircuitTree label={kk.home.landing.treeLabel} />
+            <CircuitTree label={dict.home.landing.treeLabel} />
           </div>
           <ul className="auth-points">
             {t.side.points.map((p) => (
@@ -46,11 +46,11 @@ export function AuthLayout({ mode, next, children }: { mode: "login" | "register
           {children}
           <Link href="/demo" className="auth-demo">
             <span>
-              <strong>{kk.demo.homeTitle}</strong>
-              <small>{kk.home.landing.demoText}</small>
+              <strong>{dict.demo.homeTitle}</strong>
+              <small>{dict.home.landing.demoText}</small>
             </span>
             <span className="auth-demo-go">
-              {kk.home.landing.demoLink} <span aria-hidden="true">→</span>
+              {dict.home.landing.demoLink} <span aria-hidden="true">→</span>
             </span>
           </Link>
         </div>

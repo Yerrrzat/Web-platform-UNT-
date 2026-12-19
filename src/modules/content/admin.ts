@@ -1,6 +1,7 @@
 import { readdir, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import type { VersionAccess, VersionStatus } from "@prisma/client";
+import { kk, type Dictionary } from "@/i18n/kk";
 import { prisma } from "@/lib/db";
 import { mediaDir } from "@/lib/media";
 import { trackEvent } from "@/modules/events/track";
@@ -104,24 +105,24 @@ export type ImportResult =
  * Imports a version file with its images. A new version is created as a DRAFT and premium;
  * an existing version (same number) gets the new items but keeps its status and access.
  */
-export async function importUpload(upload: ImportUpload, adminId: string): Promise<ImportResult> {
+export async function importUpload(upload: ImportUpload, adminId: string, m: Dictionary["importErrors"] = kk.importErrors): Promise<ImportResult> {
   let data: unknown;
   try {
     data = JSON.parse(upload.json);
   } catch {
-    return { ok: false, errors: [{ item: null, message: "Файл JSON форматында емес" }] };
+    return { ok: false, errors: [{ item: null, message: m.notJson }] };
   }
 
   const fileErrors: ValidationError[] = [];
   for (const img of upload.images) {
-    if (!IMAGE_NAME_RE.test(img.name)) fileErrors.push({ item: null, message: `Сурет атауы дұрыс емес: ${img.name}` });
-    if (img.data.byteLength > MAX_IMAGE_BYTES) fileErrors.push({ item: null, message: `Сурет 2 МБ-тан үлкен: ${img.name}` });
+    if (!IMAGE_NAME_RE.test(img.name)) fileErrors.push({ item: null, message: m.imageName(img.name) });
+    if (img.data.byteLength > MAX_IMAGE_BYTES) fileErrors.push({ item: null, message: m.imageTooBig(img.name) });
   }
   if (fileErrors.length) return { ok: false, errors: fileErrors };
 
   const available = await existingImages();
   for (const img of upload.images) available.add(img.name);
-  const result = validateVersion(data, available);
+  const result = validateVersion(data, available, m);
   if (!result.ok) return result;
 
   const dir = mediaDir();

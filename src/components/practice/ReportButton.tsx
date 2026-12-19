@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { kk } from "@/i18n/kk";
+import { useDict } from "@/i18n/client";
 import { reportAction } from "@/modules/practice/actions";
 
 /** "There is a mistake in this item" (FR-18). */
 export function ReportButton({ itemId }: { itemId: string }) {
-  const t = kk.report;
+  const dict = useDict();
+  const t = dict.report;
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | string>("idle");

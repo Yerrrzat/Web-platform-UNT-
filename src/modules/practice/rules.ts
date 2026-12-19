@@ -3,20 +3,43 @@
 /** One graded answer of the student: from a submitted test or from practice. */
 export type GradedAnswer = { itemId: string; points: number; maxPoints: number; at: Date };
 
+/** The latest answer to each item. */
+function latestAnswers<T extends GradedAnswer>(answers: T[]): T[] {
+  const latest = new Map<string, T>();
+  for (const a of answers) {
+    const prev = latest.get(a.itemId);
+    if (!prev || a.at.getTime() >= prev.at.getTime()) latest.set(a.itemId, a);
+  }
+  return [...latest.values()];
+}
+
 /**
  * Items whose LATEST answer was not fully correct. Solving an item correctly in practice
  * removes it from the list; getting it wrong again puts it back.
  */
 export function mistakeItemIds(answers: GradedAnswer[]): string[] {
-  const latest = new Map<string, GradedAnswer>();
-  for (const a of answers) {
-    const prev = latest.get(a.itemId);
-    if (!prev || a.at.getTime() >= prev.at.getTime()) latest.set(a.itemId, a);
-  }
-  return [...latest.values()]
+  return latestAnswers(answers)
     .filter((a) => a.points < a.maxPoints)
     .sort((a, b) => b.at.getTime() - a.at.getTime())
     .map((a) => a.itemId);
+}
+
+export type TopicProgress = { solved: number; mistakes: number };
+
+/**
+ * How many different items of each topic are solved. Like the mistakes list, it looks at the latest answer
+ * to an item, so answering the same item many times does not move the bar.
+ */
+export function topicProgress(answers: (GradedAnswer & { topic: string | null })[]): Map<string, TopicProgress> {
+  const by = new Map<string, TopicProgress>();
+  for (const a of latestAnswers(answers)) {
+    if (!a.topic) continue;
+    const p = by.get(a.topic) ?? { solved: 0, mistakes: 0 };
+    if (a.points < a.maxPoints) p.mistakes += 1;
+    else p.solved += 1;
+    by.set(a.topic, p);
+  }
+  return by;
 }
 
 /**

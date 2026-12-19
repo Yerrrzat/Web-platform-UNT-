@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { kk } from "@/i18n/kk";
+import type { Dictionary } from "@/i18n";
+import { useDict } from "@/i18n/client";
+import { LanguageSwitch } from "./LanguageSwitch";
 import { ThemeToggle } from "./ThemeToggle";
-
-const n = kk.nav;
 
 /** Stroke icons (24×24), same style as the drill prototype. */
 const ICONS = {
@@ -43,7 +43,7 @@ export type ShellUser = {
 
 type Item = { href: string; label: string; icon: keyof typeof ICONS; match?: string[] };
 
-function groupsFor(user: ShellUser | null): { label?: string; items: Item[] }[] {
+function groupsFor(user: ShellUser | null, n: Dictionary["nav"]): { label?: string; items: Item[] }[] {
   if (!user) {
     return [
       {
@@ -83,6 +83,8 @@ function isActive(path: string, item: Item) {
 
 /** Navigation in a column on the left; on a phone it slides out from the menu button. */
 export function AppShell({ user, children }: { user: ShellUser | null; children: React.ReactNode }) {
+  const dict = useDict();
+  const n = dict.nav;
   const path = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -97,7 +99,7 @@ export function AppShell({ user, children }: { user: ShellUser | null; children:
   }, [open]);
 
   const brand = (
-    <Link href="/" className="brand" aria-label={kk.appName}>
+    <Link href="/" className="brand" aria-label={dict.appName}>
       <span className="brand-mark" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
           <path d="M4 7h4a2.5 2.5 0 1 1 5 0h4v4a2.5 2.5 0 1 1 0 5v4h-4a2.5 2.5 0 1 0-5 0H4v-4a2.5 2.5 0 1 0 0-5z" />
@@ -115,15 +117,16 @@ export function AppShell({ user, children }: { user: ShellUser | null; children:
     <div className={`shell ${open ? "menu-open" : ""}`}>
       <header className="topbar">
         {brand}
-        <button type="button" className="icon-btn" style={{ width: "auto" }} aria-expanded={open} aria-controls="sidebar" onClick={() => setOpen(true)}>
-          <Icon name="menu" /> {n.menu}
+        <LanguageSwitch />
+        <button type="button" className="icon-btn menu-btn" aria-expanded={open} aria-controls="sidebar" onClick={() => setOpen(true)}>
+          <Icon name="menu" /> <span className="menu-word">{n.menu}</span>
         </button>
       </header>
       <button type="button" className="side-backdrop" aria-label={n.closeMenu} tabIndex={-1} onClick={() => setOpen(false)} />
 
       <aside id="sidebar" className="sidebar">
         {brand}
-        {groupsFor(user).map((g, gi) => (
+        {groupsFor(user, n).map((g, gi) => (
           <nav key={gi} className="side-group" aria-label={g.label ?? n.mainNav}>
             {g.label && <span className="side-label">{g.label}</span>}
             {g.items.map((item) => (
@@ -136,6 +139,7 @@ export function AppShell({ user, children }: { user: ShellUser | null; children:
         ))}
 
         <div className="side-bottom">
+          <LanguageSwitch />
           {user ? (
             <>
               <Link href="/account" className="side-user" aria-current={path.startsWith("/account") ? "page" : undefined}>

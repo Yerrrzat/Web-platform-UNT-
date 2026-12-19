@@ -67,5 +67,3 @@ export function questionCode(body: unknown): string | null {
   ].filter((p) => p.trim());
   return parts.length ? parts.join("\n\n") : null;
 }
-
-export const STARTER = "# Мұнда өз идеяңызды тексеріңіз\nprint(2 + 2)\n";

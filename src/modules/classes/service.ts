@@ -1,5 +1,7 @@
 import { Prisma } from "@prisma/client";
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locale";
 import { prisma } from "@/lib/db";
+import { topicName } from "@/modules/content/topics";
 import { topicBreakdown } from "@/modules/results/results";
 import { newJoinCode, normalizeJoinCode } from "./rules";
 
@@ -48,7 +50,7 @@ export async function getTeacherClass(classroomId: string, teacherId: string, is
  * Results table: for each student and each assigned version the best submitted score,
  * plus the class topic breakdown over those attempts.
  */
-export async function classResults(classroom: NonNullable<Awaited<ReturnType<typeof getTeacherClass>>>) {
+export async function classResults(classroom: NonNullable<Awaited<ReturnType<typeof getTeacherClass>>>, locale: Locale = DEFAULT_LOCALE) {
   const userIds = classroom.members.map((m) => m.userId);
   const versionIds = classroom.assignments.map((a) => a.versionId);
   const attempts = userIds.length && versionIds.length
@@ -74,7 +76,7 @@ export async function classResults(classroom: NonNullable<Awaited<ReturnType<typ
       hasAnswer: true,
       points: ans.points ?? 0,
       maxPoints: ans.item.maxPoints,
-      topics: ans.item.topics.map((t) => ({ code: t.topic.code, name: t.topic.nameKk })),
+      topics: ans.item.topics.map((t) => ({ code: t.topic.code, name: topicName(t.topic, locale) })),
     })),
   );
   return {
