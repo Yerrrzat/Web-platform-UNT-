@@ -2,10 +2,11 @@ import { jwtVerify, SignJWT } from "jose";
 
 /**
  * Signed session token stored in an httpOnly cookie (FR-02).
- * HS256 with AUTH_SECRET; contains only the user id and role.
+ * HS256 with AUTH_SECRET; contains the user id, the role and the session version:
+ * a password change raises the version in the database, so older tokens stop working.
  */
 export type UserRole = "student" | "teacher" | "admin";
-export type SessionPayload = { sub: string; role: UserRole };
+export type SessionPayload = { sub: string; role: UserRole; version: number };
 
 const ROLES: readonly string[] = ["student", "teacher", "admin"];
 
@@ -23,7 +24,7 @@ export async function createSessionToken(
   secret: string,
   ttlSeconds = SESSION_TTL_SECONDS,
 ): Promise<string> {
-  return new SignJWT({ role: payload.role })
+  return new SignJWT({ role: payload.role, sv: payload.version })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(payload.sub)
     .setIssuedAt()
@@ -40,7 +41,9 @@ export async function verifySessionToken(
   try {
     const { payload } = await jwtVerify(token, key(secret), { algorithms: ["HS256"] });
     if (!payload.sub || typeof payload.role !== "string" || !ROLES.includes(payload.role)) return null;
-    return { sub: payload.sub, role: payload.role as UserRole };
+    // tokens issued before versions existed count as version 0
+    const version = typeof payload.sv === "number" ? payload.sv : 0;
+    return { sub: payload.sub, role: payload.role as UserRole, version };
   } catch {
     return null;
   }

@@ -11,8 +11,8 @@ function secret() {
   return process.env.AUTH_SECRET ?? "";
 }
 
-export async function setSessionCookie(user: { id: string; role: UserRole }) {
-  const token = await createSessionToken({ sub: user.id, role: user.role }, secret());
+export async function setSessionCookie(user: { id: string; role: UserRole; sessionVersion: number }) {
+  const token = await createSessionToken({ sub: user.id, role: user.role, version: user.sessionVersion }, secret());
   const store = await cookies();
   store.set(SESSION_COOKIE, token, {
     httpOnly: true,
@@ -28,12 +28,18 @@ export async function clearSessionCookie() {
   store.set(SESSION_COOKIE, "", { path: "/", maxAge: 0 });
 }
 
+/** The user of a session token, or null if the token is bad or was issued before the last password change. */
+export async function userFromToken(token: string | undefined) {
+  const payload = await verifySessionToken(token, secret());
+  if (!payload) return null;
+  const user = await prisma.user.findUnique({ where: { id: payload.sub } });
+  return user && user.sessionVersion === payload.version ? user : null;
+}
+
 /** The logged-in user, or null. */
 export async function getCurrentUser() {
   const store = await cookies();
-  const payload = await verifySessionToken(store.get(SESSION_COOKIE)?.value, secret());
-  if (!payload) return null;
-  return prisma.user.findUnique({ where: { id: payload.sub } });
+  return userFromToken(store.get(SESSION_COOKIE)?.value);
 }
 
 /** For pages: sends guests to the login page and brings them back afterwards. */

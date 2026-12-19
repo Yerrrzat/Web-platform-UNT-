@@ -67,12 +67,17 @@ export async function recentVersionChanges(limit = 15) {
     take: limit,
     include: { user: { select: { displayName: true, email: true } } },
   });
+  // events hold only ids (they are exported for analysis), so the email is looked up for the page
+  const ids = events.map((e) => (e.props as { userId?: string }).userId).filter((id): id is string => Boolean(id));
+  const users = await prisma.user.findMany({ where: { id: { in: ids } }, select: { id: true, email: true } });
+  const emailById = new Map(users.map((u) => [u.id, u.email]));
   return events.map((e) => ({
     id: String(e.id),
     at: e.createdAt,
     name: e.name,
     admin: e.user?.displayName ?? e.user?.email ?? "—",
     props: e.props as Record<string, string | number | boolean>,
+    email: emailById.get((e.props as { userId?: string }).userId ?? "") ?? "—",
   }));
 }
 

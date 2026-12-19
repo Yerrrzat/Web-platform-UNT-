@@ -62,13 +62,14 @@ export async function updateProfile(
   });
 }
 
+/** Signs the account out on every device; the caller gives the current device a new cookie. */
 export async function changePassword(userId: string, current: string, next: string) {
   const user = await prisma.user.findUniqueOrThrow({ where: { id: userId } });
   if (!(await verifyPassword(current, user.passwordHash))) {
     throw new AuthError("wrong_password", "Қазіргі құпиясөз қате");
   }
-  await prisma.user.update({
+  return prisma.user.update({
     where: { id: userId },
-    data: { passwordHash: await hashPassword(next) },
+    data: { passwordHash: await hashPassword(next), sessionVersion: { increment: 1 } },
   });
 }

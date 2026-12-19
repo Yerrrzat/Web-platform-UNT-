@@ -118,7 +118,8 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
             pending.current.clear(); // time is over or already submitted
             break;
           }
-          if (!res.ok) throw new Error(String(res.status));
+          // the server will never take this answer, so it must not hold back the others
+          if (!res.ok && res.status !== 400) throw new Error(String(res.status));
           // keep the entry if the student changed the answer while it was being sent
           if (pending.current.get(itemId) === payload) pending.current.delete(itemId);
         } catch {
@@ -159,9 +160,10 @@ export function TestRunner({ attemptId }: { attemptId: string }) {
   const finish = useCallback(async () => {
     if (finishing.current) return;
     finishing.current = true;
-    await flush();
-    const res = await fetch(`/api/attempts/${attemptId}/submit`, { method: "POST" });
-    if (!res.ok) {
+    // submitting before every answer is saved would lose the rest
+    const saved = await flush();
+    const res = saved ? await fetch(`/api/attempts/${attemptId}/submit`, { method: "POST" }).catch(() => null) : null;
+    if (!res?.ok) {
       finishing.current = false;
       setSaveState("offline");
       return;

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { itemsAsOf } from "@/modules/content/revisions";
 import { formatKey, formatResponse, itemStatus, scorePercent, timeSpentSeconds, topicBreakdown, typeBreakdown } from "./results";
 
 type Option = { id: string; text: string };
@@ -34,7 +35,8 @@ export async function getAttemptResult(attemptId: string, userId: string) {
 
   const answerByItem = new Map(attempt.answers.map((a) => [a.itemId, a]));
 
-  const items = attempt.version.items.map((item) => {
+  const asTaken = await itemsAsOf(prisma, attempt.version.items, attempt.startedAt);
+  const items = asTaken.map((item) => {
     const answer = answerByItem.get(item.id);
     const response = (answer?.response ?? null) as Response;
     const options = item.options as Option[];

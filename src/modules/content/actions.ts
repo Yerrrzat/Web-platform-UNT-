@@ -65,6 +65,6 @@ export async function setRoleAction(form: FormData) {
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user || user.role === "admin") throw new Error("Cannot change this user");
   await prisma.user.update({ where: { id: userId }, data: { role } });
-  await trackEvent("admin_version_change", admin.id, { field: "role", userId, email: user.email, from: user.role, to: role });
+  await trackEvent("admin_version_change", admin.id, { field: "role", userId, from: user.role, to: role });
   revalidatePath("/admin/users");
 }
