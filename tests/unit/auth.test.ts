@@ -31,30 +31,30 @@ describe("password hashing (NFR-05)", () => {
 
 describe("session token (FR-02)", () => {
   it("round-trips the user id and role", async () => {
-    const token = await createSessionToken({ sub: "user-1", role: "student" }, SECRET);
-    expect(await verifySessionToken(token, SECRET)).toEqual({ sub: "user-1", role: "student" });
+    const token = await createSessionToken({ sub: "user-1", role: "student", version: 3 }, SECRET);
+    expect(await verifySessionToken(token, SECRET)).toEqual({ sub: "user-1", role: "student", version: 3 });
   });
 
   it("rejects a token signed with another secret (forged)", async () => {
-    const token = await createSessionToken({ sub: "user-1", role: "admin" }, "another-secret-another-secret-123456");
+    const token = await createSessionToken({ sub: "user-1", role: "admin", version: 0 }, "another-secret-another-secret-123456");
     expect(await verifySessionToken(token, SECRET)).toBeNull();
   });
 
   it("rejects an edited token", async () => {
-    const token = await createSessionToken({ sub: "user-1", role: "student" }, SECRET);
+    const token = await createSessionToken({ sub: "user-1", role: "student", version: 3 }, SECRET);
     const [h, , s] = token.split(".");
     const fakeBody = Buffer.from(JSON.stringify({ sub: "user-1", role: "admin" })).toString("base64url");
     expect(await verifySessionToken(`${h}.${fakeBody}.${s}`, SECRET)).toBeNull();
   });
 
   it("rejects an expired token and a missing one", async () => {
-    const token = await createSessionToken({ sub: "user-1", role: "student" }, SECRET, -10);
+    const token = await createSessionToken({ sub: "user-1", role: "student", version: 3 }, SECRET, -10);
     expect(await verifySessionToken(token, SECRET)).toBeNull();
     expect(await verifySessionToken(undefined, SECRET)).toBeNull();
   });
 
   it("refuses a short secret", async () => {
-    await expect(createSessionToken({ sub: "u", role: "student" }, "short")).rejects.toThrow();
+    await expect(createSessionToken({ sub: "u", role: "student", version: 0 }, "short")).rejects.toThrow();
   });
 });
 

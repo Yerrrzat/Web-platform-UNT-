@@ -70,6 +70,8 @@ model User {
   locale          String          @default("kk")
   emailVerifiedAt DateTime?       @map("email_verified_at")
   role            Role            @default(student)
+  /** raised on a password change: older login sessions stop working */
+  sessionVersion  Int             @default(0) @map("session_version")
   createdAt       DateTime        @default(now()) @map("created_at")
   subscriptions   Subscription[]
   attempts        Attempt[]
@@ -156,9 +158,27 @@ model Item {
   answers      Answer[]
   errorReports ErrorReport[]
   practice     PracticeAnswer[]
+  revisions    ItemRevision[]
 
   @@unique([versionId, position])
   @@map("items")
+}
+
+/** An item's content before an import changed it: attempts started earlier keep using it. */
+model ItemRevision {
+  id          String   @id @default(uuid()) @db.Uuid
+  itemId      String   @map("item_id") @db.Uuid
+  type        ItemType
+  body        Json
+  options     Json
+  answerKey   Json     @map("answer_key")
+  explanation String
+  maxPoints   Int      @map("max_points")
+  replacedAt  DateTime @default(now()) @map("replaced_at")
+  item        Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([itemId, replacedAt])
+  @@map("item_revisions")
 }
 
 model Topic {
@@ -194,6 +214,7 @@ model Attempt {
   answers     Answer[]
 
   @@index([userId, versionId])
+  @@index([submittedAt, deadlineAt])
   @@map("attempts")
 }
 

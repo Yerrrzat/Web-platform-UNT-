@@ -126,6 +126,17 @@ async function assertCanPractice(user: { id: string; role: "student" | "teacher"
   }
 }
 
+/**
+ * Items that can be practised by topic. Versions the student is taking right now are left out:
+ * practice shows the key at once.
+ */
+function topicItems(userId: string, topic: string, now = new Date()): Prisma.ItemWhereInput {
+  return {
+    version: { status: "published", attempts: { none: { userId, submittedAt: null, deadlineAt: { gt: now } } } },
+    topics: { some: { topic: { code: topic } } },
+  };
+}
+
 export type PracticeItem = PublicItem & { versionNumber: number; topic: string };
 
 /** Next item for the mode, without its key (NFR-04). `skip` = items already shown in this session. */
@@ -140,7 +151,7 @@ export async function nextPracticeItem(
     candidateIds = await mistakeIds(user.id);
   } else {
     const rows = await prisma.item.findMany({
-      where: { version: { status: "published" }, topics: { some: { topic: { code: mode.topic } } } },
+      where: topicItems(user.id, mode.topic),
       select: { id: true },
     });
     candidateIds = rows.map((r) => r.id);
@@ -197,6 +208,9 @@ export async function checkPracticeAnswer(
   await assertCanPractice(user, mode);
   if (mode.kind === "mistakes" && !(await mistakeIds(user.id)).includes(itemId)) {
     throw new SessionError("forbidden", 403, "Not in your mistakes");
+  }
+  if (mode.kind === "topic" && !(await prisma.item.findFirst({ where: { id: itemId, ...topicItems(user.id, mode.topic) }, select: { id: true } }))) {
+    throw new SessionError("forbidden", 403, "Not available for practice");
   }
   const { response, result } = await gradeItem(itemId, raw);
   await prisma.practiceAnswer.create({

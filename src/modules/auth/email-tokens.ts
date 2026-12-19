@@ -57,13 +57,17 @@ export async function requestPasswordReset(email: string, now = new Date()) {
   await sendMail(resetPasswordMail(user.email, user.displayName, appLink("/reset-password", raw)));
 }
 
-/** Sets a new password with a reset link. Opening the link from the email also proves the address. */
+/** Sets a new password with a reset link and ends all sessions. Opening the link from the email also proves the address. */
 export async function resetPassword(raw: string, newPassword: string, now = new Date()) {
   const userId = await consumeEmailToken(raw, "reset_password", now);
   if (!userId) return null;
   const user = await prisma.user.findUniqueOrThrow({ where: { id: userId } });
   return prisma.user.update({
     where: { id: userId },
-    data: { passwordHash: await hashPassword(newPassword), emailVerifiedAt: user.emailVerifiedAt ?? now },
+    data: {
+      passwordHash: await hashPassword(newPassword),
+      emailVerifiedAt: user.emailVerifiedAt ?? now,
+      sessionVersion: { increment: 1 },
+    },
   });
 }

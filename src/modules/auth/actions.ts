@@ -1,6 +1,8 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import {
   changePasswordSchema,
   forgotPasswordSchema,
@@ -13,16 +15,18 @@ import {
 } from "./validation";
 import { AuthError, authenticate, changePassword, registerUser, updateProfile } from "./service";
 import { requestPasswordReset, resetPassword, sendVerificationEmail } from "./email-tokens";
+import { authLimits, clientAddress } from "./rate-limit";
+import { safeNext } from "./safe-next";
 import { requireUser, setSessionCookie } from "./session";
 
 /** Form actions for login, registration and account settings. */
 
 export type FormState = { errors?: FieldErrors; ok?: boolean; values?: Record<string, string> };
 
-/** Only local paths are allowed after login (no open redirects). */
-function safeNext(value: FormDataEntryValue | null): string {
-  const v = typeof value === "string" ? value : "";
-  return v.startsWith("/") && !v.startsWith("//") ? v : "/";
+const TOO_MANY = "Әрекет саны тым көп. Біраздан кейін қайталап көріңіз.";
+
+async function address() {
+  return clientAddress((await headers()).get("x-forwarded-for"));
 }
 
 export async function registerAction(_prev: FormState, form: FormData): Promise<FormState> {
@@ -37,6 +41,7 @@ export async function registerAction(_prev: FormState, form: FormData): Promise<
     consent: form.get("consent") === "on",
   });
   if (!parsed.success) return { errors: toFieldErrors(parsed.error), values };
+  if (!authLimits.registration.take(await address())) return { errors: { email: TOO_MANY }, values };
   try {
     const user = await registerUser(parsed.data);
     await setSessionCookie(user);
@@ -51,8 +56,13 @@ export async function loginAction(_prev: FormState, form: FormData): Promise<For
   const values = { email: String(form.get("email") ?? "") };
   const parsed = loginSchema.safeParse({ email: values.email, password: form.get("password") });
   if (!parsed.success) return { errors: toFieldErrors(parsed.error), values };
+  // counted before the check, so many tries at the same moment cannot slip through
+  const from = await address();
+  if (!authLimits.account.take(parsed.data.email) || !authLimits.address.take(from)) return { errors: { form: TOO_MANY }, values };
   try {
     const user = await authenticate(parsed.data.email, parsed.data.password);
+    authLimits.account.clear(parsed.data.email);
+    authLimits.address.refund(from);
     await setSessionCookie(user);
   } catch (e) {
     if (e instanceof AuthError) return { errors: { form: e.message }, values };
@@ -81,8 +91,10 @@ export async function changePasswordAction(_prev: FormState, form: FormData): Pr
     repeat: form.get("repeat"),
   });
   if (!parsed.success) return { errors: toFieldErrors(parsed.error) };
+  if (!authLimits.account.take(user.id)) return { errors: { current: TOO_MANY } };
   try {
-    await changePassword(user.id, parsed.data.current, parsed.data.next);
+    await setSessionCookie(await changePassword(user.id, parsed.data.current, parsed.data.next));
+    authLimits.account.clear(user.id);
   } catch (e) {
     if (e instanceof AuthError) return { errors: { current: e.message } };
     throw e;
@@ -103,7 +115,9 @@ export async function forgotPasswordAction(_prev: FormState, form: FormData): Pr
   const values = { email: String(form.get("email") ?? "") };
   const parsed = forgotPasswordSchema.safeParse(values);
   if (!parsed.success) return { errors: toFieldErrors(parsed.error), values };
-  await requestPasswordReset(parsed.data.email);
+  if (!authLimits.reset.take(await address())) return { errors: { email: TOO_MANY }, values };
+  // after the response, so its time does not show whether the account exists
+  after(() => requestPasswordReset(parsed.data.email).catch((e) => console.error("password reset email failed", e)));
   return { ok: true, values };
 }
 

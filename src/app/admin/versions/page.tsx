@@ -10,7 +10,7 @@ const t = kk.admin;
 function describe(c: Awaited<ReturnType<typeof recentVersionChanges>>[number]) {
   const p = c.props;
   if (c.name === "admin_import") return `Нұсқа ${p.number} ${t.logImport}`;
-  if (p.field === "role") return `${p.email}: ${t.role} ${t.roles[p.from as "student"] ?? p.from} → ${t.roles[p.to as "teacher"] ?? p.to}`;
+  if (p.field === "role") return `${c.email}: ${t.role} ${t.roles[p.from as "student"] ?? p.from} → ${t.roles[p.to as "teacher"] ?? p.to}`;
   const field = t.logField[p.field as "status" | "access"] ?? String(p.field);
   const label = (v: unknown) => (t as Record<string, unknown>)[String(v)] ?? String(v);
   return `Нұсқа ${p.number}: ${field} ${String(label(p.from))} → ${String(label(p.to))}`;

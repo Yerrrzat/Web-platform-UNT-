@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
 import { isSubscriptionActive } from "@/modules/billing/access";
+import { withoutEmail } from "./csv";
 import {
   activationRate,
   averageScorePercent,
@@ -109,10 +110,11 @@ export async function getStudentTable(period: Period, now = new Date()) {
   );
 }
 
-/** All events of the period for CSV export (FR-16). User IDs are pseudonymous UUIDs. */
+/** All events of the period for CSV export (FR-16). User IDs are pseudonymous UUIDs; emails in old events are left out. */
 export async function getEventsForExport(period: Period, now = new Date()) {
-  return prisma.event.findMany({
+  const events = await prisma.event.findMany({
     where: { createdAt: { gte: fromDate(period, now) } },
     orderBy: { createdAt: "asc" },
   });
+  return events.map((e) => ({ ...e, props: withoutEmail(e.props) }));
 }

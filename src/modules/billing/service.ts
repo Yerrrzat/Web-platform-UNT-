@@ -6,6 +6,7 @@ import { computePaidUntil, isSubscriptionActive, NO_ACCESS, PLANS, renewalStart,
 /**
  * Subscriptions and payments (FR-11, FR-12).
  * PAYMENT_PROVIDER="test": the payment is simulated, no money is charged.
+ * Without the variable payments are closed: a forgotten setting must not give subscriptions away.
  * A real Kazakhstan payment provider plugs in behind startCheckout (UNT-22).
  */
 
@@ -13,6 +14,10 @@ export class BillingError extends Error {
   constructor(public code: "provider_not_configured", message: string) {
     super(message);
   }
+}
+
+export function paymentsOpen(): boolean {
+  return process.env.PAYMENT_PROVIDER === "test";
 }
 
 export async function getSubscription(userId: string) {
@@ -49,7 +54,7 @@ export async function listPayments(userId: string) {
 
 /** Test-mode checkout: records a succeeded payment and activates (or extends) the subscription. */
 export async function startTestCheckout(userId: string, plan: PlanId, now = new Date()) {
-  if ((process.env.PAYMENT_PROVIDER ?? "test") !== "test") {
+  if (!paymentsOpen()) {
     throw new BillingError("provider_not_configured", "Payment provider is not connected yet");
   }
   await trackEvent("checkout_start", userId, { plan });

@@ -2,7 +2,7 @@ import { kk } from "@/i18n/kk";
 import { requireUser } from "@/modules/auth/session";
 import { isSubscriptionActive, PLANS, type PlanId } from "@/modules/billing/access";
 import { cancelAction, checkoutAction } from "@/modules/billing/actions";
-import { getSubscription, listPayments } from "@/modules/billing/service";
+import { getSubscription, listPayments, paymentsOpen } from "@/modules/billing/service";
 import { trackEvent } from "@/modules/events/track";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +24,7 @@ export default async function SubscriptionPage({
 
   const [sub, payments] = await Promise.all([getSubscription(user.id), listPayments(user.id)]);
   const active = isSubscriptionActive(sub, new Date());
+  const open = paymentsOpen();
 
   return (
     <>
@@ -54,11 +55,11 @@ export default async function SubscriptionPage({
               <div className="price">{kzt(PLANS[id].priceKzt)}</div>
               <p className="muted">{PLANS[id].noteKk}</p>
               <input type="hidden" name="plan" value={id} />
-              <button className="btn">{t.payTest}</button>
+              <button className="btn" disabled={!open}>{t.payTest}</button>
             </form>
           ))}
         </div>
-        <p className="muted small">{t.testModeNote}</p>
+        <p className="muted small">{open ? t.testModeNote : t.paymentsClosed}</p>
       </section>
 
       <section className="section card">

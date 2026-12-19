@@ -1,4 +1,5 @@
 import type { Prisma, PrismaClient, VersionAccess, VersionStatus } from "@prisma/client";
+import { contentOf, sameContent, type ItemContent } from "./revisions";
 import type { VersionFile } from "./validate";
 
 /**
@@ -15,7 +16,7 @@ export function difficultyOf(items: VersionFile["items"]) {
   return c >= 15 ? 3 : c >= 8 ? 2 : 1;
 }
 
-type Db = Pick<PrismaClient, "testVersion" | "item" | "itemTopic" | "topic">;
+type Db = Pick<PrismaClient, "testVersion" | "item" | "itemTopic" | "topic" | "itemRevision">;
 
 export type ImportOptions = {
   /** status and access of a NEW version; an existing version keeps what the admin set */
@@ -23,7 +24,12 @@ export type ImportOptions = {
   access: VersionAccess;
 };
 
-export async function importVersion(db: Db, v: VersionFile, opts: ImportOptions) {
+/** Imports the whole version or, if anything fails, nothing. */
+export async function importVersion(client: PrismaClient, v: VersionFile, opts: ImportOptions) {
+  return client.$transaction((tx) => writeVersion(tx, v, opts), { maxWait: 10_000, timeout: 60_000 });
+}
+
+async function writeVersion(db: Db, v: VersionFile, opts: ImportOptions) {
   const topicByCode = new Map((await db.topic.findMany()).map((t) => [t.code, t.id]));
   const common = { title: `Нұсқа ${v.number}`, timeLimitMin: TIME_LIMIT_MIN, difficulty: difficultyOf(v.items) };
   const existing = await db.testVersion.findUnique({ where: { number: v.number } });
@@ -31,7 +37,10 @@ export async function importVersion(db: Db, v: VersionFile, opts: ImportOptions)
     ? await db.testVersion.update({ where: { id: existing.id }, data: common })
     : await db.testVersion.create({ data: { number: v.number, ...common, status: opts.status, access: opts.access } });
 
-  // items are updated in place, so existing attempts keep their answers
+  const old = new Map((await db.item.findMany({ where: { versionId: version.id } })).map((i) => [i.position, i]));
+  const replacedAt = new Date();
+
+  // items are updated in place, so existing attempts keep their answers; the old content goes to the revisions
   for (const it of v.items) {
     const itemData = {
       type: it.type,
@@ -41,6 +50,20 @@ export async function importVersion(db: Db, v: VersionFile, opts: ImportOptions)
       explanation: it.explanation,
       maxPoints: it.maxPoints,
     };
+    const before = old.get(it.position);
+    if (before && !sameContent(before, itemData as ItemContent)) {
+      const { body, options, answerKey, ...rest } = contentOf(before);
+      await db.itemRevision.create({
+        data: {
+          ...rest,
+          body: body as Prisma.InputJsonValue,
+          options: options as Prisma.InputJsonValue,
+          answerKey: answerKey as Prisma.InputJsonValue,
+          itemId: before.id,
+          replacedAt,
+        },
+      });
+    }
     const item = await db.item.upsert({
       where: { versionId_position: { versionId: version.id, position: it.position } },
       update: itemData,

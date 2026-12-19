@@ -48,6 +48,7 @@ Out of scope: other subjects, live lessons and video, native apps, AI-generated 
 - ✅ Teacher mode (B2B pilot): classes with a join code, assigned versions open for the class without a subscription, results table and class topics; the admin gives the teacher role
 - ✅ New student home: progress tiles (score forecast, solved items, average, day streak), topic cards with a "weak topic" badge, recent tests, a "continue" banner for unfinished tests
 - ✅ Python in the browser (Pyodide, served by the site itself — no CDN): sandbox page `/python` and a side panel in practice and test review with "take the code from the question"; `input()`, error tracebacks, a 10 s limit for endless loops, drafts kept in the browser. Not available during a timed test, so the test stays like the real UNT
+- ✅ Backend hardening (UNT-35): one open attempt per version and one scoring even for simultaneous requests; overdue attempts are closed on the server; attempts keep the items as they were at the start; all-or-nothing import; sessions end on a password change; login limits, security headers; payments are closed unless configured
 - ⏭ Next: 3 free versions (switch on `/admin/versions`), real payment provider, SMTP, deployment in Kazakhstan, pilot; Russian UI
 
 ## Selected technologies

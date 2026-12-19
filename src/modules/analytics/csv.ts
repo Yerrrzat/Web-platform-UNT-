@@ -5,6 +5,12 @@ export function toCsv(header: string[], rows: string[][], separator: "," | ";" =
   return [header, ...rows].map((r) => r.map(escape).join(separator)).join("\n") + "\n";
 }
 
+/** Event data for the export: role changes used to store the email. */
+export function withoutEmail(props: unknown): unknown {
+  if (typeof props !== "object" || props === null || Array.isArray(props)) return props;
+  return Object.fromEntries(Object.entries(props).filter(([key]) => key !== "email"));
+}
+
 /** CSV that Excel opens correctly with Cyrillic: semicolons and a UTF-8 BOM. */
 export function toExcelCsv(header: string[], rows: string[][]): string {
   return "\uFEFF" + toCsv(header, rows, ";");
