@@ -274,6 +274,13 @@ export const kk = {
     startNext: "Бастау",
     chooseVersion: "Нұсқаны таңдау",
     startVariant: "Нұсқаны бастау",
+    intro: {
+      label: "Кіріспе анимация",
+      building: "Білім әлемін құрастырамыз…",
+      ready: "Білім әлемі дайын!",
+      skip: "Өткізіп жіберу",
+      replay: "Кіріспе анимацияны көру",
+    },
     landing: {
       watermark: "ҰБТ PREP",
       treeLabel: "Өсіп келе жатқан микросхема-ағаш: білім тармақталып өседі",

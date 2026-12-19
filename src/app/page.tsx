@@ -1,5 +1,8 @@
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { ResendVerificationForm } from "@/components/forms/ResendVerificationForm";
+import { INTRO_COOKIE } from "@/components/intro/cookie";
+import { Intro } from "@/components/intro/Intro";
 import { GuestLanding } from "@/components/landing/GuestLanding";
 import { kk } from "@/i18n/kk";
 import { getCurrentUser } from "@/modules/auth/session";
@@ -38,10 +41,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     c.assignments.filter((a) => a.version.status === "published").map((a) => ({ ...a, className: c.name })),
   );
   const next = dash?.nextVersionId ? versions.find((v) => v.id === dash.nextVersionId) : null;
+  const firstVisit = !user && !(await cookies()).has(INTRO_COOKIE);
   const weakNames = dash?.topics.filter((x) => x.weak).slice(0, 2).map((x) => x.name) ?? [];
 
   return (
     <div className="home">
+      {!user && <Intro auto={firstVisit} />}
       {user && (
       <section className="hero">
         <h1 className="hero-title">

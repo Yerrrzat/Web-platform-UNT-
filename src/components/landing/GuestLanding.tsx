@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IntroReplay } from "@/components/intro/Intro";
 import { kk } from "@/i18n/kk";
 import { CircuitTree } from "./CircuitTree";
 
@@ -202,6 +203,7 @@ export function GuestLanding({ facts }: { facts: LandingFacts }) {
 
       <footer className="lp-footer">
         <span>{l.footerA}</span>
+        <IntroReplay />
         <span>{l.footerB}</span>
       </footer>
     </div>
