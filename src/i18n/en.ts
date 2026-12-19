@@ -379,7 +379,8 @@ export const en: Dictionary = {
   },
   code: {
     starter: "Try your own idea here",
-    loadErrorRetry: "Python did not load. Try refreshing the page.",
+    loadErrorRetry: "Python did not load. Check your internet connection and run the code again.",
+    cut: "(the output is too long and was cut)",
     timeout: (seconds) => `Time is up (${seconds} s): the loop may be endless. Python was restarted.`,
     title: "Python editor",
     editor: "Python code",

@@ -383,7 +383,8 @@ export const ru: Dictionary = {
   },
   code: {
     starter: "Проверьте здесь свою идею",
-    loadErrorRetry: "Python не загрузился. Обновите страницу.",
+    loadErrorRetry: "Python не загрузился. Проверьте интернет и запустите код ещё раз.",
+    cut: "(вывод слишком длинный, сокращён)",
     timeout: (seconds) => `Время вышло (${seconds} с): возможно, цикл бесконечный. Python перезапущен.`,
     title: "Редактор Python",
     editor: "Код Python",

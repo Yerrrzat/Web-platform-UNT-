@@ -67,3 +67,13 @@ test("an unfinished test shows a continue banner; practice has the Python panel"
   await page.getByTestId("code-fab").click();
   await expect(page.getByTestId("code-panel")).toBeVisible();
 });
+
+test("the sandbox works when opened from the menu", async ({ page }) => {
+  await open(page, "/start");
+  const menu = page.locator("button[aria-expanded]:visible"); // only a phone has it
+  if (await menu.count()) await menu.first().click();
+  await page.locator('a[href="/python"]:visible').first().click();
+  await expect(page).toHaveURL(/\/python$/);
+  await page.getByTestId("code-panel").getByRole("button", { name: /Іске қосу/ }).click({ timeout: 90_000 });
+  await expect(page.locator(".code-line.out")).toHaveText("4", { timeout: 30_000 });
+});

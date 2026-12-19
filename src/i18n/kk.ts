@@ -377,7 +377,8 @@ export const kk = {
   },
   code: {
     starter: "Мұнда өз идеяңызды тексеріңіз",
-    loadErrorRetry: "Python жүктелмеді. Бетті жаңартып көріңіз.",
+    loadErrorRetry: "Python жүктелмеді. Интернетті тексеріп, кодты қайта іске қосыңыз.",
+    cut: "(шығыс тым ұзын, қысқартылды)",
     timeout: (seconds: number) => `Уақыт бітті (${seconds} с): шексіз цикл болуы мүмкін. Python қайта іске қосылды.`,
     title: "Python редакторы",
     editor: "Python коды",
