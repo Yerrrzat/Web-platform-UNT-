@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { kk } from "@/i18n/kk";
+import { useDict } from "@/i18n/client";
 import { demoCheckAction, demoEventAction } from "@/modules/practice/actions";
 import type { CheckResult } from "@/modules/practice/service";
 import type { DemoItem } from "@/modules/demo/demo";
@@ -10,8 +10,9 @@ import { CheckedItem, isAnswered, type Response } from "./CheckedItem";
 
 /** FR-04: 5 items without registration, then the result and a sign-up offer. */
 export function DemoRunner({ items }: { items: DemoItem[] }) {
-  const t = kk.demo;
-  const p = kk.practice;
+  const dict = useDict();
+  const t = dict.demo;
+  const p = dict.practice;
   const [index, setIndex] = useState(0);
   const [value, setValue] = useState<Response>(null);
   const [result, setResult] = useState<CheckResult | null>(null);

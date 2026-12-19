@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { ContentNote } from "@/components/ContentNote";
 import { StartPanel, type StartVersion } from "@/components/StartPanel";
-import { kk } from "@/i18n/kk";
+import { getDict } from "@/i18n/server";
 import { getCurrentUser } from "@/modules/auth/session";
 import { getAccessContext } from "@/modules/billing/service";
 import { bestScores, listPublishedVersions } from "@/modules/catalogue/catalogue";
@@ -8,10 +9,10 @@ import { getDashboard } from "@/modules/dashboard/service";
 
 export const dynamic = "force-dynamic";
 
-const t = kk.start;
-
 /** Before the start (drill "EntStart"): format, rules and one version picker (FR-03, FR-11). */
 export default async function StartPage({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
+  const dict = await getDict();
+  const t = dict.start;
   const { v } = await searchParams;
   const user = await getCurrentUser();
   const ctx = await getAccessContext(user);
@@ -35,6 +36,8 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
         </h1>
         <p>{t.lead}</p>
       </header>
+
+      <ContentNote />
 
       <StartPanel versions={list} initialId={initial?.id ?? null} signedIn={Boolean(user)} />
 

@@ -1,15 +1,14 @@
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locale";
 import { prisma } from "@/lib/db";
 import { canOpen } from "@/modules/billing/access";
 import { getAccessContext } from "@/modules/billing/service";
-import { TOPICS } from "@/modules/content/topics";
+import { topicName } from "@/modules/content/topics";
 import { mistakeItemIds, topicStats } from "@/modules/practice/rules";
 import { gradedAnswers } from "@/modules/practice/service";
 import { forecastScore, recommendations, weakTopics } from "./forecast";
 
-const topicName = (code: string) => TOPICS.find((t) => t.code === code)?.nameKk ?? code;
-
 /** Everything for the progress page: forecast, topics, mistakes and what to do next. */
-export async function getProgress(user: { id: string; role: "student" | "teacher" | "admin" }) {
+export async function getProgress(user: { id: string; role: "student" | "teacher" | "admin" }, locale: Locale = DEFAULT_LOCALE) {
   const [attempts, answers, versions, ctx] = await Promise.all([
     prisma.attempt.findMany({
       where: { userId: user.id, submittedAt: { not: null } },
@@ -24,9 +23,9 @@ export async function getProgress(user: { id: string; role: "student" | "teacher
     attempts.map((a) => ({ score: a.score ?? 0, max: a.version.items.reduce((s, i) => s + i.maxPoints, 0), at: a.submittedAt! })),
   );
   const stats = topicStats(answers.filter((a) => a.topic).map((a) => ({ topic: a.topic!, points: a.points, maxPoints: a.maxPoints })))
-    .map((s) => ({ ...s, name: topicName(s.topic) }))
+    .map((s) => ({ ...s, name: topicName({ code: s.topic }, locale) }))
     .sort((a, b) => a.percent - b.percent);
-  const weak = weakTopics(stats).map((w) => ({ ...w, name: topicName(w.topic) }));
+  const weak = weakTopics(stats).map((w) => ({ ...w, name: topicName({ code: w.topic }, locale) }));
   const mistakes = mistakeItemIds(answers).length;
   const done = new Set(attempts.map((a) => a.versionId));
   const next = versions.find((v) => !done.has(v.id) && canOpen(v, ctx)) ?? null;

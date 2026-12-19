@@ -1,16 +1,17 @@
 import Link from "next/link";
-import { kk } from "@/i18n/kk";
+import { getDict } from "@/i18n/server";
 import { requireAdmin } from "@/modules/auth/session";
 import { countOpenReports } from "@/modules/reports/service";
 
 /** Every /admin page is for admins only (the check also runs in each action and API route). */
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const dict = await getDict();
   await requireAdmin("/admin/versions");
-  const t = kk.admin;
+  const t = dict.admin;
   const open = await countOpenReports();
   return (
     <>
-      <nav className="admin-nav" aria-label={kk.nav.admin}>
+      <nav className="admin-nav" aria-label={dict.nav.admin}>
         <Link href="/admin/versions">{t.versions}</Link>
         <Link href="/admin/import">{t.import}</Link>
         <Link href="/admin/reports">

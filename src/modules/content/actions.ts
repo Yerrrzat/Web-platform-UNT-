@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { getDict } from "@/i18n/server";
 import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/modules/auth/session";
 import { trackEvent } from "@/modules/events/track";
@@ -30,9 +31,10 @@ export type ImportState = { errors?: ValidationError[] };
 
 export async function importVersionAction(_prev: ImportState, form: FormData): Promise<ImportState> {
   const admin = await requireAdmin("/admin/import");
+  const m = (await getDict()).importErrors;
   const json = form.get("json");
   if (!(json instanceof File) || json.size === 0) {
-    return { errors: [{ item: null, message: "JSON файлын таңдаңыз" }] };
+    return { errors: [{ item: null, message: m.chooseFile }] };
   }
   const images = await Promise.all(
     form
@@ -40,7 +42,7 @@ export async function importVersionAction(_prev: ImportState, form: FormData): P
       .filter((f): f is File => f instanceof File && f.size > 0)
       .map(async (f) => ({ name: f.name, data: new Uint8Array(await f.arrayBuffer()) })),
   );
-  const result = await importUpload({ json: await json.text(), images }, admin.id);
+  const result = await importUpload({ json: await json.text(), images }, admin.id, m);
   if (!result.ok) return { errors: result.errors };
   revalidatePath("/admin/versions");
   revalidatePath("/");

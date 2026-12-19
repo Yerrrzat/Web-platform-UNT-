@@ -2,10 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { kk } from "@/i18n/kk";
+import { useDict } from "@/i18n/client";
 
 /** Starts (or resumes) an attempt. Guests go to login, locked versions to the subscription page. */
 export function StartTestButton({ versionId, label }: { versionId: string; label?: string }) {
+  const dict = useDict();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
 
@@ -20,12 +21,12 @@ export function StartTestButton({ versionId, label }: { versionId: string; label
     if (res.status === 402) return router.push("/account/subscription?from=paywall");
     if (res.status === 403) {
       setBusy(false);
-      alert(kk.auth.verifyNeeded);
+      alert(dict.auth.verifyNeeded);
       return;
     }
     if (!res.ok) {
       setBusy(false);
-      alert(kk.test.loadError);
+      alert(dict.test.loadError);
       return;
     }
     const { attemptId } = await res.json();
@@ -34,7 +35,7 @@ export function StartTestButton({ versionId, label }: { versionId: string; label
 
   return (
     <button className="btn" onClick={start} disabled={busy}>
-      {label ?? kk.catalogue.start}
+      {label ?? dict.catalogue.start}
     </button>
   );
 }

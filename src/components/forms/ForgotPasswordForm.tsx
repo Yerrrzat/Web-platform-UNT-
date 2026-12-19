@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { kk } from "@/i18n/kk";
+import { useDict } from "@/i18n/client";
 import { forgotPasswordAction, type FormState } from "@/modules/auth/actions";
 import { Field } from "./Field";
 
 export function ForgotPasswordForm() {
+  const dict = useDict();
   const [state, action, pending] = useActionState<FormState, FormData>(forgotPasswordAction, {});
-  const t = kk.auth;
+  const t = dict.auth;
   return (
     <form action={action} className="form">
       {state.ok ? <div className="success" role="status">{t.forgotSent}</div> : <p className="muted" style={{ margin: 0 }}>{t.forgotHint}</p>}

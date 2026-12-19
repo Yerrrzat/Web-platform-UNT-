@@ -1,5 +1,7 @@
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locale";
 import { prisma } from "@/lib/db";
 import { itemsAsOf } from "@/modules/content/revisions";
+import { topicName } from "@/modules/content/topics";
 import { formatKey, formatResponse, itemStatus, scorePercent, timeSpentSeconds, topicBreakdown, typeBreakdown } from "./results";
 
 type Option = { id: string; text: string };
@@ -15,7 +17,7 @@ function hasAnswer(r: Response): boolean {
  * correct answer and explanation, and the topic breakdown (FR-08, FR-09).
  * Returns null if the attempt does not exist or belongs to someone else.
  */
-export async function getAttemptResult(attemptId: string, userId: string) {
+export async function getAttemptResult(attemptId: string, userId: string, locale: Locale = DEFAULT_LOCALE) {
   const attempt = await prisma.attempt.findUnique({
     where: { id: attemptId },
     include: {
@@ -54,7 +56,7 @@ export async function getAttemptResult(attemptId: string, userId: string) {
       yourAnswer: formatResponse(item.type, response, options),
       correctAnswer: formatKey(item.type, item.answerKey as { correct: string }, options),
       explanation: item.explanation,
-      topics: item.topics.map((t) => ({ code: t.topic.code, name: t.topic.nameKk })),
+      topics: item.topics.map((t) => ({ code: t.topic.code, name: topicName(t.topic, locale) })),
     };
   });
 
@@ -64,7 +66,7 @@ export async function getAttemptResult(attemptId: string, userId: string) {
   return {
     status: "submitted" as const,
     attemptId: attempt.id,
-    versionTitle: attempt.version.title,
+    versionNumber: attempt.version.number,
     submittedAt: attempt.submittedAt,
     score,
     max,
@@ -88,7 +90,7 @@ export async function getAttemptHistory(userId: string) {
     const max = a.version.items.reduce((s, i) => s + i.maxPoints, 0);
     return {
       attemptId: a.id,
-      versionTitle: a.version.title,
+      versionNumber: a.version.number,
       submittedAt: a.submittedAt!,
       score: a.score ?? 0,
       max,

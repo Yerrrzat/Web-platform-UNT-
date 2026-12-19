@@ -1,3 +1,5 @@
+import { dictionary } from "@/i18n";
+import { toLocale } from "@/i18n/locale";
 import { prisma } from "@/lib/db";
 import { sendMail } from "@/modules/mail/mailer";
 import { resetPasswordMail, verifyEmailMail } from "@/modules/mail/templates";
@@ -32,10 +34,10 @@ async function lastTokenTime(userId: string, purpose: TokenPurpose) {
 }
 
 /** Sends the verification link. Returns false if the user asked less than a minute ago. */
-export async function sendVerificationEmail(user: { id: string; email: string; displayName: string }, now = new Date()) {
+export async function sendVerificationEmail(user: { id: string; email: string; displayName: string; locale: string }, now = new Date()) {
   if (!canResend(await lastTokenTime(user.id, "verify_email"), now)) return false;
   const raw = await createEmailToken(user.id, "verify_email", now);
-  await sendMail(verifyEmailMail(user.email, user.displayName, appLink("/verify-email", raw)));
+  await sendMail(verifyEmailMail(dictionary(toLocale(user.locale)).mail, user.email, user.displayName, appLink("/verify-email", raw)));
   return true;
 }
 
@@ -54,7 +56,7 @@ export async function requestPasswordReset(email: string, now = new Date()) {
   if (!user) return;
   if (!canResend(await lastTokenTime(user.id, "reset_password"), now)) return;
   const raw = await createEmailToken(user.id, "reset_password", now);
-  await sendMail(resetPasswordMail(user.email, user.displayName, appLink("/reset-password", raw)));
+  await sendMail(resetPasswordMail(dictionary(toLocale(user.locale)).mail, user.email, user.displayName, appLink("/reset-password", raw)));
 }
 
 /** Sets a new password with a reset link and ends all sessions. Opening the link from the email also proves the address. */

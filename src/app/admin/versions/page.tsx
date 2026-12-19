@@ -1,23 +1,28 @@
 import Link from "next/link";
 import { VersionSwitches } from "@/components/admin/VersionSwitches";
-import { kk } from "@/i18n/kk";
+import type { Dictionary } from "@/i18n";
+import { formatDateTime } from "@/i18n/format";
+import { getDict, getLocale } from "@/i18n/server";
 import { listVersionsForAdmin, recentVersionChanges } from "@/modules/content/admin";
 
 export const dynamic = "force-dynamic";
 
-const t = kk.admin;
-
-function describe(c: Awaited<ReturnType<typeof recentVersionChanges>>[number]) {
+function describe(c: Awaited<ReturnType<typeof recentVersionChanges>>[number], dict: Dictionary) {
+  const t = dict.admin;
+  const version = dict.version(Number(c.props.number));
   const p = c.props;
-  if (c.name === "admin_import") return `Нұсқа ${p.number} ${t.logImport}`;
+  if (c.name === "admin_import") return `${version} ${t.logImport}`;
   if (p.field === "role") return `${c.email}: ${t.role} ${t.roles[p.from as "student"] ?? p.from} → ${t.roles[p.to as "teacher"] ?? p.to}`;
   const field = t.logField[p.field as "status" | "access"] ?? String(p.field);
   const label = (v: unknown) => (t as Record<string, unknown>)[String(v)] ?? String(v);
-  return `Нұсқа ${p.number}: ${field} ${String(label(p.from))} → ${String(label(p.to))}`;
+  return `${version}: ${field} ${String(label(p.from))} → ${String(label(p.to))}`;
 }
 
 /** Version management: status, access, preview (FR-15). */
 export default async function AdminVersionsPage() {
+  const dict = await getDict();
+  const locale = await getLocale();
+  const t = dict.admin;
   const [versions, changes] = await Promise.all([listVersionsForAdmin(), recentVersionChanges()]);
   return (
     <>
@@ -39,7 +44,7 @@ export default async function AdminVersionsPage() {
             {versions.map((v) => (
               <tr key={v.id} data-testid={`admin-version-${v.number}`}>
                 <td>
-                  <Link href={`/admin/versions/${v.id}`}>{v.title}</Link>
+                  <Link href={`/admin/versions/${v.id}`}>{dict.version(v.number)}</Link>
                 </td>
                 <td>
                   <span className={`badge ${v.status === "draft" ? "badge-gray" : ""}`}>{v.status === "published" ? t.published : t.draft}</span>
@@ -71,7 +76,7 @@ export default async function AdminVersionsPage() {
           <ul className="log">
             {changes.map((c) => (
               <li key={c.id}>
-                <span className="muted small">{c.at.toLocaleString("ru-RU", { timeZone: "Asia/Almaty" })}</span> · <strong>{c.admin}</strong> · {describe(c)}
+                <span className="muted small">{formatDateTime(c.at, locale)}</span> · <strong>{c.admin}</strong> · {describe(c, dict)}
               </li>
             ))}
           </ul>

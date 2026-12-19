@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locale";
 import { prisma } from "@/lib/db";
 import { gradedAnswers } from "@/modules/practice/service";
 import { getProgress } from "@/modules/progress/service";
@@ -5,16 +6,16 @@ import { isWeakTopic, streakDays } from "@/modules/progress/streak";
 import { getAttemptHistory } from "@/modules/results/queries";
 
 /** Everything the student home page shows, in one call. */
-export async function getDashboard(user: { id: string; role: "student" | "teacher" | "admin" }, now = new Date()) {
+export async function getDashboard(user: { id: string; role: "student" | "teacher" | "admin" }, locale: Locale = DEFAULT_LOCALE, now = new Date()) {
   const [progress, history, answers, open, practiceDays] = await Promise.all([
-    getProgress(user),
+    getProgress(user, locale),
     getAttemptHistory(user.id),
     gradedAnswers(user.id),
     prisma.attempt.findMany({
       where: { userId: user.id, submittedAt: null, deadlineAt: { gt: now } },
       orderBy: { startedAt: "desc" },
       take: 3,
-      include: { version: { select: { title: true } }, _count: { select: { answers: true } } },
+      include: { version: { select: { number: true } }, _count: { select: { answers: true } } },
     }),
     prisma.practiceAnswer.findMany({ where: { userId: user.id }, select: { createdAt: true } }),
   ]);
@@ -38,7 +39,7 @@ export async function getDashboard(user: { id: string; role: "student" | "teache
     weakest: progress.weak[0]?.topic ?? null,
     open: open.map((a) => ({
       attemptId: a.id,
-      title: a.version.title,
+      versionNumber: a.version.number,
       startedAt: a.startedAt,
       deadlineAt: a.deadlineAt,
       answered: a._count.answers,

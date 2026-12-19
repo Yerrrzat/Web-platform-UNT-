@@ -47,7 +47,7 @@ test("wrong passwords are limited and pages send security headers", async ({ pag
     await page.getByRole("button", { name: "Кіру" }).click();
     await answer;
     await expect(page.locator("form .notice")).toBeVisible();
-    await expect(page.locator("form button")).toBeEnabled();
+    await expect(page.locator("main form button")).toBeEnabled();
   }
   await expect(page.locator("form .notice")).toContainText("Әрекет саны тым көп");
 });

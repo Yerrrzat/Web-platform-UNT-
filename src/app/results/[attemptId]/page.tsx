@@ -6,19 +6,20 @@ import { ItemBody, type ItemBodyData } from "@/components/ItemBody";
 import { ResultFilter } from "@/components/ResultFilter";
 import { TopicBreakdown } from "@/components/TopicBreakdown";
 import { TypeBreakdown } from "@/components/TypeBreakdown";
-import { kk } from "@/i18n/kk";
+import { getDict, getLocale } from "@/i18n/server";
 import { requireUser } from "@/modules/auth/session";
 import { getAttemptResult } from "@/modules/results/queries";
 import { formatDuration } from "@/modules/results/results";
 
 export const dynamic = "force-dynamic";
 
-const t = kk.results;
-
 export default async function ResultsPage({ params }: { params: Promise<{ attemptId: string }> }) {
+  const dict = await getDict();
+  const locale = await getLocale();
+  const t = dict.results;
   const { attemptId } = await params;
   const user = await requireUser(`/results/${attemptId}`);
-  const result = await getAttemptResult(attemptId, user.id);
+  const result = await getAttemptResult(attemptId, user.id, locale);
 
   if (!result) return <p>{t.notFound}</p>;
   if (result.status === "in_progress") {
@@ -41,7 +42,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ attemp
       <CodePanel draftKey={`review:${result.attemptId ?? "attempt"}`} />
       <header className="page-head">
         <h1>{t.title}</h1>
-        <p>{result.versionTitle}</p>
+        <p>{dict.version(result.versionNumber)}</p>
       </header>
 
       <section className="tiles">
@@ -67,7 +68,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ attemp
             {formatDuration(result.timeSpent)}
           </span>
           <span className="muted small">
-            {result.timeLimitMin} {t.timeOf}
+            {t.timeOf(result.timeLimitMin)}
           </span>
         </div>
         {weakest && (
@@ -97,20 +98,20 @@ export default async function ResultsPage({ params }: { params: Promise<{ attemp
             <article key={item.itemId} className={`card result-item ${item.status}`}>
               <div className="runner-top">
                 <strong>
-                  {t.item} {item.position} · {item.points}/{item.maxPoints} {t.points}
+                  {t.item} {item.position} · {item.points}/{item.maxPoints} {t.points(item.maxPoints)}
                 </strong>
                 <span className={`status ${item.status}`}>{t.status[item.status]}</span>
               </div>
               <ItemBody body={item.body as ItemBodyData} />
               <div className="answer-grid">
                 <span className="muted">{t.yourAnswer}</span>
-                <span className="mono">{item.yourAnswer}</span>
+                <span className="mono" lang="kk">{item.yourAnswer}</span>
                 <span className="muted">{t.correctAnswer}</span>
-                <strong className="mono">{item.correctAnswer}</strong>
+                <strong className="mono" lang="kk">{item.correctAnswer}</strong>
               </div>
               <div className="explanation">
                 <span className="muted small">{t.explanation}</span>
-                <p>{item.explanation}</p>
+                <p lang="kk">{item.explanation}</p>
               </div>
               <div className="row-tight" style={{ gap: 16 }}>
                 {questionCode(item.body) && <RunQuestionButton code={questionCode(item.body)!} draftKey={`review:${item.itemId}`} />}

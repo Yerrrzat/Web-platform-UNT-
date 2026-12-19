@@ -2,10 +2,10 @@
 
 export type PlanId = "monthly" | "until_unt";
 
-/** Prices are a pilot hypothesis (docs/01): checked by the conversion metric. */
-export const PLANS: Record<PlanId, { priceKzt: number; titleKk: string; noteKk: string }> = {
-  monthly: { priceKzt: 1990, titleKk: "Ай сайын", noteKk: "30 күн толық қолжетімділік" },
-  until_unt: { priceKzt: 9990, titleKk: "ҰБТ-ға дейін", noteKk: "30 маусымға дейін толық қолжетімділік" },
+/** Prices are a pilot hypothesis (docs/01): checked by the conversion metric. The names are in src/i18n. */
+export const PLANS: Record<PlanId, { priceKzt: number }> = {
+  monthly: { priceKzt: 1990 },
+  until_unt: { priceKzt: 9990 },
 };
 
 export type SubscriptionLike = {

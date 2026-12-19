@@ -1,13 +1,14 @@
 "use client";
 
 import { useActionState } from "react";
-import { kk } from "@/i18n/kk";
+import { useDict } from "@/i18n/client";
 import { importVersionAction, type ImportState } from "@/modules/content/actions";
 
 /** Upload of a version file with its images (FR-14). Errors are listed by item number. */
 export function ImportForm() {
+  const dict = useDict();
   const [state, action, pending] = useActionState<ImportState, FormData>(importVersionAction, {});
-  const t = kk.admin;
+  const t = dict.admin;
   return (
     <form action={action} className="form">
       {state.errors && state.errors.length > 0 && (
@@ -31,7 +32,7 @@ export function ImportForm() {
         <input id="images" name="images" type="file" accept="image/png,image/jpeg,image/gif" multiple />
       </div>
       <button className="btn" disabled={pending}>
-        {pending ? kk.test.loading : t.submitImport}
+        {pending ? dict.test.loading : t.submitImport}
       </button>
     </form>
   );

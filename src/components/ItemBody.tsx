@@ -1,4 +1,7 @@
-/** Renders the question part of an item: text, Python code, tables, images, context block (FR-07). */
+/**
+ * Renders the question part of an item: text, Python code, tables, images, context block (FR-07).
+ * The items are in Kazakh in every interface language, so they are marked as such for screen readers.
+ */
 
 export type TableData = { headers: string[]; rows: string[][] };
 
@@ -72,7 +75,7 @@ export function Blocks({ blocks }: { blocks: ContentBlock[] }) {
 
 export function ItemBody({ body }: { body: ItemBodyData }) {
   return (
-    <div>
+    <div lang="kk">
       {body.context && (
         <div className="context-box">
           {body.context.title && <strong>{body.context.title}</strong>}

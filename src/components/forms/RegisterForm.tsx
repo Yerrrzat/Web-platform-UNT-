@@ -1,13 +1,14 @@
 "use client";
 
 import { useActionState } from "react";
-import { kk } from "@/i18n/kk";
+import { useDict } from "@/i18n/client";
 import { registerAction, type FormState } from "@/modules/auth/actions";
 import { Field, GradeSelect } from "./Field";
 
 export function RegisterForm({ next }: { next?: string }) {
+  const dict = useDict();
   const [state, action, pending] = useActionState<FormState, FormData>(registerAction, {});
-  const t = kk.auth;
+  const t = dict.auth;
   return (
     <form action={action} className="form">
       <input type="hidden" name="next" value={next ?? ""} />

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ResendVerificationForm } from "@/components/forms/ResendVerificationForm";
-import { kk } from "@/i18n/kk";
+import { getDict } from "@/i18n/server";
 import { verifyEmail } from "@/modules/auth/email-tokens";
 import { getCurrentUser } from "@/modules/auth/session";
 
@@ -8,10 +8,11 @@ export const dynamic = "force-dynamic";
 
 /** Opened from the verification email (FR-01). */
 export default async function VerifyEmailPage({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
+  const dict = await getDict();
   const { token } = await searchParams;
   const verified = token ? await verifyEmail(token) : null;
   const user = await getCurrentUser();
-  const t = kk.auth;
+  const t = dict.auth;
   return (
     <div className="card form-card">
       <h1 style={{ marginTop: 0 }}>{t.verifyTitle}</h1>
@@ -22,7 +23,7 @@ export default async function VerifyEmailPage({ searchParams }: { searchParams: 
       ) : (
         <>
           <div className="notice">{t.verifyBad}</div>
-          {user ? <ResendVerificationForm /> : <Link href="/login?next=/verify-email">{kk.nav.login}</Link>}
+          {user ? <ResendVerificationForm /> : <Link href="/login?next=/verify-email">{dict.nav.login}</Link>}
         </>
       )}
       <p>

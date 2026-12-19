@@ -1,8 +1,9 @@
 import type { Prisma } from "@prisma/client";
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locale";
 import { prisma } from "@/lib/db";
 import { canPractice } from "@/modules/billing/access";
 import { getAccessContext } from "@/modules/billing/service";
-import { TOPICS } from "@/modules/content/topics";
+import { TOPICS, topicName } from "@/modules/content/topics";
 import { formatKey } from "@/modules/results/results";
 import { scoreItem, type AnswerKey, type ItemType } from "@/modules/scoring";
 import { toPublicItem, type PublicItem } from "@/modules/session/rules";
@@ -71,7 +72,7 @@ export async function userTopicStats(userId: string): Promise<TopicStat[]> {
 }
 
 /** Topics for the practice page: how many items each has and how the student does in it. */
-export async function practiceTopics(userId: string) {
+export async function practiceTopics(userId: string, locale: Locale = DEFAULT_LOCALE) {
   const [counts, stats] = await Promise.all([
     prisma.itemTopic.groupBy({
       by: ["topicId"],
@@ -87,7 +88,7 @@ export async function practiceTopics(userId: string) {
     const row = topics.find((x) => x.code === t.code);
     return {
       code: t.code,
-      name: t.nameKk,
+      name: topicName(t, locale),
       items: row ? (countById.get(row.id) ?? 0) : 0,
       stat: statByCode.get(t.code) ?? null,
     };
@@ -99,7 +100,7 @@ export async function mistakeIds(userId: string) {
 }
 
 /** The student's current mistakes with where they come from, newest first. */
-export async function listMistakes(userId: string) {
+export async function listMistakes(userId: string, locale: Locale = DEFAULT_LOCALE) {
   const ids = await mistakeIds(userId);
   if (ids.length === 0) return [];
   const items = await prisma.item.findMany({
@@ -115,7 +116,7 @@ export async function listMistakes(userId: string) {
       versionNumber: i.version.number,
       position: i.position,
       text: ((i.body as { text?: string }).text ?? "").slice(0, 140),
-      topic: i.topics[0]?.topic.nameKk ?? "",
+      topic: i.topics[0] ? topicName(i.topics[0].topic, locale) : "",
     }));
 }
 
@@ -144,6 +145,7 @@ export async function nextPracticeItem(
   user: { id: string; role: "student" | "teacher" | "admin" },
   mode: PracticeMode,
   skip: string[] = [],
+  locale: Locale = DEFAULT_LOCALE,
 ): Promise<PracticeItem | null> {
   await assertCanPractice(user, mode);
   let candidateIds: string[];
@@ -168,7 +170,7 @@ export async function nextPracticeItem(
     where: { id },
     include: { version: { select: { number: true } }, topics: { include: { topic: true } } },
   });
-  return { ...toPublicItem(item), versionNumber: item.version.number, topic: item.topics[0]?.topic.nameKk ?? "" };
+  return { ...toPublicItem(item), versionNumber: item.version.number, topic: item.topics[0] ? topicName(item.topics[0].topic, locale) : "" };
 }
 
 export type CheckResult = {

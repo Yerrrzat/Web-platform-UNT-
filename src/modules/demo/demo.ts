@@ -1,4 +1,6 @@
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locale";
 import { prisma } from "@/lib/db";
+import { topicName } from "@/modules/content/topics";
 import { gradeItem, type CheckResult } from "@/modules/practice/service";
 import { toPublicItem, type PublicItem } from "@/modules/session/rules";
 import { SessionError } from "@/modules/session/service";
@@ -12,13 +14,13 @@ export const DEMO_POSITIONS = [1, 4, 6, 14, 37];
 
 export type DemoItem = PublicItem & { topic: string };
 
-export async function getDemoItems(): Promise<DemoItem[]> {
+export async function getDemoItems(locale: Locale = DEFAULT_LOCALE): Promise<DemoItem[]> {
   const items = await prisma.item.findMany({
     where: { version: { number: DEMO_VERSION, status: "published" }, position: { in: DEMO_POSITIONS } },
     orderBy: { position: "asc" },
     include: { topics: { include: { topic: true } } },
   });
-  return items.map((i) => ({ ...toPublicItem(i), topic: i.topics[0]?.topic.nameKk ?? "" }));
+  return items.map((i) => ({ ...toPublicItem(i), topic: i.topics[0] ? topicName(i.topics[0].topic, locale) : "" }));
 }
 
 /** Only the demo items can be checked here, so a guest cannot read other keys. */

@@ -2,6 +2,7 @@
 
 import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
+import { getLocale } from "@/i18n/server";
 import { getCurrentUser } from "@/modules/auth/session";
 import { secureCookies } from "@/modules/auth/token";
 import { checkDemoAnswer } from "@/modules/demo/demo";
@@ -35,7 +36,7 @@ export async function nextItemAction(mode: PracticeMode, skip: string[]): Promis
   const user = await getCurrentUser();
   if (!user) return { error: "login" };
   try {
-    return { item: await nextPracticeItem(user, validMode(mode), skip.slice(-500)) };
+    return { item: await nextPracticeItem(user, validMode(mode), skip.slice(-500), await getLocale()) };
   } catch (e) {
     return fail(e);
   }

@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { kk } from "@/i18n/kk";
-import { appendLines, readDraft, STARTER, writeDraft, type Line } from "@/modules/code/panel";
+import { useDict } from "@/i18n/client";
+import { appendLines, readDraft, writeDraft, type Line } from "@/modules/code/panel";
 import { CodeEditor } from "./CodeEditor";
 import { usePython } from "./usePython";
 
@@ -30,24 +30,26 @@ export function CodePanel({
   questionCode?: string | null;
   mode?: "floating" | "inline";
 }) {
-  const t = kk.code;
+  const dict = useDict();
+  const t = dict.code;
+  const starter = `# ${t.starter}\nprint(2 + 2)\n`;
   const [open, setOpen] = useState(mode === "inline");
   const [key, setKey] = useState(draftKey);
-  const [code, setCode] = useState<string>(STARTER);
+  const [code, setCode] = useState<string>(starter);
   const [version, setVersion] = useState(0);
   const [stdin, setStdin] = useState("");
   const [log, setLog] = useState<Line[]>([]);
   const [unsaved, setUnsaved] = useState(false);
   const out = useRef<HTMLDivElement>(null);
   const addLines = useCallback((lines: Line[]) => setLog((l) => appendLines(l, lines)), []);
-  const py = usePython(addLines);
+  const py = usePython(addLines, t);
   const startPython = py.start;
 
   const load = useCallback((k: string, fallback: string | null) => {
     setKey(k);
-    setCode(readDraft(storage, k) ?? fallback ?? STARTER);
+    setCode(readDraft(storage, k) ?? fallback ?? starter);
     setVersion((v) => v + 1);
-  }, []);
+  }, [starter]);
 
   // a new question (practice "next") brings its own draft
   useEffect(() => {
@@ -170,9 +172,10 @@ export function CodePanel({
 
 /** Small button next to a question: opens the panel with this question's code. */
 export function RunQuestionButton({ code, draftKey }: { code: string; draftKey: string }) {
+  const dict = useDict();
   return (
     <button type="button" className="link-button small" onClick={() => openPython({ code, key: draftKey })}>
-      ‹/› {kk.code.runQuestion}
+      ‹/› {dict.code.runQuestion}
     </button>
   );
 }

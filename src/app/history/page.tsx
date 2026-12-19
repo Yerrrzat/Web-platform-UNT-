@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { kk } from "@/i18n/kk";
+import { formatDate } from "@/i18n/format";
+import { getDict, getLocale } from "@/i18n/server";
 import { requireUser } from "@/modules/auth/session";
 import { getAttemptHistory } from "@/modules/results/queries";
 
 export const dynamic = "force-dynamic";
 
-const t = kk.history;
-
-const fmt = (d: Date) => d.toLocaleDateString("ru-RU", { timeZone: "Asia/Almaty" });
-
 /** History (drill "EntHistory"): tiles, a bar per attempt, then every attempt with its review (FR-10). */
 export default async function HistoryPage() {
+  const dict = await getDict();
+  const locale = await getLocale();
+  const t = dict.history;
   const user = await requireUser("/history");
   const history = await getAttemptHistory(user.id);
   const percents = history.map((h) => h.percent);
@@ -30,7 +30,7 @@ export default async function HistoryPage() {
             {t.empty}
           </p>
           <Link className="btn" href="/start">
-            {kk.home.startVariant}
+            {dict.home.startVariant}
           </Link>
         </section>
       ) : (
@@ -66,7 +66,7 @@ export default async function HistoryPage() {
                 <div key={h.attemptId} className="bar-col">
                   <span className="mono small muted">{h.percent}%</span>
                   <div className="bar-stick" style={{ height: `${Math.max(4, h.percent)}%` }} />
-                  <span className="bar-cap small">{h.versionTitle.replace(/\D+/g, "№")}</span>
+                  <span className="bar-cap small">№{h.versionNumber}</span>
                 </div>
               ))}
             </div>
@@ -77,11 +77,11 @@ export default async function HistoryPage() {
             {[...history].reverse().map((h) => (
               <div key={h.attemptId} className="history-row" data-testid="history-row">
                 <div className="history-main">
-                  <strong>{h.versionTitle}</strong>
-                  <span className="muted small">{fmt(h.submittedAt)}</span>
+                  <strong>{dict.version(h.versionNumber)}</strong>
+                  <span className="muted small">{formatDate(h.submittedAt, locale)}</span>
                 </div>
                 <div className="history-bar">
-                  <div className="bar" role="progressbar" aria-label={h.versionTitle} aria-valuenow={h.percent} aria-valuemin={0} aria-valuemax={100}>
+                  <div className="bar" role="progressbar" aria-label={dict.version(h.versionNumber)} aria-valuenow={h.percent} aria-valuemin={0} aria-valuemax={100}>
                     <div className="bar-fill" style={{ width: `${h.percent}%` }} />
                   </div>
                   <span className="history-percent">{h.percent}%</span>

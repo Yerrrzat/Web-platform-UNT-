@@ -20,6 +20,6 @@ src/modules/results      results, topic breakdown, history
 src/modules/analytics    pilot metrics, CSV
 src/modules/events       product analytics events
 src/components           UI components (test runner, forms, charts)
-src/i18n/kk.ts           Kazakh UI strings
+src/i18n                 UI strings: kk.ts (default), ru.ts, en.ts; language of a request and the switcher
 prisma/schema.prisma     data model
 ```

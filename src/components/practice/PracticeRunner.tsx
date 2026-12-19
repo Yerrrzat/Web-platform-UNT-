@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { kk } from "@/i18n/kk";
+import { useDict } from "@/i18n/client";
 import { CodePanel } from "@/components/code/CodePanel";
 import { questionCode } from "@/modules/code/panel";
 import { checkAction, nextItemAction } from "@/modules/practice/actions";
@@ -11,7 +11,8 @@ import { CheckedItem, isAnswered, type Response } from "./CheckedItem";
 
 /** Practice by topic or mistakes review: one item at a time, checked at once. */
 export function PracticeRunner({ mode, first, backHref }: { mode: PracticeMode; first: PracticeItem | null; backHref: string }) {
-  const t = kk.practice;
+  const dict = useDict();
+  const t = dict.practice;
   const [item, setItem] = useState<PracticeItem | null>(first);
   const [seen, setSeen] = useState<string[]>(first ? [first.id] : []);
   const [value, setValue] = useState<Response>(null);
@@ -48,11 +49,11 @@ export function PracticeRunner({ mode, first, backHref }: { mode: PracticeMode; 
     <div>
       <CodePanel draftKey={`practice:${item?.id ?? "none"}`} questionCode={item ? questionCode(item.body) : null} />
       <p className="muted small" data-testid="practice-stats">
-        {t.session}: {stats.done} {t.item} · {stats.points}/{stats.max} {t.points}
+        {t.session}: {stats.done} {t.items(stats.done)} · {stats.points}/{stats.max} {t.points(stats.max)}
       </p>
       {!item ? (
         <div className="card section">
-          <p>{mode.kind === "mistakes" ? kk.mistakes.done : t.noMore}</p>
+          <p>{mode.kind === "mistakes" ? dict.mistakes.done : t.noMore}</p>
           <Link className="btn" href={backHref}>
             {t.backToTopics}
           </Link>
@@ -60,7 +61,7 @@ export function PracticeRunner({ mode, first, backHref }: { mode: PracticeMode; 
       ) : (
         <article className="card section" data-testid="practice-item">
           <p className="muted small" style={{ marginTop: 0 }}>
-            {t.from} {item.versionNumber}, {item.position}-{t.item} · {item.topic} · {item.maxPoints} {t.points}
+            {dict.version(item.versionNumber)}, {t.itemNumber(item.position)} · {item.topic} · {item.maxPoints} {t.points(item.maxPoints)}
           </p>
           <CheckedItem item={item} value={value} onChange={setValue} result={result} canReport />
           {error && <p className="field-error">{error}</p>}

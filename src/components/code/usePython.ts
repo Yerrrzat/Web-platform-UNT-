@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { Dictionary } from "@/i18n";
 import { RUN_TIMEOUT_MS, splitOutput, type Line } from "@/modules/code/panel";
 
 export type PyStatus = "off" | "loading" | "ready" | "running" | "error";
@@ -15,7 +16,7 @@ type Msg =
  * Python in a Web Worker (public/py-worker.mjs + Pyodide from /pyodide).
  * The worker starts on the first use; a run over the time limit kills it and a new one is started.
  */
-export function usePython(onLines: (lines: Line[]) => void) {
+export function usePython(onLines: (lines: Line[]) => void, t: Dictionary["code"]) {
   const [status, setStatus] = useState<PyStatus>("off");
   const worker = useRef<Worker | null>(null);
   const runId = useRef(0);
@@ -23,6 +24,8 @@ export function usePython(onLines: (lines: Line[]) => void) {
   const loaded = useRef(false);
   const emit = useRef(onLines);
   emit.current = onLines;
+  const text = useRef(t);
+  text.current = t;
 
   const start = useCallback(() => {
     if (worker.current) return worker.current;
@@ -35,7 +38,7 @@ export function usePython(onLines: (lines: Line[]) => void) {
       }
       else if (data.type === "load-error") {
         setStatus("error");
-        emit.current([{ kind: "err", text: "Python жүктелмеді. Бетті жаңартып көріңіз." }]);
+        emit.current([{ kind: "err", text: text.current.loadErrorRetry }]);
       } else if (data.type === "out" && data.id === runId.current) emit.current(splitOutput(data.kind, data.text));
       else if (data.type === "done" && data.id === runId.current) {
         if (timer.current) clearTimeout(timer.current);
@@ -44,7 +47,7 @@ export function usePython(onLines: (lines: Line[]) => void) {
     };
     w.onerror = () => {
       setStatus("error");
-      emit.current([{ kind: "err", text: "Python жүктелмеді. Бетті жаңартып көріңіз." }]);
+      emit.current([{ kind: "err", text: text.current.loadErrorRetry }]);
     };
     worker.current = w;
     return w;
@@ -68,7 +71,7 @@ export function usePython(onLines: (lines: Line[]) => void) {
       const limit = RUN_TIMEOUT_MS + (loaded.current ? 0 : 45_000);
       timer.current = setTimeout(() => {
         if (runId.current !== id) return;
-        emit.current([{ kind: "err", text: `Уақыт бітті (${RUN_TIMEOUT_MS / 1000} с): шексіз цикл болуы мүмкін. Python қайта іске қосылды.` }]);
+        emit.current([{ kind: "err", text: text.current.timeout(RUN_TIMEOUT_MS / 1000) }]);
         stop();
       }, limit);
     },

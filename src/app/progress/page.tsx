@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { kk } from "@/i18n/kk";
+import type { Dictionary } from "@/i18n";
+import { getDict, getLocale } from "@/i18n/server";
 import { requireUser } from "@/modules/auth/session";
 import { getProgress } from "@/modules/progress/service";
 import type { Recommendation } from "@/modules/progress/forecast";
 
 export const dynamic = "force-dynamic";
-
-const t = kk.progress;
 
 function recLink(r: Recommendation, nextVersionId: string | null) {
   if (r.kind === "practice_topic") return `/practice/${r.topic}`;
@@ -14,16 +13,20 @@ function recLink(r: Recommendation, nextVersionId: string | null) {
   return nextVersionId ? `/start?v=${r.versionNumber}` : "/start";
 }
 
-function recText(r: Recommendation, names: Map<string, string>) {
+function recText(r: Recommendation, names: Map<string, string>, dict: Dictionary) {
+  const t = dict.progress;
   if (r.kind === "practice_topic") return `${t.rec.practice_topic}: ${names.get(r.topic) ?? r.topic} (${r.percent}%)`;
-  if (r.kind === "mistakes") return `${t.rec.mistakes}: ${r.count} ${kk.mistakes.count}`;
-  return `${t.rec[r.kind]}: Нұсқа ${r.versionNumber}`;
+  if (r.kind === "mistakes") return `${t.rec.mistakes}: ${r.count} ${dict.mistakes.count(r.count)}`;
+  return `${t.rec[r.kind]}: ${dict.version(r.versionNumber)}`;
 }
 
 /** Score forecast, weak topics and recommendations. */
 export default async function ProgressPage() {
+  const dict = await getDict();
+  const locale = await getLocale();
+  const t = dict.progress;
   const user = await requireUser("/progress");
-  const p = await getProgress(user);
+  const p = await getProgress(user, locale);
   const names = new Map(p.stats.map((s) => [s.topic, s.name]));
   return (
     <>
@@ -40,7 +43,7 @@ export default async function ProgressPage() {
                 {t.range}: {p.forecast.low}–{p.forecast.high} · {t.trend[p.forecast.trend]}
               </p>
               <p className="muted small">
-                {p.forecast.basedOn} {t.basedOn}
+                {t.basedOn(p.forecast.basedOn)}
               </p>
             </>
           ) : (
@@ -51,13 +54,13 @@ export default async function ProgressPage() {
           <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>{t.next}</h2>
           {p.recs.length === 0 ? (
             <p className="muted">
-              {t.noRecs} <Link href="/account/subscription">{kk.nav.subscription}</Link> · <Link href="/demo">{kk.nav.demo}</Link>
+              {t.noRecs} <Link href="/account/subscription">{dict.nav.subscription}</Link> · <Link href="/demo">{dict.nav.demo}</Link>
             </p>
           ) : (
             <ol className="recs">
               {p.recs.map((r, i) => (
                 <li key={i}>
-                  <Link href={recLink(r, p.nextVersionId)}>{recText(r, names)}</Link>
+                  <Link href={recLink(r, p.nextVersionId)}>{recText(r, names, dict)}</Link>
                 </li>
               ))}
             </ol>
@@ -73,7 +76,7 @@ export default async function ProgressPage() {
           <ul>
             {p.weak.map((w) => (
               <li key={w.topic}>
-                <Link href={`/practice/${w.topic}`}>{w.name}</Link> — {w.percent}% ({w.answered} {t.answered})
+                <Link href={`/practice/${w.topic}`}>{w.name}</Link> — {w.percent}% ({w.answered} {t.answered(w.answered)})
               </li>
             ))}
           </ul>

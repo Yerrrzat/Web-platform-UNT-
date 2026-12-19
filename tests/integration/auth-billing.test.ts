@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { prisma } from "@/lib/db";
-import { AuthError, authenticate, changePassword, registerUser, updateProfile } from "@/modules/auth/service";
+import { AuthError, authenticate, changePassword, registerUser, setLocale, updateProfile } from "@/modules/auth/service";
 import {
   cancelSubscription,
   getSubscription,
@@ -48,6 +48,18 @@ describe.skipIf(!hasDb)("account and subscription (PostgreSQL)", () => {
     await expect(changePassword(userId, "Wrong1234", "NewPass2026")).rejects.toMatchObject({ code: "wrong_password" });
     await changePassword(userId, "Parol2026", "NewPass2026");
     expect((await authenticate(email, "NewPass2026")).id).toBe(userId);
+  });
+
+  it("a new account is in Kazakh unless another language was chosen; the switcher saves it", async () => {
+    expect((await prisma.user.findUniqueOrThrow({ where: { id: userId } })).locale).toBe("ru"); // from the profile above
+    await setLocale(userId, "en");
+    expect((await authenticate(email, "NewPass2026")).locale).toBe("en");
+
+    const other = `it-auth-lang-${Date.now()}@test.local`;
+    const created = [await registerUser({ displayName: "A B", email: other, password: "Parol2026" }), await registerUser({ displayName: "A B", email: `ru-${other}`, password: "Parol2026", locale: "ru" })];
+    expect(created.map((u) => u.locale)).toEqual(["kk", "ru"]);
+    await prisma.event.deleteMany({ where: { userId: { in: created.map((u) => u.id) } } });
+    await prisma.user.deleteMany({ where: { id: { in: created.map((u) => u.id) } } });
   });
 
   it("test checkout activates the subscription and records the payment", async () => {

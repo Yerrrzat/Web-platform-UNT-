@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
@@ -36,11 +37,11 @@ export async function userFromToken(token: string | undefined) {
   return user && user.sessionVersion === payload.version ? user : null;
 }
 
-/** The logged-in user, or null. */
-export async function getCurrentUser() {
+/** The logged-in user, or null. Read once per page render: the layout, the page and the language all ask for it. */
+export const getCurrentUser = cache(async () => {
   const store = await cookies();
   return userFromToken(store.get(SESSION_COOKIE)?.value);
-}
+});
 
 /** For pages: sends guests to the login page and brings them back afterwards. */
 export async function requireUser(returnTo: string) {

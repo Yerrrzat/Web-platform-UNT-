@@ -1,16 +1,17 @@
 import Link from "next/link";
-import { kk } from "@/i18n/kk";
+import { getDict, getLocale } from "@/i18n/server";
 import { requireUser } from "@/modules/auth/session";
 import { listMistakes } from "@/modules/practice/service";
 
 export const dynamic = "force-dynamic";
 
-const t = kk.mistakes;
-
 /** Mistakes review: items whose latest answer was not fully correct. */
 export default async function MistakesPage() {
+  const dict = await getDict();
+  const locale = await getLocale();
+  const t = dict.mistakes;
   const user = await requireUser("/mistakes");
-  const mistakes = await listMistakes(user.id);
+  const mistakes = await listMistakes(user.id, locale);
   return (
     <>
       <h1>{t.title}</h1>
@@ -22,7 +23,7 @@ export default async function MistakesPage() {
       ) : (
         <>
           <p>
-            <strong data-testid="mistakes-count">{mistakes.length}</strong> {t.count} ·{" "}
+            <strong data-testid="mistakes-count">{mistakes.length}</strong> {t.count(mistakes.length)} ·{" "}
             <Link className="btn" href="/mistakes/redo">
               {t.redo}
             </Link>
@@ -31,9 +32,9 @@ export default async function MistakesPage() {
             <table className="data">
               <thead>
                 <tr>
-                  <th>{kk.practice.from}</th>
-                  <th>{kk.admin.topic}</th>
-                  <th>{kk.admin.item}</th>
+                  <th>{dict.practice.from}</th>
+                  <th>{dict.admin.topic}</th>
+                  <th>{dict.admin.item}</th>
                 </tr>
               </thead>
               <tbody>
@@ -43,7 +44,7 @@ export default async function MistakesPage() {
                       {m.versionNumber} · {m.position}
                     </td>
                     <td>{m.topic}</td>
-                    <td>{m.text}</td>
+                    <td lang="kk">{m.text}</td>
                   </tr>
                 ))}
               </tbody>
