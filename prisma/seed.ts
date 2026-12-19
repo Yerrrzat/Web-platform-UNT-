@@ -38,8 +38,9 @@ function loadVersions(): VersionFile[] {
 }
 
 async function main() {
-  for (const t of TOPICS) {
-    await prisma.topic.upsert({ where: { code: t.code }, update: t, create: t });
+  for (const { code, nameKk, nameRu } of TOPICS) {
+    // the English name is only in the code (topicName), the table has no column for it
+    await prisma.topic.upsert({ where: { code }, update: { nameKk, nameRu }, create: { code, nameKk, nameRu } });
   }
 
   for (const a of DEV_ACCOUNTS) {
